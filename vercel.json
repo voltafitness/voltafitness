@@ -1,0 +1,58 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/**/*.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Credentials", "value": "true" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET,OPTIONS,PATCH,DELETE,POST,PUT" },
+        { "key": "Access-Control-Allow-Headers", "value": "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization" }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/ai/chat",
+      "dest": "/api/ai/chat.js"
+    },
+    {
+      "src": "/api/ai/weekly-report",
+      "dest": "/api/ai/weekly-report.js"
+    },
+    {
+      "src": "/api/premium/checkout",
+      "dest": "/api/premium/checkout.js"
+    },
+    {
+      "src": "/api/premium/status",
+      "dest": "/api/premium/status.js"
+    },
+    {
+      "src": "/api/premium/price",
+      "dest": "/api/premium/price.js"
+    },
+    {
+      "src": "/api/premium/cancel",
+      "dest": "/api/premium/cancel.js"
+    },
+    {
+      "src": "/api/premium/webhook",
+      "dest": "/api/premium/webhook.js"
+    },
+    {
+      "src": "/api/premium/webhook_json",
+      "dest": "/api/premium/webhook_json.js"
+    },
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/$1.js"
+    }
+  ]
+}

@@ -1,0 +1,2758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+
+<meta name="format-detection" content="telephone=no,address=no,email=no,date=no" />
+<title>Volta — Smart Fitness Companion</title>
+
+
+<link rel="stylesheet" href="vendor/fonts/fonts.css" />
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+<meta name="theme-color" content="#0a0c10" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Volta" />
+
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzY0OTVFRCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM0YTdiZDkiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJvbHQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6I2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNlOGU4ZTgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDwhLS0gUm91bmRlZCBzcXVhcmUgYmFja2dyb3VuZCAtLT4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNiZykiLz4KICA8IS0tIExpZ2h0bmluZyBib2x0IChWb2x0YSBicmFuZCkgLS0+CiAgPHBhdGggZD0iTTI4MCA4MCBMMTYwIDI4MCBMMjQwIDI4MCBMMjIwIDQzMiBMMzYwIDIyMCBMMjgwIDIyMCBaIiBmaWxsPSJ1cmwoI2JvbHQpIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" />
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzY0OTVFRCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM0YTdiZDkiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJvbHQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6I2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNlOGU4ZTgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDwhLS0gUm91bmRlZCBzcXVhcmUgYmFja2dyb3VuZCAtLT4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNiZykiLz4KICA8IS0tIExpZ2h0bmluZyBib2x0IChWb2x0YSBicmFuZCkgLS0+CiAgPHBhdGggZD0iTTI4MCA4MCBMMTYwIDI4MCBMMjQwIDI4MCBMMjIwIDQzMiBMMzYwIDIyMCBMMjgwIDIyMCBaIiBmaWxsPSJ1cmwoI2JvbHQpIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" />
+<link rel="stylesheet" href="css/volta.css?v=20261016-1">
+<link rel="stylesheet" href="css/volta-animations.css">
+<link rel="stylesheet" href="css/volta-sport-theme.css">
+<link rel="stylesheet" href="css/volta-redesign.css">
+<link rel="stylesheet" href="css/volta-premium.css">
+<link rel="stylesheet" href="css/volta-fitness.css?v=20261016-2">
+<link rel="stylesheet" href="css/volta-mobile.css?v=20261016-2">
+
+
+
+
+
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('vfit_theme');
+      document.documentElement.setAttribute('data-vfit-theme', (t === 'light') ? 'light' : 'dark');
+    } catch (e) {
+      document.documentElement.setAttribute('data-vfit-theme', 'dark');
+    }
+
+    // Backend wiring with Vercel for Firebase Hosting, PWA & Localhost
+    try {
+      var host = window.location.hostname || '';
+      var isFirebaseOrStatic = (
+        host.indexOf('web.app') !== -1 ||
+        host.indexOf('firebaseapp.com') !== -1 ||
+        host.indexOf('github.io') !== -1 ||
+        window.location.protocol === 'file:'
+      );
+      // Configurable Backend URL (pointing to the live working Dify AI & Volta services)
+      window.VOLTA_VERCEL_BACKEND_URL = window.VOLTA_VERCEL_BACKEND_URL || 'https://voltaapp-bepmbwpe.manus.space';
+      var customBackend = localStorage.getItem('volta_api_url') || window.VOLTA_VERCEL_BACKEND_URL;
+      if (!window.VOLTA_API_BASE) {
+        window.VOLTA_API_BASE = isFirebaseOrStatic ? customBackend : (window.location.origin || customBackend);
+      }
+      window.VOLTA_VERCEL_VAULT = window.VOLTA_API_BASE;
+    } catch (err) {}
+  })();
+</script>
+<style id="volta-production-overrides">
+/* 1. ALWAYS FORCE RENDER ACTIVITY RINGS (CRISP 60FPS, LIGHT & DARK) — NO GLOW */
+.dash-rings-panel .dash-rings-wrap,
+.dash-rings-wrap,
+#dash-rings-panel .dash-rings-wrap {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  box-shadow: none !important;
+}
+html[data-vfit-theme="dark"] .dash-rings-wrap,
+html[data-vfit-theme="dark"] .dash-rings-panel .dash-rings-wrap,
+html[data-vfit-theme="light"] .dash-rings-wrap,
+html[data-vfit-theme="light"] .dash-rings-panel .dash-rings-wrap {
+  filter: none !important;
+  -webkit-filter: none !important;
+  box-shadow: none !important;
+}
+.dash-rings-panel .dash-rings-wrap::before,
+.dash-rings-panel .dash-rings-wrap::after {
+  display: none !important;
+  opacity: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+.dash-rings-panel .dash-rings-svg,
+.dash-rings-svg {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: rotate(-90deg) translateZ(0);
+  will-change: transform;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+.dash-rings-panel .ring-track,
+.ring-track {
+  stroke-width: 13px !important;
+  fill: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+.dash-rings-panel .ring-track.t1 { stroke: #232a36 !important; }
+.dash-rings-panel .ring-track.t2 { stroke: #1d292a !important; }
+.dash-rings-panel .ring-track.t3 { stroke: #172738 !important; }
+html[data-vfit-theme="light"] .dash-rings-panel .ring-track.t1 { stroke: #fee2e2 !important; }
+html[data-vfit-theme="light"] .dash-rings-panel .ring-track.t2 { stroke: #dcfce7 !important; }
+html[data-vfit-theme="light"] .dash-rings-panel .ring-track.t3 { stroke: #e0f2fe !important; }
+
+.dash-rings-panel .ring-val,
+.ring-val,
+#ring-kcal-arc,
+#ring-mins-arc,
+#ring-ex-arc {
+  stroke-width: 13px !important;
+  stroke-linecap: round !important;
+  fill: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: block !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+.dash-rings-panel .ring-val.v1, #ring-kcal-arc { stroke: #ff453a !important; filter: none !important; }
+.dash-rings-panel .ring-val.v2, #ring-mins-arc { stroke: #30d158 !important; filter: none !important; }
+.dash-rings-panel .ring-val.v3, #ring-ex-arc   { stroke: #64d2ff !important; filter: none !important; }
+html[data-vfit-theme="light"] .dash-rings-panel .ring-val.v1, html[data-vfit-theme="light"] #ring-kcal-arc { stroke: #ff3b30 !important; filter: none !important; }
+html[data-vfit-theme="light"] .dash-rings-panel .ring-val.v2, html[data-vfit-theme="light"] #ring-mins-arc { stroke: #22c55e !important; filter: none !important; }
+html[data-vfit-theme="light"] .dash-rings-panel .ring-val.v3, html[data-vfit-theme="light"] #ring-ex-arc   { stroke: #0284c7 !important; filter: none !important; }
+
+/* 2. ULTRA-SMOOTH 60FPS RING ANIMATION: FILLS AS CALORIES, MINS & WORKOUTS GO UP */
+#ring-kcal-arc, #ring-mins-arc, #ring-ex-arc {
+  will-change: stroke-dashoffset;
+  transform: translateZ(0);
+  transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+button, .btn, .side-btn, .bottom-nav-item, .mood-card, .dash-stat-card, .rem-time-display {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab.active {
+  animation: voltaTabFadeIn 0.16s ease-out;
+}
+@keyframes voltaTabFadeIn {
+  from { opacity: 0.65; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 3. REMOVE "HOURS" AND "MINUTES" LABELS */
+#rem-time-display small, .rem-time-display small, .vtp-col-label, .vtp-unit-label, .vtp-label,
+.volta-time-picker-label, [data-vtp-unit], .vtp-column small, .vtp-wheel-label {
+  display: none !important;
+}
+
+/* 4. REMINDER ALARM BANNER (SLIDE FROM TOP TO BOTTOM, NO EMOJI) */
+@keyframes alarmSlideDown {
+  0% {
+    transform: translate(-50%, -140%);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+#volta-alarm-banner {
+  position: fixed; top: 18px; left: 50%; transform: translate(-50%, 0); z-index: 10099;
+  display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-radius: 16px;
+  background: #0f172a; color: #fff; border: 1px solid #6495ed;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.45);
+  max-width: min(92vw, 440px); width: max-content;
+  animation: alarmSlideDown 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+#volta-alarm-banner .alarm-stop-btn {
+  background: #ef4444; color: #fff; border: none; border-radius: 10px;
+  padding: 8px 14px; font-weight: 700; cursor: pointer;
+}
+
+/* SET TIME PICKER REPEAT DAYS */
+.vtp-repeat-section {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.vtp-repeat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.vtp-repeat-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+.vtp-repeat-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.vtp-days-wrap {
+  margin-top: 10px;
+}
+.vtp-days-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.vtp-days-row {
+  display: flex;
+  gap: 5px;
+  justify-content: space-between;
+}
+.vtp-day-btn {
+  flex: 1;
+  padding: 7px 0;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+}
+.vtp-day-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.vtp-day-btn.selected {
+  background: var(--accent) !important;
+  color: #fff !important;
+  border-color: var(--accent) !important;
+}
+
+/* 5. FORCE RENDER WEEKLY REPORT CARD SVG RING (THINNER, COLORED, FILLS ON PROGRESS) */
+.report-grade-box {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+.report-grade-svg-wrap {
+  position: relative !important;
+  width: 116px !important;
+  height: 116px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 auto !important;
+}
+.report-grade-svg {
+  width: 116px !important;
+  height: 116px !important;
+  display: block !important;
+  transform: rotate(-90deg) translateZ(0) !important;
+  filter: none !important;
+  overflow: visible !important;
+}
+.report-grade-track {
+  fill: none !important;
+  stroke-width: 3.5px !important;
+  opacity: 0.38 !important;
+}
+.report-grade-arc {
+  fill: none !important;
+  stroke-width: 3.5px !important;
+  stroke-linecap: round !important;
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.report-grade-inner {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: none !important;
+}
+
+/* 6. BUTTON ALIGNMENT & FULL-WIDTH WIDGET SPAN */
+/* Morph My Workout, Start Meditation Session, Add Reminder, Edit Info */
+.btn-block-widget,
+.moodmorph-go,
+.meditation-launch-btn,
+#tab-reminders .panel > button.btn,
+#tab-profile > button.btn {
+  display: flex !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 13px 20px !important;
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  border-radius: 14px !important;
+  letter-spacing: 0.02em !important;
+}
+#tab-reminders .panel > button.btn {
+  margin-top: 14px !important;
+}
+#tab-profile > button.btn {
+  margin-top: 14px !important;
+  margin-bottom: 16px !important;
+}
+
+/* WORKOUT LOGGER STYLES */
+.wl-search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 280px;
+  overflow-y: auto;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+  z-index: 1000;
+  padding: 6px;
+}
+.wl-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.wl-dropdown-item:hover {
+  background: var(--accent-soft);
+}
+.wl-selected-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+.wl-selected-card button {
+  align-self: center !important;
+  margin: 0 !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  max-width: 32px !important;
+  max-height: 32px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: rgba(0, 0, 0, 0.06) !important;
+  color: var(--text) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  line-height: 1 !important;
+  font-size: 0.95rem !important;
+  transition: background 0.15s ease, transform 0.15s ease !important;
+  flex-shrink: 0 !important;
+}
+body.dark-mode .wl-selected-card button {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #fff !important;
+}
+.wl-selected-card button:hover {
+  background: rgba(0, 0, 0, 0.12) !important;
+  transform: scale(1.06) !important;
+}
+body.dark-mode .wl-selected-card button:hover {
+  background: rgba(255, 255, 255, 0.24) !important;
+}
+body.lang-ar .wl-selected-card button {
+  margin: 0 !important;
+}
+.wl-log-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+}
+
+/* TOGGLE SWITCH FOR REMINDERS & SETTINGS (TOUCH-RESPONSIVE & RELIABLE) */
+.toggle-switch {
+  position: relative !important;
+  display: inline-block !important;
+  width: 44px !important;
+  height: 24px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+.toggle-switch input {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0 !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+  z-index: 10 !important;
+  display: block !important;
+}
+.toggle-slider {
+  position: absolute !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+  background-color: var(--line, #cbd5e1) !important;
+  transition: background-color .2s ease !important;
+  border-radius: 24px !important;
+}
+.toggle-slider::before {
+  content: "" !important;
+  position: absolute !important;
+  pointer-events: none !important;
+  height: 18px !important;
+  width: 18px !important;
+  left: 3px !important;
+  bottom: 3px !important;
+  background-color: white !important;
+  transition: transform .2s ease !important;
+  border-radius: 50% !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25) !important;
+}
+.toggle-switch input:checked + .toggle-slider {
+  background-color: var(--accent, #3b82f6) !important;
+}
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(20px) !important;
+}
+
+/* SPORT MODAL BUTTON AND CLOSE BUTTON RENDERING FIX */
+#sport-modal .sport-modal-content {
+  max-width: 500px !important;
+  padding: 24px 20px !important;
+  border-radius: 20px !important;
+  position: relative !important;
+}
+#sport-modal .modal-close {
+  position: static !important;
+  align-self: center !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+#sport-modal-equip .btn.primary.small {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  border-radius: 10px !important;
+}
+#sport-modal-map-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 13px 20px !important;
+  border-radius: 14px !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+}
+.moodmorph-go {
+  margin-top: 16px !important;
+}
+.meditation-launch-btn {
+  margin-top: 12px !important;
+}
+
+/* 7. REMOVE BLACK FRAMES ANYWHERE IN THE APP */
+:root[data-vfit-theme="dark"], html[data-vfit-theme="dark"], body.dark-mode {
+  --line: rgba(255, 255, 255, 0.04) !important;
+}
+.sport-card,
+#tab-sports .sport-card,
+.rec-sport-card,
+#sport-search-grid .sport-card,
+.stat-card,
+.task-card,
+.panel,
+.cards-row,
+.mood-card,
+.diet-card,
+.plan-card,
+.athlete-card,
+.banner-card,
+.s-icon,
+.sport-card .s-icon,
+#tab-sports .sport-card .s-icon,
+.sports-grid,
+#tab-sports .sports-grid {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.sport-card.recommended,
+#tab-sports .sport-card.recommended {
+  border: 1.5px solid var(--green) !important;
+  box-shadow: 0 0 14px rgba(48,209,88,0.2) !important;
+}
+</style>
+</head>
+<body>
+<script>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+var VOLTA_VERCEL_VAULT = 'https://voltaapp-bepmbwpe.manus.space';
+var __voltaHost = window.location.hostname || '';
+window.VOLTA_SYNC_API = ''; // Authenticated account/profile/app sync uses Firebase Firestore only.
+  var __voltaLocalHost = __voltaHost === 'localhost' || __voltaHost === '127.0.0.1' || __voltaHost === '[::1]';
+  window.VOLTA_API_BASE = window.location.protocol === 'file:'
+    ? VOLTA_VERCEL_VAULT : (__voltaLocalHost ? window.location.origin : VOLTA_VERCEL_VAULT);
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+window.VOLTA_FIREBASE_CONFIG_SOURCE = 'firebase/google-services.json';
+window.VOLTA_FIREBASE_ANDROID_PACKAGE = 'com.volta.volta_fitness.updated';
+window.VOLTA_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBPTneFl6Rzn2SoTqVmS5ZRxfIc9Zm0KWo",
+  authDomain: "volta-692ae.firebaseapp.com",
+  projectId: "volta-692ae",
+  storageBucket: "volta-692ae.firebasestorage.app",
+  messagingSenderId: "718181833048",
+  appId: "1:718181833048:android:75d581cd50ff2225916d2d",
+  androidPackageName: "com.volta.volta_fitness.updated"
+};
+</script>
+<div class="offline-banner" id="offline-banner"><i class="fa-solid fa-wifi" style="margin-right:6px;"></i> <span data-ar="أنت غير متصل — تقدمك محفوظ على هذا الجهاز وسيتم مزامنته مع السيرفر تلقائياً">You're offline — your progress is saved on this device and will sync to the server automatically</span></div>
+
+<div id="splash-screen" dir="ltr" style="direction:ltr;">
+  <div class="splash-brand">
+    <i class="fa-solid fa-bolt"></i>
+    <span>Volta</span>
+  </div>
+  <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+</div>
+
+
+<div id="ocr-overlay">
+  <div class="ocr-panel" id="ocr-panel">
+    <div class="ocr-scanner-frame" id="ocr-scanner-frame">
+      <i class="fa-solid fa-file-lines doc-icon"></i>
+      <div class="scan-laser"></div>
+      <div class="ocr-orbit"></div>
+    </div>
+    <div>
+      <div class="ocr-title" id="ocr-title">Scanning your InBody…</div>
+      <div class="ocr-subtitle" id="ocr-subtitle">Reading body composition data</div>
+    </div>
+    <div class="ocr-progress-wrap">
+      <div class="ocr-progress-bar" id="ocr-progress-bar"></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="ocr-progress-pct" id="ocr-progress-pct">0%</span>
+      <span class="ocr-phase-text" id="ocr-phase-text">Initializing<span class="ocr-typing"><span></span><span></span><span></span></span></span>
+    </div>
+  </div>
+</div>
+
+<section id="screen-landing" class="screen active">
+  <nav class="landing-nav">
+    <div class="brand"><i class="fa-solid fa-bolt"></i> Volta</div>
+    <div style="display:flex; gap:12px;">
+      <button class="btn ghost fit" onclick="showScreen('screen-auth'); switchAuthTab('login')" style="margin:0;" data-ar="تسجيل الدخول">Log in</button>
+      <button class="btn primary fit" onclick="showScreen('screen-auth'); switchAuthTab('signup')" style="margin:0;" data-ar="إنشاء حساب">Sign up</button>
+    </div>
+  </nav>
+  <div class="landing-hero">
+    <span class="landing-kicker"><i class="fa-solid fa-bolt"></i> <span data-ar="تدرّب · كُل · تتبّع">TRAIN · EAT · TRACK</span></span>
+    <h1><span data-ar="رفيقك المتكامل لـ">Your All-in-One</span> <span data-ar="اللياقة الذكية">Smart Fitness</span> <span data-ar="رفيقك">Companion</span></h1>
+    <p data-ar="تمارين مخصصة لك، خطط وجبات بالذكاء الاصطناعي، وتتبّع دقيق — كل شيء في مكان واحد.">Personalized workouts, AI meal plans, and accurate tracking — all in one place.</p>
+    <div class="landing-cta-stack" style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:18px;">
+      <button class="btn primary landing-cta-btn" onclick="showScreen('screen-auth'); switchAuthTab('signup')" data-ar="ابدأ مجاناً">Get Started for Free</button>
+      
+      <button class="vp-landing-btn" onclick="VoltaPremium.openHub()" aria-label="Volta Premium"><i class="fa-solid fa-bolt"></i> <span data-ar="اشترك في Premium">Go Premium</span></button>
+    </div>
+    
+    <div class="landing-hero-bottom-spacer" style="height:6px;"></div>
+
+  </div>
+  <div class="landing-features">
+    <div class="landing-feature"><i class="fa-solid fa-cloud-sun"></i><h3 data-ar="تنبيهات سلامة الطقس">Weather Safety Alerts</h3><p data-ar="فحوصات سلامة لحظية للرياضة الخارجية. اعرف بالضبط متى يكون التدريب خارجاً آمناً بناءً على الظروف الفعلية.">Live outdoor-sport safety checks. Know exactly when it's safe to train outside based on real-time conditions.</p></div>
+    <div class="landing-feature"><i class="fa-solid fa-dumbbell"></i><h3 data-ar="أكثر من 100 رياضة وتتبع">100+ Sports & Tracker</h3><p data-ar="من الملاكمة إلى اليوغا، احصل على تمرينات مخصصة لأكثر من 100 رياضة. سلّل جلساتك المباشرة بالمؤقت وحساب السعرات.">From Boxing to Yoga, get specific drills for 100 sports. Log your live sessions with timers and calorie tracking.</p></div>
+    <div class="landing-feature"><i class="fa-solid fa-utensils"></i><h3 data-ar="نظام غذائي ذكي">Smart Diet System</h3><p data-ar="اقتراحات وجبات دقيقة وأهداف مغذيات مخصصة لتركيب جسمك وأهداف لياقتك.">Accurate meal suggestions and macro targets tailored to your exact body composition and fitness goals.</p></div>
+    <div class="landing-feature"><i class="fa-solid fa-wand-magic-sparkles"></i><h3 data-ar="تمارين تحول المزاج">MoodMorph Workouts</h3><p data-ar="يتحوّل تمرينك ليناسب مزاجك ومستوى طاقتك والطقس في الخارج. لن تشعر أبداً بأنك مُجبر على روتين معين.">Your workout morphs to match your mood, energy level, and the live weather outside. Never feel forced into a routine again.</p></div>
+
+    <div class="landing-feature"><i class="fa-solid fa-calculator"></i><h3 data-ar="حاسبة اللياقة">Fitness Calculator</h3><p data-ar="اعرف متى بالضبط ستصل إلى وزنك المستهدف بناءً على TDEE الخاص بك والسعرات المحروقة بالتمرين.">Find out exactly when you'll hit your target weight based on your TDEE and logged exercise burn.</p></div>
+  </div>
+  <section class="landing-legal" aria-label="Support and legal information">
+    <div class="landing-legal-head">
+      <span class="landing-kicker"><i class="fa-solid fa-circle-info"></i> Support &amp; policies</span>
+      <h2>Clear terms for your Volta account</h2>
+      <p>Need help or want to understand how your information, plan access, and refund requests are handled? Everything is listed below.</p>
+    </div>
+    <div class="landing-legal-grid">
+      <details class="landing-legal-card" open>
+        <summary><i class="fa-solid fa-headset"></i> Support</summary>
+        <p>For account, access, billing, cancellation, or refund questions, email <a href="mailto:cosmaquest2026@gmail.com">cosmaquest2026@gmail.com</a>. Include the email used for your Volta account and a short description of the issue. Never send your password or full payment-card details.</p>
+      </details>
+      <details class="landing-legal-card">
+        <summary><i class="fa-solid fa-rotate-left"></i> Refund policy</summary>
+        <p>Premium access is activated after payment confirmation. Requests for a refund or cancellation review must be sent to <a href="mailto:cosmaquest2026@gmail.com">cosmaquest2026@gmail.com</a> promptly after purchase. We review requests using the purchase status, access history, applicable law, and the payment service's own transaction rules. A cancellation request does not guarantee a refund.</p>
+        <p>Premium purchases currently do not renew automatically. If access has already been granted, cancelling future access does not automatically reverse a completed payment; contact support for a review.</p>
+      </details>
+      <details class="landing-legal-card">
+        <summary><i class="fa-solid fa-shield-halved"></i> Privacy policy</summary>
+        <p>Volta uses account information such as your email, name, authentication identifier, survey responses, workout history, meal preferences, reminders, and app settings to provide and improve your fitness features, sync your data, and protect your account.</p>
+        <p>We do not ask for passwords or full card numbers in the app. Data may be processed by authentication, hosting, storage, analytics, and notification services needed to operate Volta. You may request account-data access or deletion by emailing <a href="mailto:cosmaquest2026@gmail.com">cosmaquest2026@gmail.com</a>.</p>
+      </details>
+      <details class="landing-legal-card">
+        <summary><i class="fa-solid fa-file-signature"></i> Terms &amp; conditions</summary>
+        <p>Use Volta only for lawful personal fitness planning and tracking. Volta provides general wellness information, not medical diagnosis, emergency care, or a substitute for advice from a qualified professional. Stop an activity and seek appropriate help if you feel unwell or injured.</p>
+        <p>You are responsible for keeping your account credentials secure and for providing accurate information. Features may change, require an internet connection, or be unavailable temporarily. By creating an account or using Volta, you agree to these terms and the policies on this homepage.</p>
+      </details>
+    </div>
+    <p class="landing-legal-updated">Policy contact: <a href="mailto:cosmaquest2026@gmail.com">cosmaquest2026@gmail.com</a> · Last updated October 21, 2026</p>
+  </section>
+</section>
+
+
+
+<section id="screen-auth" class="screen">
+  <div class="auth-shell">
+    <div class="auth-side">
+      <div class="brand"><i class="fa-solid fa-bolt"></i> Volta</div>
+      <p data-ar="رفيقك المتكامل للتدريب. تمارين مخصصة، سلامة طقس لحظية، وتتبع تقدم في مكان واحد.">Your all-in-one training companion. Personalized workouts, live weather safety, and progress tracking in one place.</p>
+      <ul>
+        <li><i class="fa-solid fa-cloud-sun"></i> <span data-ar="تنبيهات سلامة الطقس اللحظية للرياضة الخارجية">Live outdoor-sport safety alerts</span></li>
+        <li><i class="fa-solid fa-dumbbell"></i> <span data-ar="تمارين منزلية لأكثر من 100 رياضة">Home workouts for 100 sports</span></li>
+        <li><i class="fa-solid fa-chart-line"></i> <span data-ar="تتبع الجلسات والأيام المتتالية">Session tracking &amp; streaks</span></li>
+        <li><i class="fa-solid fa-robot"></i> <span data-ar="مساعد ذكاء اصطناعي، دائماً جاهز">AI assistant, always on</span></li>
+      </ul>
+    </div>
+    <div class="auth-main">
+      <button class="back-to-home" onclick="showScreen('screen-landing')"><i class="fa-solid fa-arrow-left"></i> <span data-ar="العودة للرئيسية">Back to Home</span></button>
+      <div class="card-title" data-ar="أهلاً">Welcome</div>
+      <p class="tagline" data-ar="سجّل الدخول لمتابعة تدريبك.">Sign in to continue your training.</p>
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')" data-ar="تسجيل الدخول">Log in</button>
+        <button id="tab-signup" class="auth-tab" onclick="switchAuthTab('signup')" data-ar="إنشاء حساب">Sign up</button>
+      </div>
+      <form id="auth-form" onsubmit="return handleAuth(event)">
+        <label data-ar="البريد الإلكتروني">Email</label>
+        <input type="email" id="auth-email" placeholder="Email address" required data-ar-ph="البريد الإلكتروني" />
+        <label data-ar="كلمة المرور">Password</label>
+        <div class="pwd-wrapper">
+          <input type="password" id="auth-password" placeholder="••••••••" required data-ar-ph="••••••••" />
+          <span class="pwd-toggle" onclick="togglePwd('auth-password', this)"><i class="fa-solid fa-eye"></i></span>
+        </div>
+        
+
+
+
+
+
+        <button type="submit" class="btn primary" id="auth-submit" data-ar="تسجيل الدخول">Log in</button>
+      </form>
+      <p id="auth-msg" class="msg" style="margin-top:14px;text-align:center;font-weight:600;"></p>
+      <div class="divider"><span data-ar="أو">or</span></div>
+      <button type="button" class="btn google" onclick="openGooglePicker()">
+        <svg width="17" height="17" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.1 0 24 0 14.6 0 6.5 5.4 2.5 13.2l7.8 6.1C12.2 13.4 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.3 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.5 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.1 0 11.2-2 15-5.5l-7.5-5.8c-2.1 1.4-4.7 2.2-7.5 2.2-6.4 0-11.8-3.9-13.7-9.4l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+        <span data-ar="المتابعة مع Google">Continue with Google</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="screen-forgot" class="screen">
+  <div class="auth-card">
+    <div class="card-title"><i class="fa-solid fa-key"></i> <span data-ar="إعادة تعيين كلمة المرور">Reset Password</span></div>
+    <p class="tagline" data-ar="أدخل بريدك الإلكتروني للحصول على رابط إعادة التعيين.">Enter your email to receive a password-reset link.</p>
+    <div id="forgot-step1">
+      <form onsubmit="return sendResetCode(event)">
+        <label data-ar="البريد الإلكتروني">Email</label>
+        <input type="email" id="forgot-email" placeholder="Email address" required data-ar-ph="البريد الإلكتروني" />
+        <button type="submit" class="btn primary" data-ar="إرسال الرابط">Send Reset Link</button>
+      </form>
+    </div>
+    <button class="btn ghost" onclick="showScreen('screen-auth')" data-ar="العودة لتسجيل الدخول">Back to Login</button>
+    <p id="forgot-msg" class="msg"></p>
+  </div>
+</section>
+
+<section id="screen-onboarding" class="screen">
+  <div class="auth-card wide" style="max-width:680px;">
+    <div id="inbody-intro" class="onboard-step">
+      <div class="card-title"><i class="fa-solid fa-user-pen"></i> <span data-ar="أخبرنا عنك">Tell us about you</span></div>
+      <p class="tagline" data-ar="نخصص التمارين والنظام الغذائي وتنبيهات السلامة باستخدام هذه المعلومات.">We personalize workouts, diet, and safety alerts using this info.</p>
+      <div class="demo-inbox" style="margin-top:0;margin-bottom:20px;">
+        <b><i class="fa-solid fa-barcode"></i> <span data-ar="تعبئة تلقائية من مسح InBody">Auto-fill from your InBody scan</span></b>
+        <small data-ar="ارفع صورة PNG/JPG لورقة نتائج InBody.">Upload a PNG/JPG photo of your InBody result sheet.</small>
+        <input type="file" id="inbody-file" accept="image/png,image/jpeg" />
+        <button type="button" class="btn ghost small" onclick="autofillFromInBody()"><i class="fa-solid fa-magnifying-glass"></i> <span data-ar="اقرأ InBody الخاص بي">Read my InBody</span></button>
+        <div id="inbody-progress-wrap" style="display:none;margin-top:12px;">
+          <div style="height:8px;background:var(--line);border-radius:6px;overflow:hidden;">
+            <div id="inbody-progress-bar" style="width:0%;height:100%;background:var(--accent);transition:width .25s ease;"></div>
+          </div>
+          <small id="inbody-progress-text" style="color:var(--muted);display:block;margin-top:6px;" data-ar="تجهيز الماسح…">Preparing scanner…</small>
+        </div>
+        <div id="inbody-results" style="display:none;margin-top:12px;background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:10px;padding:12px 14px;"></div>
+        <p id="inbody-status" class="msg"></p>
+      </div>
+      <button class="btn primary" onclick="startSurvey()" style="width:100%;"><i class="fa-solid fa-arrow-right"></i> <span data-ar="ابدأ الاستبيان">Start Survey</span></button>
+    </div>
+    <div id="survey-area" style="display:none;">
+      <button class="survey-back-btn" onclick="exitSurveyToHome()">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span data-ar="العودة للرئيسية">Back to Home</span>
+      </button>
+      <div class="survey-progress-fancy">
+        <div class="survey-progress-fancy-fill" id="survey-progress-fill" style="width:0%;"></div>
+      </div>
+      <div class="survey-counter" id="survey-counter" data-ar="السؤال 1 من 35">Question 1 of 35</div>
+      <p id="survey-save-status" class="msg error" role="alert" aria-live="polite" style="display:none;"></p>
+      <div id="survey-question-content"></div>
+      <div class="survey-nav-fancy">
+        <button class="btn ghost" id="survey-prev-btn" onclick="prevSurveyQuestion()"><i class="fa-solid fa-arrow-left"></i> <span data-ar="رجوع">Back</span></button>
+        <button class="btn primary" id="survey-next-btn" onclick="nextSurveyQuestion()"><span data-ar="التالي">Next</span> <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screen-app" class="screen">
+
+<button id="mobile-menu-btn" onclick="toggleMobileSidebar()"><i class="fa-solid fa-bars"></i></button>
+<div id="mobile-sidebar-overlay" onclick="closeMobileSidebar()"></div>
+
+
+
+
+
+
+
+
+
+
+<button id="app-premium-btn" class="vp-pill" onclick="VoltaPremium.openHub()" aria-label="Volta Premium" style="display:none;">
+  <i class="fa-solid fa-bolt"></i> <span class="vp-pill-txt">Premium</span>
+</button>
+
+  <button class="expand-btn" onclick="toggleSidebar()"><i class="fa-solid fa-chevron-right"></i></button>
+  <aside class="sidebar" id="sidebar">
+    <button class="collapse-btn" onclick="toggleSidebar()"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="brand"><i class="fa-solid fa-bolt"></i><span>Volta</span><span class="vp-gold-tag" id="volta-premium-tag" style="display:none;">PREMIUM</span></div>
+    <button class="side-btn active" data-tab="home" onclick="showTab('home')"><i class="fa-solid fa-table-cells-large"></i><span data-ar="الرئيسية">Home</span></button>
+    <button class="side-btn" data-tab="streaks" onclick="showTab('streaks')"><i class="fa-solid fa-fire"></i><span data-ar="السلاسل والتقدم">Streaks &amp; Progress</span></button>
+    <button class="side-btn" data-tab="daily" onclick="showTab('daily')"><i class="fa-solid fa-clipboard-check"></i><span data-ar="التمرين اليومي">Daily Exercise</span></button>
+    <button class="side-btn" data-tab="logger" onclick="showTab('logger')"><i class="fa-solid fa-pen-to-square"></i><span data-ar="مسجل التمارين">Workout Logger</span></button>
+    <button class="side-btn" data-tab="diet" onclick="showTab('diet')"><i class="fa-solid fa-utensils"></i><span data-ar="النظام الغذائي">Diet System</span></button>
+    <div class="side-divider" aria-hidden="true"></div>
+    <button class="side-btn" data-tab="sports" onclick="showTab('sports')"><i class="fa-solid fa-dumbbell"></i><span data-ar="الرياضة والتتبع">Sports Tracker</span></button>
+    
+    <button class="side-btn" data-tab="weather" onclick="showTab('weather')"><i class="fa-solid fa-cloud-sun"></i><span data-ar="سلامة الطقس">Weather Safety</span></button>
+    <button class="side-btn" data-tab="moodmorph" onclick="showTab('moodmorph')"><i class="fa-solid fa-wand-magic-sparkles"></i><span data-ar="تحول المزاج">MoodMorph</span></button>
+    <button class="side-btn side-btn-recovery" data-tab="recovery" onclick="deRecoveryLaunch()"><i class="fa-solid fa-battery-three-quarters"></i><span>Recovery IQ</span></button>
+    <button class="side-btn" data-tab="reminders" onclick="showTab('reminders')"><i class="fa-solid fa-bell"></i><span data-ar="التذكيرات">Reminders</span></button>
+    <button class="side-btn" data-tab="profile" onclick="showTab('profile')"><i class="fa-solid fa-user"></i><span data-ar="الملف الشخصي">Profile</span></button>
+    <div style="flex:1;"></div>
+    <button class="side-btn" data-tab="settings" onclick="showTab('settings')"><i class="fa-solid fa-gear"></i><span data-ar="الإعدادات">Settings</span></button>
+    <button class="side-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i><span data-ar="تسجيل الخروج">Log out</span></button>
+  </aside>
+
+  <main class="main">
+    <div id="tab-home" class="tab active">
+      
+      <div class="dash-hero">
+        
+        <div class="dash-hero-row">
+          <div class="dash-hero-id">
+            <span class="dash-avatar" id="dash-avatar">VB</span>
+            <div class="dash-hero-idtext">
+              <h1 id="greeting">Welcome</h1>
+            </div>
+          </div>
+          <div class="dash-hero-date">
+            <span class="dash-date-chip" id="dash-date-chip">&mdash;</span>
+            
+            <span class="dash-day-ghost" id="dash-day-num">01</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="dash-stats-grid">
+        <div class="dash-stat-card sc-bmi"><span class="dash-stat-icon"><i class="fa-solid fa-weight-scale"></i></span><div class="dash-stat-body"><b id="stat-bmi">--</b><small><span data-ar="مؤشر كتلة الجسم">BMI</span> &middot; <span id="stat-bmi-cat">--</span></small></div></div>
+        <div class="dash-stat-card sc-water"><span class="dash-stat-icon"><i class="fa-solid fa-droplet"></i></span><div class="dash-stat-body"><b id="stat-water">--</b><small data-ar="هدف الماء اليومي">DAILY WATER TARGET</small></div></div>
+        <div class="dash-stat-card sc-streak"><span class="dash-stat-icon"><i class="fa-solid fa-fire"></i></span><div class="dash-stat-body"><b id="stat-streak">0</b><small data-ar="أيام متتالية">DAY STREAK</small></div></div>
+        <div class="dash-stat-card sc-mins"><span class="dash-stat-icon"><i class="fa-solid fa-stopwatch"></i></span><div class="dash-stat-body"><b id="stat-week-mins">0</b><small data-ar="دقائق هذا الأسبوع">MINUTES THIS WEEK</small></div></div>
+      </div>
+      
+      <div class="panel dash-rings-panel" id="dash-rings-panel">
+        <div class="dash-rings-wrap">
+          <svg viewBox="0 0 200 200" class="dash-rings-svg" aria-hidden="true">
+            <circle class="ring-track t1" cx="100" cy="100" r="84"/>
+            <circle class="ring-track t2" cx="100" cy="100" r="65"/>
+            <circle class="ring-track t3" cx="100" cy="100" r="46"/>
+            <circle class="ring-val v1" id="ring-kcal-arc" cx="100" cy="100" r="84"/>
+            <circle class="ring-val v2" id="ring-mins-arc" cx="100" cy="100" r="65"/>
+            <circle class="ring-val v3" id="ring-ex-arc" cx="100" cy="100" r="46"/>
+          </svg>
+          <div class="dash-rings-center">
+            <b id="rings-center-num">0</b>
+            <i class="rings-center-target" id="rings-center-target">/ 300</i>
+            <span data-ar="سعرة اليوم">KCAL TODAY</span>
+          </div>
+        </div>
+        <div class="dash-rings-info">
+          <div class="dash-rings-eyebrow"><i class="fa-solid fa-bolt"></i><span data-ar="لنبدأ!">GAME ON</span></div>
+          <h3 class="dash-rings-title"><span data-ar="هدف نشاط اليوم: ">TODAY'S ACTIVITY GOAL: </span><b id="today-mins">0</b><span data-ar=" / "> / </span><b id="today-goal">15</b><span data-ar=" دقيقة"> MIN</span></h3>
+          <div class="goal-progress-bar-bg rings-goal-bar"><div class="goal-progress-bar-fill" id="today-progress-fill" style="width: 0%;"></div></div>
+          <p class="dash-rings-sub"><span data-ar="السعرات المحروقة اليوم: ">Calories burn today: </span><b id="today-kcal-burnt">0</b><span data-ar=" سعرة — تتحدث تلقائياً بعد مزامنة جلسات تمرينك."> kcal &mdash; updates automatically after you sync your workout sessions.</span></p>
+          <div class="dash-rings-legend">
+            <span class="ring-lg lg1"><i></i><span data-ar="سعرات">CALORIES</span><b id="ring-kcal-val">0</b><small class="ring-tgt" id="ring-kcal-target">/ 300</small></span>
+            <span class="ring-lg lg2"><i></i><span data-ar="دقائق">MINUTES</span><b id="ring-mins-val">0</b><small class="ring-tgt" id="ring-mins-target">/ 15</small></span>
+            <span class="ring-lg lg3"><i></i><span data-ar="تمارين">WORKOUTS</span><b id="ring-ex-val">0</b><small class="ring-tgt" id="ring-workouts-target">/ 1</small></span>
+            <span class="ring-lg ring-sep"></span>
+            <span class="ring-lg"><i class="fa-solid fa-utensils"></i><span data-ar="مستهلكة">EATEN</span><b id="ring-kcal-consumed">0</b></span>
+            
+
+
+
+            <b id="ring-train-mins" style="display:none;">0</b>
+          </div>
+        </div>
+      </div>
+      
+      <div class="dash-section-head">
+        <div class="dash-section-headtext">
+          <span class="dash-eyebrow"><i class="fa-solid fa-chart-column"></i><span data-ar="سجل الأداء">PERFORMANCE LOG</span></span>
+          <h2 data-ar="النشاط الأسبوعي">WEEKLY ACTIVITY</h2>
+        </div>
+      </div>
+      <div class="panel" id="weekly-activity-panel">
+        
+
+
+        <div class="v-chart-box"><canvas id="weekChart"></canvas></div>
+        
+
+
+        <div class="v-chart-empty hidden" id="week-chart-empty">
+          <i class="fa-solid fa-chart-column"></i>
+          <p data-ar="لا توجد نتائج بعد — سجّل تمارينك وجلساتك ليعمل الرسم البياني.">Nothing here yet — log your workouts and results for the bar graph to work.</p>
+        </div>
+      </div>
+      
+      <div class="panel goal-progress-panel hidden" id="goal-progress-panel">
+        <div id="goal-progress-active">
+          <div class="dash-goal-row">
+            <span class="dash-goal-label"><i class="fa-solid fa-bullseye"></i> <span data-ar="تقدم الهدف: ">GOAL PROGRESS: </span><b id="goal-current">--</b><span id="goal-unit-mid" data-ar=" رطل ← "> LB &rarr; </span><b id="goal-target">--</b><span id="goal-unit-end" data-ar=" رطل"> LB</span></span>
+            <span class="goal-days-left-badge" id="goal-days-left-badge"><i class="fa-solid fa-calendar-day"></i><b id="goal-days-left-num">--</b><span id="goal-days-left-lbl" data-ar="يوم متبقي">DAYS LEFT</span></span>
+          </div>
+          <div class="goal-progress-bar-bg"><div class="goal-progress-bar-fill" id="goal-progress-fill" style="width: 0%;"></div></div>
+          <small class="dash-goal-pct" id="goal-percent">0%</small>
+        </div>
+        <div id="goal-progress-reached" class="goal-progress-reached hidden">
+          <div class="goal-reached-info">
+            <span class="goal-reached-ico"><i class="fa-solid fa-trophy"></i></span>
+            <span id="goal-reached-msg" class="goal-reached-text" data-ar="تم تحقيق الهدف! هل تريد بدء هدف جديد؟">Goal reached! Want to start a new goal?</span>
+          </div>
+          <button type="button" class="btn primary small goal-new-btn" id="start-new-goal-btn" onclick="startNewGoal()"><i class="fa-solid fa-bullseye"></i> <span data-ar="بدء هدف جديد">Start New Goal</span></button>
+        </div>
+      </div>
+
+      <div class="panel" id="coach-recommendation-panel">
+        <h3 class="dash-panel-title"><i class="fa-solid fa-brain"></i> <span data-ar="توصية المدرب">COACH'S RECOMMENDATION</span></h3>
+        <div id="recommendation-content" data-ar="جارٍ تحليل ملفك...">Analyzing your profile...</div>
+      </div>
+      
+
+
+      
+    </div>
+
+    
+    <div id="tab-streaks" class="tab">
+      <h1 style="font-size:1.45rem;font-weight:700;" data-ar="السلاسل والتقدم">Streaks &amp; Progress</h1>
+      <p style="color:var(--muted);margin-bottom:8px;font-size:.92rem;" data-ar="سلسلتك، شاراتك، سجل تمارينك وتقاريرك الأسبوعية.">Your streak, badges, workout history and weekly report card.</p>
+      <div class="dash-stats-grid sk-grid">
+        <div class="dash-stat-card sc-streak"><span class="dash-stat-icon"><i class="fa-solid fa-fire"></i></span><div class="dash-stat-body"><b id="sk-streak">0</b><small data-ar="السلسلة الحالية">CURRENT STREAK</small></div></div>
+        <div class="dash-stat-card sc-mins"><span class="dash-stat-icon"><i class="fa-solid fa-trophy"></i></span><div class="dash-stat-body"><b id="sk-best">0</b><small data-ar="أفضل سلسلة">BEST STREAK</small></div></div>
+        <div class="dash-stat-card sc-bmi"><span class="dash-stat-icon"><i class="fa-solid fa-dumbbell"></i></span><div class="dash-stat-body"><b id="sk-total">0</b><small data-ar="إجمالي التمارين">TOTAL WORKOUTS</small></div></div>
+        <div class="dash-stat-card sc-water"><span class="dash-stat-icon"><i class="fa-solid fa-stopwatch"></i></span><div class="dash-stat-body"><b id="sk-mins">0</b><small data-ar="إجمالي الدقائق">TOTAL MINUTES</small></div></div>
+      </div>
+      
+      <div class="panel" id="weekly-report-panel">
+        <h3 class="dash-panel-title" style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><span><i class="fa-solid fa-scroll"></i> <span data-ar="بطاقة تقرير الأسبوع">WEEKLY REPORT CARD</span></span>
+          
+
+
+        </h3>
+        <div id="weekly-report-body"></div>
+      </div>
+      
+      <div class="panel" id="progress-charts-panel">
+        <h3 class="dash-panel-title"><i class="fa-solid fa-chart-line"></i> <span data-ar="مخططات التقدم">PROGRESS CHARTS</span></h3>
+        <div class="prog-chart-block">
+          <h4><i class="fa-solid fa-calendar-days"></i> <span data-ar="خريطة النشاط الحرارية">ACTIVITY HEATMAP</span></h4>
+          <div class="hm-nav">
+            <button type="button" class="hm-nav-btn" id="hm-prev-btn" onclick="heatNavMonth(-1)" title="Previous month" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+            <span class="hm-nav-label" id="hm-month-label">&mdash;</span>
+            <button type="button" class="hm-nav-btn" id="hm-next-btn" onclick="heatNavMonth(1)" title="Next month" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+          <div id="streak-heatmap" class="streak-heatmap"></div>
+          <div class="heatmap-legend"><span data-ar="أقل">LESS</span><i class="hm hm0"></i><i class="hm hm1"></i><i class="hm hm2"></i><i class="hm hm3"></i><i class="hm hm4"></i><span data-ar="أكثر">MORE</span></div>
+        </div>
+        <div class="prog-chart-block">
+          <h4><i class="fa-solid fa-chart-simple"></i> <span data-ar="الحجم الأسبوعي">WEEKLY VOLUME</span></h4>
+          <div class="v-chart-box"><canvas id="volumeChart"></canvas></div>
+        </div>
+        
+
+      </div>
+      
+      <div class="panel" id="workout-history-panel">
+        <h3 class="dash-panel-title"><i class="fa-solid fa-clock-rotate-left"></i> <span data-ar="سجل التمارين">WORKOUT HISTORY</span></h3>
+        <div id="history-list"></div>
+      </div>
+      
+      <div class="panel" id="nutrition-history-panel" style="margin-top:24px;">
+        <h3 class="dash-panel-title"><i class="fa-solid fa-utensils"></i> <span data-ar="سجل التغذية">NUTRITION HISTORY</span></h3>
+        <div id="nutrition-history-list"></div>
+      </div>
+      
+      <div class="panel" id="badges-panel">
+        <h3 class="dash-panel-title"><i class="fa-solid fa-medal"></i> <span data-ar="جدار الشارات والإنجازات">BADGES &amp; ACHIEVEMENTS WALL</span></h3>
+        <div id="badges-progress" class="badges-progress"></div>
+        <div id="badges-grid" class="badges-grid"></div>
+      </div>
+    </div>
+
+    <div id="tab-sports" class="tab">
+      <h1 style="font-size:1.45rem;font-weight:700;" data-ar="الرياضة والتتبع">Sports &amp; Tracker</h1>
+      <p style="color:var(--muted);margin-bottom:8px;font-size:.92rem;" data-ar="اختر رياضة لرؤية تمرينها. الرياضات الموصى بها مميّزة.">Pick a sport to see its workout. Recommended sports are highlighted.</p>
+      <div id="sports-grid" class="sports-grid"></div>
+      <div id="workout-detail" class="panel hidden"></div>
+      <div class="cards-row" style="margin-top: 32px;">
+        <div class="stat-card"><span class="stat-icon"><i class="fa-solid fa-bullseye"></i></span><div><b id="tr-total">0</b><small data-ar="إجمالي الجلسات">Total sessions</small></div></div>
+        <div class="stat-card"><span class="stat-icon"><i class="fa-solid fa-stopwatch"></i></span><div><b id="tr-minutes">0</b><small data-ar="إجمالي الدقائق">Total minutes</small></div></div>
+        <div class="stat-card"><span class="stat-icon"><i class="fa-solid fa-calendar-week"></i></span><div><b id="tr-week">0</b><small data-ar="دقائق هذا الأسبوع">Minutes this week</small></div></div>
+        <div class="stat-card"><span class="stat-icon"><i class="fa-solid fa-trophy"></i></span><div><b id="tr-top">--</b><small data-ar="الرياضة الأبرز">Top sport</small></div></div>
+      </div>
+
+      
+
+
+
+      <div class="panel" id="music-panel" style="margin-top: 32px;">
+        <h3><i class="fa-solid fa-music" style="color:var(--accent);"></i> <span data-ar="موسيقى التمرين">Workout Music</span> <span class="music-vibe-count" id="music-vibe-count"></span></h3>
+        <p style="color:var(--muted);font-size:.85rem;margin-bottom:12px;" data-ar="١٠٠ قائمة تشغيل بأجواء مختلفة لكل التمارين والرياضات — اختر الجو المناسب.">100 playlists with different vibes for all workouts and sports — pick your vibe.</p>
+        <div class="music-vibe-chips" id="music-vibe-chips"></div>
+        <div id="music-grid" class="music-grid"></div>
+      </div>
+    </div>
+
+    <div id="tab-daily" class="tab">
+      <h1 style="font-size:1.45rem;font-weight:700;" data-ar="التمرين اليومي">Daily Exercise</h1>
+      <p style="color:var(--muted);margin-bottom:8px;font-size:.92rem;" data-ar="خططتك التدريبية المخصصة. أكمل كل تمرين لتنتقل للتالي!">Your personalized training plan. Complete each workout to advance!</p>
+      
+      <div class="daily-toolbar">
+        <button class="btn primary small" onclick="toolbarViewCurrentPlan()"><i class="fa-solid fa-eye"></i> <span data-ar="عرض خطتي الحالية">View Current Plan</span></button>
+        <button class="btn ghost small" onclick="dismissDePlanChoice()"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-ar="بدء خطة جديدة">Start a New Plan</span></button>
+        <button class="btn ghost small" onclick="openWorkoutBuilder()"><i class="fa-solid fa-hammer"></i> <span data-ar="منشئ التمارين">Custom Builder</span></button>
+        <button class="btn ghost small" onclick="openExerciseGalleryModal()"><i class="fa-solid fa-images"></i> <span data-ar="معرض التمارين">Exercise Gallery</span></button>
+      </div>
+      <div id="daily-exercise-content"></div>
+
+      <div id="custom-workouts-list"></div>
+
+      <button class="btn primary" style="width:100%;margin-top:16px;" id="see-more-btn" onclick="openFullPlanModal()">
+        <span data-ar="عرض الخطة الكاملة">See Full Plan</span>
+      </button>
+    </div>
+
+    <!-- WORKOUT LOGGER TAB -->
+    <div id="tab-logger" class="tab">
+      <div class="wl-hero" style="margin-bottom:14px;">
+        <h1 style="font-size:1.5rem;font-weight:800;margin-bottom:4px;" data-ar="مسجل التمارين">Workout Logger</h1>
+        <p style="color:var(--muted);font-size:.92rem;margin-bottom:16px;" data-ar="سجّل تمارينك في الجيم أو أي مكان مع الوزن المستخدم، وسيقوم التطبيق بحساب السعرات المحروقة بدقة.">Log your workouts whether in gym or anywhere with weights used, and let the app calculate calories burnt.</p>
+      </div>
+
+      <div class="panel" style="margin-top:0;">
+        <h3><i class="fa-solid fa-pen-to-square"></i> <span data-ar="تسجيل تمرين جديد">Log an Exercise</span></h3>
+
+        <div class="wl-search-box" style="position:relative;margin:14px 0 16px;">
+          <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;"></i>
+          <input type="text" id="wl-search-input" placeholder="Search entire workout database (e.g. Bench Press, Squats, Pull-ups, Football)..." data-ar-ph="ابحث في قاعدة التمارين (مثل: بنش برس، سكوات، عقلة، كرة قدم)..." style="padding-left:42px;width:100%;box-sizing:border-box;" oninput="filterWorkoutLoggerExercises(this.value)" autocomplete="off" />
+          <div id="wl-search-results" class="wl-search-dropdown" style="display:none;"></div>
+        </div>
+
+        <div id="wl-selected-card" class="wl-selected-card" style="display:none;"></div>
+
+        <div class="wl-form-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(135px, 1fr));gap:12px;margin:14px 0;">
+          <div class="wl-field">
+            <label for="wl-weight" class="rem-field-label"><i class="fa-solid fa-weight-hanging"></i> <span id="wl-weight-label" data-ar="الوزن المستخدم">Weight used</span></label>
+            <input type="number" id="wl-weight" min="0" max="500" step="0.5" placeholder="e.g. 50 (or 0 for bodyweight)" value="" oninput="calculateLoggerCalories()" />
+          </div>
+          <div class="wl-field">
+            <label for="wl-sets" class="rem-field-label"><i class="fa-solid fa-layer-group"></i> <span data-ar="المجموعات">Sets</span></label>
+            <input type="number" id="wl-sets" min="1" max="50" step="1" placeholder="e.g. 3" value="" oninput="calculateLoggerCalories()" />
+          </div>
+          <div class="wl-field">
+            <label for="wl-reps" class="rem-field-label"><i class="fa-solid fa-repeat"></i> <span data-ar="التكرارات">Reps</span></label>
+            <input type="number" id="wl-reps" min="1" max="100" step="1" placeholder="e.g. 10" value="" oninput="calculateLoggerCalories()" />
+          </div>
+          <div class="wl-field">
+            <label for="wl-duration" class="rem-field-label"><i class="fa-solid fa-stopwatch"></i> <span data-ar="المدة (دقائق)">Duration (min)</span></label>
+            <input type="number" id="wl-duration" min="1" max="300" step="1" placeholder="e.g. 30" value="" oninput="calculateLoggerCalories()" />
+          </div>
+        </div>
+
+        <div class="wl-field" style="margin-bottom:14px;">
+          <label for="wl-location" class="rem-field-label"><i class="fa-solid fa-location-dot"></i> <span data-ar="المكان">Location</span></label>
+          <select id="wl-location" onchange="calculateLoggerCalories()">
+            <option value="Gym" data-ar="صالة الجيم">Gym</option>
+            <option value="Home" data-ar="المنزل">Home</option>
+            <option value="Outdoors" data-ar="في الهواء الطلق">Outdoors</option>
+          </select>
+        </div>
+
+        <div class="wl-cal-box" style="display:flex;align-items:center;justify-content:space-between;padding:13px 18px;background:rgba(255,107,0,0.08);border-radius:14px;border:1px solid rgba(255,107,0,0.22);margin-bottom:16px;">
+          <span style="font-weight:700;display:flex;align-items:center;gap:8px;color:var(--text);"><i class="fa-solid fa-fire" style="color:#ff6b00;font-size:1.3rem;"></i> <span data-ar="السعرات الحرارية المقدرة:">Calories Burnt:</span></span>
+          <b id="wl-cal-result" style="display:inline-flex;align-items:center;gap:4px;font-size:1.3rem;color:#ff6b00;font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:0.02em;"><i class="fa-solid fa-fire" style="color:#ff6b00;margin-right:4px;"></i> 0 kcal</b>
+        </div>
+
+        <button type="button" class="btn primary" onclick="submitLoggedWorkout()" style="display:flex;width:100%;align-items:center;justify-content:center;padding:14px 20px;font-size:1rem;font-weight:700;border-radius:14px;"><i class="fa-solid fa-circle-check"></i> <span data-ar="تسجيل التمرين وحفظه">Log Workout &amp; Save</span></button>
+      </div>
+
+      <div class="panel" style="margin-top:18px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <h3 style="margin:0;"><i class="fa-solid fa-clock-rotate-left"></i> <span data-ar="سجل التمارين الأخيرة">Recent Logged Sessions</span></h3>
+          <span id="wl-today-count" style="font-size:.85rem;font-weight:700;color:var(--accent);"></span>
+        </div>
+        <div id="wl-history-list"></div>
+      </div>
+    </div>
+
+    
+
+    <div id="tab-diet" class="tab">
+      <h1 style="font-size:1.45rem;font-weight:700;" data-ar="النظام الغذائي">Diet System</h1>
+      <p style="color:var(--muted);margin-bottom:8px;font-size:.92rem;" data-ar="اقتراحات وجبات دقيقة بناءً على أهدافك من المغذيات. تتحدّث يومياً!">Accurate meal suggestions based on your macro targets. Updates daily!</p>
+      <div class="panel"><h3><i class="fa-solid fa-apple-whole"></i> <span data-ar="أهدافك اليومية">Your Daily Targets</span></h3><div id="diet-targets">Calculating...</div></div>
+      
+      <div class="panel" id="diet-progress-bar-panel">
+        <h3><i class="fa-solid fa-chart-pie"></i> <span data-ar="تقدم السعرات اليومي">Today's Calorie Progress</span></h3>
+        <div id="diet-progress-bar">Calculating...</div>
+      </div>
+      
+      <div class="panel" id="diet-plan-panel">
+        <h3 style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><span><i class="fa-solid fa-clipboard-list"></i> <span data-ar="خطة التغذية">My Diet Plan</span></span>
+
+        </h3>
+        <div id="diet-plan-body">Loading...</div>
+      </div>
+      
+      <div class="panel"><h3><i class="fa-solid fa-robot"></i> <span data-ar="وجبات مولّدة بالذكاء الاصطناعي">AI-Generated Meals</span></h3><div id="diet-meals" class="diet-grid">Loading meals...</div></div>
+      <div class="panel">
+        <div class="builder-head">
+          <h3 style="margin:0;"><i class="fa-solid fa-list-check"></i> <span data-ar="سجل الوجبات اليومي">Today's Meal Log</span></h3>
+          <button class="btn primary small" onclick="addManualMealLog()"><i class="fa-solid fa-plus"></i> <span data-ar="تسجيل وجبة">Log Meal</span></button>
+        </div>
+        <div id="diet-log-list"><p style="color:var(--muted);text-align:center;padding:12px;" data-ar="لم تسجل أي وجبات بعد. أضف وجباتك يدوياً بالزر أعلاه.">No meals logged yet. Log your meals manually with the button above.</p></div>
+      </div>
+    </div>
+
+    <div id="tab-timer" class="tab" style="display:none;"></div>
+
+    <div id="tab-scanner" class="tab" style="display:none;"></div>
+
+    
+
+
+
+
+    <div id="tab-weather" class="tab">
+      <h1 style="font-size:1.45rem;font-weight:700;" data-ar="الطقس وسلامة الرياضة الخارجية">Weather &amp; Outdoor Sport Safety</h1>
+      <p style="color:var(--muted);margin-bottom:8px;font-size:.92rem;" data-ar="ظروف مباشرة وتوصيات لكل رياضة للتدريب في الخارج.">Live conditions and per-sport recommendations for training outside.</p>
+      
+      <div class="panel" style="text-align:center;">
+        <div class="weather-cloud-container" id="weather-cloud-container">
+          
+          
+          <div class="weather-shooting-star s1"></div>
+          <div class="weather-shooting-star s2"></div>
+          
+          <div class="weather-stars" id="weather-stars">
+            <div class="weather-star" style="top:10%;left:15%;animation-delay:0s;"></div>
+            <div class="weather-star" style="top:20%;left:80%;animation-delay:0.5s;"></div>
+            <div class="weather-star" style="top:15%;left:50%;animation-delay:1s;"></div>
+            <div class="weather-star" style="top:30%;left:25%;animation-delay:1.5s;"></div>
+            <div class="weather-star" style="top:8%;left:65%;animation-delay:0.3s;"></div>
+            <div class="weather-star" style="top:25%;left:90%;animation-delay:0.8s;"></div>
+            <div class="weather-star" style="top:5%;left:35%;animation-delay:1.2s;"></div>
+            <div class="weather-star" style="top:18%;left:5%;animation-delay:0.6s;"></div>
+          </div>
+          
+          <div class="weather-fog"></div>
+          
+          <div class="weather-moon" id="weather-moon"></div>
+          
+          <div class="weather-sun" id="weather-sun"></div>
+          
+          <div class="weather-clouds-row" id="weather-clouds-row">
+            <div class="weather-cloud weather-cloud-1" data-shape="0"></div>
+            <div class="weather-cloud weather-cloud-2" data-shape="1"></div>
+            <div class="weather-cloud weather-cloud-3" data-shape="2"></div>
+            <div class="weather-cloud weather-cloud-4" data-shape="3"></div>
+            <div class="weather-cloud weather-cloud-5" data-shape="4"></div>
+          </div>
+          
+          <div class="weather-rain" id="weather-rain" style="display:none;">
+            <div class="weather-rain-drop" style="left:10%; animation-delay:0s;"></div>
+            <div class="weather-rain-drop" style="left:30%; animation-delay:0.3s;"></div>
+            <div class="weather-rain-drop" style="left:50%; animation-delay:0.6s;"></div>
+            <div class="weather-rain-drop" style="left:70%; animation-delay:0.2s;"></div>
+            <div class="weather-rain-drop" style="left:90%; animation-delay:0.5s;"></div>
+          </div>
+          
+          <div class="weather-snow" id="weather-snow" style="display:none;">
+            <div class="weather-snow-flake" style="left:10%; animation-delay:0s;">❄</div>
+            <div class="weather-snow-flake" style="left:30%; animation-delay:1s;">❄</div>
+            <div class="weather-snow-flake" style="left:50%; animation-delay:0.5s;">❄</div>
+            <div class="weather-snow-flake" style="left:70%; animation-delay:1.5s;">❄</div>
+            <div class="weather-snow-flake" style="left:90%; animation-delay:0.8s;">❄</div>
+          </div>
+        </div>
+        <div class="weather-temp-card" id="weather-temp-card">
+          <div id="weather-current">--</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3><i class="fa-solid fa-shield-halved"></i> <span class="weather-safety-heading-text" data-ar="سلامة الرياضة الخارجية الآن">Outdoor sport safety right now</span></h3>
+        <div class="weather-search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="weather-search" placeholder="Search sports (e.g. Running, Cycling, Yoga...)" data-ar-ph="ابحث عن رياضات (مثل: الجري، الدراجة، اليوغا...)" oninput="filterSafetyGrid(this.value)" autocomplete="off" />
+          <button class="weather-search-clear" id="weather-search-clear" onclick="document.getElementById('weather-search').value=''; filterSafetyGrid('');" title="Clear search"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="safety-grid" class="safety-grid"><i>...</i></div>
+      </div>
+    </div>
+
+    <div id="tab-moodmorph" class="tab">
+      <h1 style="font-size:1.45rem;font-weight:700;" data-ar="تحول المزاج">MoodMorph</h1>
+      <p style="color:var(--muted);margin-bottom:8px;font-size:.92rem;" data-ar="يتحوّل تمرينك ليناسب مزاجك وطاقتك والطقس في الخارج.">Your workout morphs to match your mood, energy, and the live weather outside.</p>
+      <div class="panel moodmorph-panel">
+        <div class="moodmorph-header">
+          <div class="moodmorph-header-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <div>
+            <h3 style="margin:0;font-size:1.05rem;" data-ar="كيف تشعر الآن؟">How do you feel right now?</h3>
+            <small style="color:var(--muted);font-size:.82rem;" data-ar="اختر المزاج الذي يناسبك.">Pick the mood that fits you best.</small>
+          </div>
+        </div>
+        <div class="mood-cards-grid" id="mood-row">
+          <button class="mood-card" data-mood="stressed" onclick="pickMood(this)">
+            <div class="mood-card-icon mood-icon-stressed"><i class="fa-solid fa-bolt"></i></div>
+            <b data-ar="مجهد">Stressed</b>
+            <small data-ar="متوتر ومُرهق">Tense &amp; overwhelmed</small>
+          </button>
+          <button class="mood-card" data-mood="sad" onclick="pickMood(this)">
+            <div class="mood-card-icon mood-icon-sad"><i class="fa-solid fa-face-frown"></i></div>
+            <b data-ar="منخفض">Low</b>
+            <small data-ar="محبط أو فاقد الحافز">Down or unmotivated</small>
+          </button>
+          <button class="mood-card" data-mood="neutral" onclick="pickMood(this)">
+            <div class="mood-card-icon mood-icon-neutral"><i class="fa-solid fa-face-meh"></i></div>
+            <b data-ar="محايد">Neutral</b>
+            <small data-ar="ثابت ومستعد">Steady &amp; ready</small>
+          </button>
+          <button class="mood-card" data-mood="happy" onclick="pickMood(this)">
+            <div class="mood-card-icon mood-icon-happy"><i class="fa-solid fa-face-smile"></i></div>
+            <b data-ar="سعيد">Happy</b>
+            <small data-ar="نشيط وإيجابي">Upbeat &amp; positive</small>
+          </button>
+          <button class="mood-card" data-mood="pumped" onclick="pickMood(this)">
+            <div class="mood-card-icon mood-icon-pumped"><i class="fa-solid fa-rocket"></i></div>
+            <b data-ar="متحمس">Pumped</b>
+            <small data-ar="مليء بالطاقة">Fully energized</small>
+          </button>
+        </div>
+
+        
+
+
+
+        <div class="mm2-energy">
+          <div class="mm2-energy-head">
+            <span class="mm2-energy-label">
+              <span class="mm2-energy-label-icon" id="mm2-energy-icon"><i class="fa-solid fa-bolt"></i></span>
+              <span class="mm2-energy-label-text">
+                <span data-ar="مستوى الطاقة">Energy level</span>
+                <small data-ar="اسحب لضبط طاقتك">Drag to set your energy</small>
+              </span>
+            </span>
+            <span class="mm2-energy-readout">
+              <span class="mm2-energy-readout-num" id="energy-label">5</span>
+              <span class="mm2-energy-readout-max">/10</span>
+            </span>
+          </div>
+          <div class="mm2-slider-wrap">
+            <input type="range" id="energy" min="1" max="10" value="5" step="1" oninput="updateEnergyLabel(this.value)" aria-label="Energy level" />
+          </div>
+          <div class="mm2-ticks">
+            <span>1</span>
+            <span data-ar="متوسط">5</span>
+            <span>10</span>
+          </div>
+        </div>
+
+        <button class="btn primary moodmorph-go" onclick="generateMoodWorkout()"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-ar="حوّل تمريني">Morph my workout</span></button>
+
+        <div style="margin-top:24px; border-top:1px solid var(--line); padding-top:18px;">
+          <h3 style="margin-bottom:10px;font-size:1rem;"><i class="fa-solid fa-spa" style="color:var(--accent);margin-right:6px;"></i> <span data-ar="بحاجة للاسترخاء بدلاً من ذلك؟">Need to relax instead?</span></h3>
+          <button class="btn ghost meditation-launch-btn" onclick="startMeditation()"><i class="fa-solid fa-lungs"></i> <span data-ar="ابدأ جلسة تأمل">Start Meditation Session</span></button>
+        </div>
+      </div>
+      <div id="mood-result" class="panel hidden"></div>
+      <div id="mood-music" class="panel hidden"><h3><i class="fa-solid fa-music"></i> <span data-ar="قوائم التشغيل الموصى بها">Recommended Playlists</span></h3><div id="playlist-container"></div></div>
+    </div>
+
+    
+    
+
+
+    <div id="tab-recovery" class="tab">
+      <h1 style="font-size:1.45rem;font-weight:700;color:var(--text);">Recovery IQ</h1>
+      <p style="color:var(--text);margin-bottom:8px;font-size:.92rem;" data-ar="مرشد الاستشفاء بالذكاء الاصطناعي — يقرأ تدريبات آخر ٧ أيام + حالتك، ويخبرك بما هو جاهز للتدريب اليوم.">AI recovery guide — it reads your last 7 days of training + how you feel, and tells you exactly what is ready to train today.</p>
+      <div class="panel recovery-screen-panel" id="recovery-screen-container"></div>
+    </div>
+
+    <div id="tab-reminders" class="tab">
+      <h1 style="font-size:1.45rem;font-weight:700;" data-ar="التذكيرات والتقويم">Reminders & Calendar</h1>
+      <p style="color:var(--muted);margin-bottom:8px;font-size:.92rem;" data-ar="لا تفوّت أي تمرين. أنشئ تذكيرات وصدّرها مباشرة إلى تقويم جهازك.">Never miss a workout. Create reminders and export them directly to your device's calendar.</p>
+      <div class="panel">
+        <h3><i class="fa-solid fa-bell"></i> <span data-ar="إنشاء تذكير جديد">Create New Reminder</span></h3>
+        <input type="text" id="rem-title" placeholder="Title (e.g. Morning Run)" data-ar-ph="العنوان (مثل: جري الصباح)" />
+        <div class="rem-datetime-grid">
+          <div class="rem-field-wrap">
+            <label for="rem-date" class="rem-field-label"><i class="fa-solid fa-calendar"></i> <span data-ar="التاريخ">Date</span></label>
+            <input type="date" id="rem-date" min="2026-01-01" max="2036-12-31" />
+          </div>
+          <div class="rem-field-wrap">
+            <label for="rem-time-display" class="rem-field-label"><i class="fa-solid fa-clock"></i> <span data-ar="الوقت">Time</span></label>
+            <button type="button" id="rem-time-display" class="rem-time-display" aria-haspopup="dialog" aria-label="Reminder time: 09:00 AM">
+              <span class="rem-time-digit" data-time-hour>09</span>
+              <span class="rem-time-separator" aria-hidden="true">:</span>
+              <span class="rem-time-digit" data-time-minute>00</span><span class="rem-time-period" data-time-period>AM</span>
+            </button>
+            <input type="hidden" id="rem-time" value="09:00" />
+          </div>
+        </div>
+        <input type="text" id="rem-note" placeholder="Notes (optional)" data-ar-ph="ملاحظات (اختياري)" />
+        <input type="hidden" id="rem-repeat" value="0" />
+        <input type="hidden" id="rem-repeat-days" value="[]" />
+        <div id="rem-repeat-summary" style="display:none;font-size:0.83rem;color:var(--accent);font-weight:600;margin:-4px 0 12px 2px;padding:7px 11px;background:rgba(47,124,255,0.08);border-radius:10px;"></div>
+        <button class="btn primary" onclick="saveReminder()"><i class="fa-solid fa-plus"></i> <span data-ar="إضافة تذكير">Add Reminder</span></button>
+      </div>
+      <div class="panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+          <h3 style="margin:0;"><i class="fa-solid fa-calendar-days"></i> <span data-ar="التذكيرات القادمة">Upcoming Reminders</span></h3>
+        </div>
+        <div id="reminders-list"></div>
+      </div>
+      
+    </div>
+
+    
+
+    <div id="tab-profile" class="tab">
+      <h1 style="font-size:1.45rem;font-weight:700;" data-ar="ملفك الشخصي">Your Profile</h1>
+      <p style="color:var(--muted);margin-bottom:8px;font-size:.92rem;" data-ar="المعلومات الشخصية والإحصاءات الكاملة.">Personal information and lifetime stats.</p>
+      <div class="panel" id="profile-view"></div>
+      <button class="btn ghost" onclick="editProfile()"><i class="fa-solid fa-pencil"></i> <span data-ar="تعديل المعلومات">Edit info</span></button>
+
+      
+      <div id="premium-home-card" class="panel vp-home-card" style="display:none;"></div>
+
+      
+      <div class="panel inbody-card">
+        <div class="inbody-head">
+          <div class="inbody-icon"><i class="fa-solid fa-barcode"></i></div>
+          <div>
+            <h3 data-ar="مسح InBody">InBody Scan</h3>
+            <small data-ar="ارفع ورقة نتائج InBody وسنقرأها تلقائياً.">Upload your InBody result sheet — we'll read it automatically.</small>
+          </div>
+        </div>
+        <label class="inbody-upload-area" id="inbody-profile-upload">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <b data-ar="اضغط لرفع ورقة InBody">Tap to upload InBody sheet</b>
+          <small data-ar="صورة PNG أو JPG لورقة النتائج">PNG or JPG photo of your result sheet</small>
+          <input type="file" id="inbody-profile-file" accept="image/png,image/jpeg" onchange="scanInBodyFromProfile(this)" />
+        </label>
+        <div id="inbody-profile-stats"></div>
+        <div id="inbody-profile-last"></div>
+        <div class="inbody-actions" id="inbody-profile-actions" style="display:none;">
+          <button class="btn ghost small fit" onclick="document.getElementById('inbody-profile-file').click()"><i class="fa-solid fa-rotate-right"></i> <span data-ar="إعادة المسح">Re-scan</span></button>
+          <button class="btn primary small fit" onclick="applyInBodyToProfile()"><i class="fa-solid fa-check"></i> <span data-ar="تطبيق على الملف">Apply to Profile</span></button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3><i class="fa-solid fa-bullseye"></i> <span data-ar="خطة هدف اللياقة">Fitness Goal Plan</span></h3>
+        <div id="profile-goal-plan"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <button class="btn primary fit" onclick="openGoalModal(true)"><i class="fa-solid fa-pen-to-square"></i> <span data-ar="تعديل خطة الهدف">Edit Goal Plan</span></button>
+          
+
+
+          <button class="btn ghost fit" onclick="autoSetGoalWeightFromProfile()"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-ar="ضبط تلقائي للوزن المستهدف">Auto-Set Goal Weight</span></button>
+        </div>
+      </div>
+      
+
+
+
+
+
+
+
+
+      <div class="panel busy-mode-panel" id="profile-busy-panel">
+        <div class="busy-mode-header">
+          <div class="busy-mode-icon"><i class="fa-solid fa-suitcase-rolling"></i></div>
+          <div>
+            <h3 style="margin:0;font-size:1.05rem;"><span data-ar="مشغول أو مسافر؟">Busy / Traveling?</span></h3>
+            <small style="color:var(--muted);font-size:.82rem;" data-ar="اضبط شدة تمرينك أو أوقفه مؤقتاً.">Adjust workout intensity or pause it entirely.</small>
+          </div>
+        </div>
+        <p style="color:var(--muted);font-size:.88rem;margin:12px 0;" data-ar="فعّل هذا الوضع عندما تكون مسافراً أو مشغولاً. سيقلل النظام من مدة التمارين اليومية ولن يكسر سلسلتك إذا فاتك يوم.">Turn this on when you're traveling or too busy. The app will reduce daily workout durations and won't break your streak if you miss a day.</p>
+        <div class="busy-mode-toggle-row">
+          <div class="busy-mode-toggle-label">
+            <b data-ar="وضع الانشغال">Busy Mode</b>
+            <small data-ar="يقلل مدة التمارين إلى النصف.">Halves workout duration.</small>
+          </div>
+          <div class="toggle-group"><button class="toggle-btn active" id="busy-off-btn" onclick="setBusyMode(false)" data-ar="إيقاف">Off</button><button class="toggle-btn" id="busy-on-btn" onclick="setBusyMode(true)" data-ar="تشغيل">On</button></div>
+        </div>
+        
+
+        <div class="busy-mode-toggle-row" style="margin-top:10px;">
+          <div class="busy-mode-toggle-label">
+            <b data-ar="إيقاف التدريب">Stop Training</b>
+            <small data-ar="يوقف التمارين اليومية مؤقتاً دون فقدان سلسلتك.">Pause daily workouts without losing your streak.</small>
+          </div>
+          <div class="toggle-group"><button class="toggle-btn active" id="stop-off-btn" onclick="setStopTraining(false)" data-ar="استئناف">Resume</button><button class="toggle-btn" id="stop-on-btn" onclick="setStopTraining(true)" data-ar="إيقاف">Stop</button></div>
+        </div>
+        <div id="busy-mode-banner" style="display:none;margin-top:12px;padding:10px 14px;background:var(--amber-bg);border:1px solid var(--amber);border-radius:10px;font-size:.85rem;color:var(--amber);">
+          <i class="fa-solid fa-circle-info"></i> <span data-ar="وضع الانشغال مفعّل — تم تعديل خطتك لتكون أخف.">Busy mode is on — your plan has been adjusted to be lighter.</span>
+        </div>
+        <div id="stop-training-banner" style="display:none;margin-top:10px;padding:10px 14px;background:#fdeaea;border:1px solid #e57373;border-radius:10px;font-size:.85rem;color:#c62828;">
+          <i class="fa-solid fa-pause-circle"></i> <span data-ar="التدريب متوقف مؤقتاً — استأنف متى شئت.">Training paused — resume any time.</span>
+        </div>
+      </div>
+      
+      <div class="profile-mobile-actions" id="profile-mobile-actions">
+        <button class="profile-action-btn profile-action-settings" onclick="showTab('settings')"><i class="fa-solid fa-gear"></i> <span data-ar="الإعدادات">Settings</span></button>
+        <button class="profile-action-btn profile-action-logout" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> <span data-ar="تسجيل الخروج">Log out</span></button>
+      </div>
+    </div>
+
+    <div id="tab-settings" class="tab">
+      <h1 style="font-size:1.45rem;font-weight:700;" data-ar="الإعدادات">Settings</h1>
+      <p style="color:var(--muted);margin-bottom:8px;font-size:.92rem;" data-ar="خصّص تجربتك.">Customize your experience.</p>
+      <div class="panel">
+        <div class="settings-row">
+          <div><b data-ar="وضع المظهر">Theme Mode</b><small data-ar="بدّل بين المظهر الفاتح والداكن.">Switch between light and dark appearance.</small></div>
+          <div class="toggle-group"><button class="toggle-btn active" id="theme-light-btn" onclick="setTheme('light')" data-ar="فاتح">Light</button><button class="toggle-btn" id="theme-dark-btn" onclick="setTheme('dark')" data-ar="داكن">Dark</button></div>
+        </div>
+        <div class="settings-row">
+          <div><b data-ar="اللغة">Language</b><small data-ar="اختر لغتك المفضلة.">Select your preferred language.</small></div>
+          <div class="toggle-group"><button class="toggle-btn active" id="lang-en-btn" onclick="setLang('en')" data-ar="الإنجليزية">English</button><button class="toggle-btn" id="lang-ar-btn" onclick="setLang('ar')">العربية</button></div>
+        </div>
+        <div class="settings-row">
+          <div><b data-ar="موقع الطقس">Weather Location</b><small data-ar="فعّل للحصول على تنبيهات الطقس حسب موقعك.">Enable to get live weather alerts based on your location.</small></div>
+          <div class="toggle-group"><button class="toggle-btn active" id="loc-on-btn" onclick="setLoc(true)" data-ar="تشغيل">On</button><button class="toggle-btn" id="loc-off-btn" onclick="setLoc(false)" data-ar="إيقاف">Off</button></div>
+        </div>
+        
+
+
+        <div class="settings-row">
+          <div><b data-ar="كاميرا الذكاء الاصطناعي">AI Camera</b><small data-ar="يستخدمها فحص الأداء وعدّاد التكرارات. يطلب التطبيق الإذن مرة واحدة فقط عند أول استخدام، وتتحكم به من هنا لاحقاً.">Used by Form Check and the AI Rep Counter. The app asks for permission only once — on first use — and you control it here afterwards.</small></div>
+          <div class="toggle-group"><button class="toggle-btn active" id="cam-on-btn" onclick="setCamera(true)" data-ar="تشغيل">On</button><button class="toggle-btn" id="cam-off-btn" onclick="setCamera(false)" data-ar="إيقاف">Off</button></div>
+        </div>
+        
+        <div class="settings-row">
+          <div><b data-ar="وحدات القياس">Units</b><small data-ar="بدّل بين المتري (كجم/سم) والإمبراطوري (رطل/قدم).">Switch between Metric (kg, cm) and Imperial (lb, ft).</small></div>
+          <div class="toggle-group"><button class="toggle-btn active" id="unit-metric-btn" onclick="setUnits('metric')" data-ar="متري">Metric</button><button class="toggle-btn" id="unit-imperial-btn" onclick="setUnits('imperial')" data-ar="إمبراطوري">Imperial</button></div>
+        </div>
+        
+        
+
+
+        <div class="settings-row settings-row-notif">
+          <div><b data-ar="الإشعارات المحلية">Local Notifications</b><small id="notif-status-line" data-ar="تذكيرات التمارين والتذكيرات المجدولة عبر خدمة التطبيق.">Workout and reminder alerts via the service worker.</small>
+          </div>
+          <div class="toggle-group"><button class="toggle-btn active" id="notif-on-btn" onclick="setNotifications(true)" data-ar="تشغيل">On</button><button class="toggle-btn" id="notif-off-btn" onclick="setNotifications(false)" data-ar="إيقاف">Off</button></div>
+        </div>
+        
+        <div class="settings-row">
+          <div><b data-ar="المؤثرات الصوتية">Sound Effects</b><small data-ar="أصوات أزرار قصيرة ومُرضية عند النقر والتبديل وإكمال الأهداف.">Short, satisfying taps for buttons, toggles and completed goals.</small></div>
+          <div class="toggle-group"><button class="toggle-btn active" id="sound-on-btn" onclick="setSounds(true)" data-ar="تشغيل">On</button><button class="toggle-btn" id="sound-off-btn" onclick="setSounds(false)" data-ar="إيقاف">Off</button></div>
+        </div>
+        
+        <div class="settings-row settings-row-data">
+          <div><b data-ar="تصدير / استيراد البيانات">Data Export / Import</b><small data-ar="نسخ احتياطي كامل (JSON) أو تصدير الجلسات وسجل الوجبات (CSV).">Full backup (JSON) or export sessions &amp; diet log (CSV).</small></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+            <button class="btn ghost small" onclick="exportDataJSON()"><i class="fa-solid fa-file-code"></i> <span data-ar="تصدير JSON">Export JSON</span></button>
+            <button class="btn ghost small" onclick="exportDataCSV()"><i class="fa-solid fa-file-csv"></i> <span data-ar="تصدير CSV">Export CSV</span></button>
+            <button class="btn ghost small" onclick="document.getElementById('import-file-input').click()"><i class="fa-solid fa-file-import"></i> <span data-ar="استيراد">Import</span></button>
+            <input type="file" id="import-file-input" accept=".json,.csv" style="display:none;" onchange="importDataFile(this)" />
+          </div>
+        </div>
+        
+
+
+
+
+
+
+
+      </div>
+      
+
+      
+
+
+
+
+      
+
+    </div>
+  </main>
+</section>
+
+
+    <nav id="bottom-nav" class="bottom-nav">
+      <div class="bottom-nav-items">
+        <button class="bottom-nav-item active" data-btab="home" onclick="showTab('home')" aria-label="Home">
+          <div class="v-nav-active-pill">
+            <i class="fa-solid fa-house"></i>
+            <span class="v-nav-lbl" data-ar="الرئيسية">HOME</span>
+          </div>
+        </button>
+        <button class="bottom-nav-item" data-btab="sports" onclick="showTab('sports')" aria-label="Sports & Tracker">
+          <div class="v-nav-active-pill">
+            <i class="fa-solid fa-dumbbell"></i>
+            <span class="v-nav-lbl" data-ar="الرياضة<br>والتتبع">SPORTS &amp;<br>TRACKER</span>
+          </div>
+        </button>
+        <button class="bottom-nav-item" data-btab="daily" onclick="showTab('daily')" aria-label="Daily Workouts">
+          <div class="v-nav-active-pill">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span class="v-nav-lbl" data-ar="التمارين<br>اليومية">DAILY<br>WORKOUTS</span>
+          </div>
+        </button>
+        <button class="bottom-nav-item" data-btab="diet" onclick="showTab('diet')" aria-label="Diet">
+          <div class="v-nav-active-pill">
+            <i class="fa-solid fa-apple-whole"></i>
+            <span class="v-nav-lbl" data-ar="الغذاء">DIET</span>
+          </div>
+        </button>
+        <button class="bottom-nav-item" data-btab="more" onclick="toggleBottomNavMore()" aria-label="More">
+          <div class="v-nav-active-pill">
+            <svg class="v-more-icon-svg" width="22" height="15" viewBox="0 0 22 15" fill="currentColor" aria-hidden="true">
+              <rect x="0" y="0" width="4.8" height="4.8" rx="1.6"/>
+              <rect x="8.6" y="0" width="4.8" height="4.8" rx="1.6"/>
+              <rect x="17.2" y="0" width="4.8" height="4.8" rx="1.6"/>
+              <rect x="0" y="9.5" width="4.8" height="4.8" rx="1.6"/>
+              <rect x="8.6" y="9.5" width="4.8" height="4.8" rx="1.6"/>
+              <rect x="17.2" y="9.5" width="4.8" height="4.8" rx="1.6"/>
+            </svg>
+            <span class="v-nav-lbl" data-ar="المزيد">MORE</span>
+          </div>
+        </button>
+      </div>
+    </nav>
+    <div id="bottom-nav-more" class="bottom-nav-more">
+      <div class="bottom-nav-more-rows">
+        <!-- Row 1: 4 items -->
+        <div class="bottom-nav-more-row row-4">
+          <button class="bottom-nav-more-item" onclick="showTab('logger');closeBottomNavMore()">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span data-ar="مسجل التمارين">WORKOUT LOGGER</span>
+          </button>
+          <button class="bottom-nav-more-item" data-more="mood" onclick="showTab('moodmorph');closeBottomNavMore()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span data-ar="مود مورف">MOODMORPH</span>
+          </button>
+          <button class="bottom-nav-more-item" onclick="showTab('streaks');closeBottomNavMore()">
+            <i class="fa-solid fa-fire"></i>
+            <span data-ar="السلاسل">STREAKS</span>
+          </button>
+          <button class="bottom-nav-more-item" onclick="showTab('weather');closeBottomNavMore()">
+            <i class="fa-solid fa-cloud-sun"></i>
+            <span data-ar="الطقس">WEATHER</span>
+          </button>
+        </div>
+        <!-- Row 2: 3 items (Premium) or 2 items (Non-Premium) -->
+        <div class="bottom-nav-more-row row-3">
+          <button class="bottom-nav-more-item" onclick="showTab('reminders');closeBottomNavMore()">
+            <i class="fa-solid fa-bell"></i>
+            <span data-ar="التذكيرات">REMINDERS</span>
+          </button>
+          <button class="bottom-nav-more-item" onclick="showTab('profile');closeBottomNavMore()">
+            <i class="fa-solid fa-user"></i>
+            <span data-ar="الملف">PROFILE</span>
+          </button>
+          <button class="bottom-nav-more-item bottom-nav-more-recovery" onclick="showTab('recovery');closeBottomNavMore()">
+            <i class="fa-solid fa-battery-three-quarters"></i>
+            <span data-ar="الاستشفاء">RECOVERY IQ</span>
+          </button>
+        </div>
+        <!-- Row 3: 2 items (Settings & Log Out) -->
+        <div class="bottom-nav-more-row row-2">
+          <button class="bottom-nav-more-item" onclick="showTab('settings');closeBottomNavMore()">
+            <i class="fa-solid fa-gear"></i>
+            <span data-ar="الإعدادات">SETTINGS</span>
+          </button>
+          <button class="bottom-nav-more-item bottom-nav-more-logout" onclick="closeBottomNavMore();logout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span data-ar="تسجيل الخروج">LOG OUT</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+<div id="session-overlay">
+  <button class="session-exit-btn" onclick="exitSession()" aria-label="Close"></button>
+  <div class="session-content">
+    <h2 id="session-sport-name"></h2>
+    <div id="session-timer" class="session-timer">00:00</div>
+    <div id="session-calories" class="session-calories"><i class="fa-solid fa-fire"></i> 0 kcal</div>
+    <div id="session-distance" style="font-size:1.1rem;color:var(--accent);font-weight:600;margin-bottom:20px;display:none;"></div>
+    <div class="session-actions">
+      <button class="btn primary" onclick="stopLiveSession()"><i class="fa-solid fa-stop"></i> <span data-ar="إيقاف وتسجيل">Stop & Log</span></button>
+      <button class="btn ghost" id="session-pause-btn" onclick="pauseLiveSession()"><i class="fa-solid fa-pause"></i> <span data-ar="إيقاف مؤقت (60ث)">Pause (60s)</span></button>
+    </div>
+    <div id="session-pause-timer" class="session-pause-timer hidden"><span data-ar="استئناف خلال">Resuming in</span> <b id="pause-countdown">60</b><span data-ar="ثانية...">s...</span></div>
+    <div class="session-playlist-container" id="session-playlist-container"></div>
+  </div>
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+<div id="add-athlete-modal" class="modal-overlay" style="z-index:10002;">
+  <div class="modal-content" style="max-width:460px;">
+    <button class="modal-close" onclick="closeModal('add-athlete-modal')"></button>
+    <h3><i class="fa-solid fa-user-plus"></i> <span data-ar="إضافة رياضي">Add Athlete</span></h3>
+    <form onsubmit="return addAthlete(event)" style="margin-top:16px;">
+      <label data-ar="الاسم الكامل">Full Name</label>
+      <input type="text" id="add-athlete-name" placeholder="e.g. Alex Johnson" required data-ar-ph="مثال: أليكس جونسون" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div><label data-ar="الرياضة">Sport</label><select id="add-athlete-sport" required><option value="" data-ar="اختر…">Select…</option><option>Running</option><option>Cycling</option><option>Swimming</option><option>Strength</option><option>Football</option><option>Basketball</option><option>Tennis</option><option>HIIT</option><option>Yoga</option><option>Boxing</option></select></div>
+        <div><label data-ar="المستوى">Level</label><select id="add-athlete-level" required><option value="" data-ar="اختر…">Select…</option><option data-ar="مبتدئ">Beginner</option><option data-ar="متوسط">Intermediate</option><option data-ar="متقدم">Advanced</option></select></div>
+      </div>
+      <label data-ar="البريد الإلكتروني">Email</label>
+      <input type="email" id="add-athlete-email" placeholder="Real athlete email" required data-ar-ph="بريد الرياضي الإلكتروني" />
+      <label data-ar="ملاحظات">Notes</label>
+      <textarea id="add-athlete-notes" rows="2" placeholder="Any notes about this athlete…" style="resize:vertical;" data-ar-ph="أي ملاحظات حول هذا الرياضي…"></textarea>
+      <button type="submit" class="btn primary" style="margin-top:12px;"><i class="fa-solid fa-plus"></i> <span data-ar="إضافة للقائمة">Add to Roster</span></button>
+    </form>
+    <p id="add-athlete-msg" class="msg"></p>
+  </div>
+</div>
+
+
+
+
+
+<div id="athlete-detail-modal" class="modal-overlay" style="z-index:10002;">
+  <div class="modal-content" style="max-width:560px;">
+    <button class="modal-close" onclick="closeModal('athlete-detail-modal')"></button>
+    <div id="athlete-detail-body"></div>
+  </div>
+</div>
+
+
+<div id="new-plan-modal" class="modal-overlay" style="z-index:10002;">
+  <div class="modal-content" style="max-width:560px;">
+    <button class="modal-close" onclick="closeModal('new-plan-modal')"></button>
+    <h3><i class="fa-solid fa-clipboard-list"></i> <span data-ar="إنشاء خطة تدريب جديدة">Create New Training Plan</span></h3>
+    <p style="margin-bottom:16px;" data-ar="أنشئ قالب خطة قابل لإعادة الاستخدام يمكنك تعيينه لأي من رياضيك.">Build a reusable plan template you can assign to any of your athletes.</p>
+    <form onsubmit="return createPlan(event)" style="margin-top:8px;">
+      <label><span data-ar="اسم الخطة">Plan Name</span> <span style="color:var(--red);">*</span></label>
+      <input type="text" id="np-name" placeholder="e.g. Off-Season Strength Block" required data-ar-ph="مثال: كتلة قوة خارج الموسم" />
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+        <div>
+          <label><span data-ar="الفئة">Category</span> <span style="color:var(--red);">*</span></label>
+          <select id="np-category" required onchange="updatePlanGoalOptions()">
+            <option value="" data-ar="اختر…">Select…</option>
+            <option>Running</option><option>Cycling</option><option>Swimming</option>
+            <option>Strength</option><option>HIIT</option><option>CrossFit</option>
+            <option>Yoga</option><option>Pilates</option><option>Boxing</option>
+            <option>Martial Arts</option><option>Football</option><option>Basketball</option>
+            <option>Tennis</option><option>Rowing</option><option>Triathlon</option>
+            <option>Rehabilitation</option><option>General Fitness</option>
+          </select>
+        </div>
+        <div>
+          <label><span data-ar="المستوى">Difficulty</span> <span style="color:var(--red);">*</span></label>
+          <select id="np-difficulty" required>
+            <option value="" data-ar="اختر…">Select…</option>
+            <option data-ar="مبتدئ">Beginner</option><option data-ar="متوسط">Intermediate</option><option data-ar="متقدم">Advanced</option><option data-ar="نخبة">Elite</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+        <div>
+          <label><span data-ar="المدة (أسابيع)">Duration (weeks)</span> <span style="color:var(--red);">*</span></label>
+          <select id="np-duration" required>
+            <option value="" data-ar="اختر…">Select…</option>
+            <option data-ar="أسبوعان">2 weeks</option><option data-ar="4 أسابيع">4 weeks</option><option data-ar="6 أسابيع">6 weeks</option>
+            <option data-ar="8 أسابيع">8 weeks</option><option data-ar="12 أسبوعاً">12 weeks</option><option data-ar="16 أسبوعاً">16 weeks</option>
+          </select>
+        </div>
+        <div>
+          <label><span data-ar="الجلسات / أسبوع">Sessions / week</span> <span style="color:var(--red);">*</span></label>
+          <select id="np-sessions" required>
+            <option value="" data-ar="اختر…">Select…</option>
+            <option data-ar="جلسة واحدة">1 session</option><option data-ar="جلستان">2 sessions</option><option data-ar="3 جلسات">3 sessions</option>
+            <option data-ar="4 جلسات">4 sessions</option><option data-ar="5 جلسات">5 sessions</option><option data-ar="6 جلسات">6 sessions</option><option data-ar="7 جلسات">7 sessions</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+        <div>
+          <label><span data-ar="الهدف الأساسي">Primary Goal</span> <span style="color:var(--red);">*</span></label>
+          <select id="np-goal" required>
+            <option value="" data-ar="اختر…">Select…</option>
+            <option data-ar="بناء العضلات">Build Muscle</option><option data-ar="فقدان الوزن">Lose Weight</option><option data-ar="زيادة القوة">Increase Strength</option>
+            <option data-ar="تحسين التحمل">Improve Endurance</option><option data-ar="تعزيز السرعة">Boost Speed</option><option data-ar="تحسين المرونة">Enhance Mobility</option>
+            <option data-ar="الأداء الرياضي">Sports Performance</option><option data-ar="إعادة التأهيل">Rehabilitation</option><option data-ar="الحفاظ على اللياقة">Maintain Fitness</option>
+          </select>
+        </div>
+        <div>
+          <label data-ar="المعدات">Equipment</label>
+          <select id="np-equipment">
+            <option data-ar="وزن الجسم فقط">Bodyweight Only</option><option>Dumbbells</option><option>Barbell</option>
+            <option data-ar="كettelbell">Kettlebells</option><option data-ar="أحزان المقاومة">Resistance Bands</option><option data-ar="أجهزة">Machines</option>
+            <option data-ar="صالة كاملة">Full Gym</option><option data-ar="خارجي">Outdoor</option><option data-ar="مختلط">Mixed</option>
+          </select>
+        </div>
+      </div>
+
+      <label style="margin-top:14px;" data-ar="التركيز المستهدف (اختر واحدة أو أكثر)">Target Focus (select one or more)</label>
+      <div id="np-focus-chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
+        <button type="button" class="focus-chip" onclick="this.classList.toggle('selected')" data-ar="كامل الجسم">Full Body</button>
+        <button type="button" class="focus-chip" onclick="this.classList.toggle('selected')" data-ar="الجزء العلوي">Upper Body</button>
+        <button type="button" class="focus-chip" onclick="this.classList.toggle('selected')" data-ar="الجزء السفلي">Lower Body</button>
+        <button type="button" class="focus-chip" onclick="this.classList.toggle('selected')" data-ar="العضلات الأساسية">Core</button>
+        <button type="button" class="focus-chip" onclick="this.classList.toggle('selected')" data-ar="الكارديو">Cardio</button>
+        <button type="button" class="focus-chip" onclick="this.classList.toggle('selected')" data-ar="المرونة">Mobility</button>
+        <button type="button" class="focus-chip" onclick="this.classList.toggle('selected')" data-ar="القوة">Power</button>
+        <button type="button" class="focus-chip" onclick="this.classList.toggle('selected')" data-ar="البليومتريك">Plyometrics</button>
+      </div>
+
+      <label style="margin-top:14px;" data-ar="الوصف / الملاحظات">Description / Notes</label>
+      <textarea id="np-desc" rows="3" placeholder="Briefly describe the plan's purpose, who it suits, key milestones…" style="resize:vertical;" data-ar-ph="صف باختصار هدف الخطة، ومن تناسبها، أهم المعالم…"></textarea>
+
+      <label style="display:flex;align-items:center;gap:8px;margin-top:14px;cursor:pointer;font-weight:500;">
+        <input type="checkbox" id="np-autogen" checked style="width:auto;" />
+        <span data-ar="إنشاء تمارين أسبوعية نموذجية تلقائياً بناءً على الاختيارات">Auto-generate sample weekly workouts based on selections</span>
+      </label>
+
+      <div id="np-preview" style="display:none;margin-top:14px;background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:10px;padding:12px 14px;"></div>
+
+      <div style="display:flex;gap:10px;margin-top:18px;">
+        <button type="button" class="btn ghost" onclick="closeModal('new-plan-modal')" style="flex:1;" data-ar="إلغاء">Cancel</button>
+        <button type="submit" class="btn primary" style="flex:2;"><i class="fa-solid fa-plus"></i> <span data-ar="إنشاء الخطة">Create Plan</span></button>
+      </div>
+    </form>
+    <p id="new-plan-msg" class="msg"></p>
+  </div>
+</div>
+
+
+
+<div id="meal-modal" class="modal-overlay">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('meal-modal')"></button>
+    <h3 id="modal-title"></h3>
+    <p id="modal-desc"></p>
+    <div id="modal-macros" class="diet-macros" style="margin-top:10px;"></div>
+    <h4 id="modal-ing-title" data-ar="التغذية والمكونات">Nutrition & Ingredients</h4>
+    <ul id="modal-ingredients"></ul>
+    <h4 id="modal-rec-title" data-ar="خطوات التحضير">Recipe Steps</h4>
+    <ol id="modal-recipe"></ol>
+    
+
+    <button id="meal-modal-log-btn" class="btn primary small" style="width:100%;margin-top:14px;" onclick="logCurrentMealFromModal()"><i class="fa-solid fa-plus"></i> <span data-ar="تسجيل هذه الوجبة">Log this meal</span></button>
+  </div>
+</div>
+
+<div id="sport-modal" class="modal-overlay" style="z-index: 9999;">
+  <div class="modal-content sport-modal-content">
+    <div class="sport-modal-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+      <h3 id="sport-modal-title" style="margin:0;font-size:1.35rem;font-weight:800;"></h3>
+      <button class="modal-close" onclick="closeModal('sport-modal')" style="position:static;margin:0;"></button>
+    </div>
+    <p id="sport-modal-desc" style="color:var(--muted); margin:0 0 16px;"></p>
+    <h4 data-ar="المعدات المطلوبة" style="margin:12px 0 10px;font-size:1.05rem;">Equipment Needed</h4>
+    <div id="sport-modal-equip"></div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line);">
+      <h4 data-ar="أماكن قريبة" style="margin:0 0 4px;font-size:1rem;">Nearby Places</h4>
+      <p style="font-size:.88rem;color:var(--muted);margin-bottom:12px;" data-ar="ابحث عن ملاعب أو صالات رياضية أو ملاعب محلية بالقرب منك.">Find local courts, gyms, or fields near you.</p>
+      <button class="btn primary" id="sport-modal-map-btn" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 20px;font-size:.95rem;font-weight:700;border-radius:14px;"><i class="fa-solid fa-map-location-dot" style="font-size:1.15rem;"></i> <span data-ar="ابحث في خرائط Google">Find on Google Maps</span></button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<div id="edit-info-modal" class="modal-overlay" style="z-index: 10070;">
+  <div class="modal-content edit-info-content">
+    <button class="modal-close" onclick="closeModal('edit-info-modal')"></button>
+    <h3><i class="fa-solid fa-user-pen"></i> <span data-ar="تعديل معلوماتي">Edit My Info</span></h3>
+    <div id="edit-info-body"></div>
+    <div class="edit-info-actions">
+      <button type="button" class="btn ghost" onclick="closeModal('edit-info-modal')"><i class="fa-solid fa-xmark"></i> <span data-ar="إلغاء">Cancel</span></button>
+      <button type="button" class="btn primary" id="edit-info-save-btn" onclick="saveEditInfo()"><i class="fa-solid fa-check"></i> <span data-ar="حفظ التغييرات">Save Changes</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="sport-search-modal" class="modal-overlay" style="z-index: 9998;">
+  <div class="modal-content" style="max-width: 600px; height: 80vh; display: flex; flex-direction: column;">
+    <button class="modal-close" onclick="closeModal('sport-search-modal')" style="align-self: flex-end; margin-bottom: -10px;"></button>
+    <h3 data-ar="استكشف جميع الرياضات الـ 100">Explore All 100 Sports</h3>
+    <input type="text" id="sport-search-input" placeholder="Search sports..." oninput="renderSportSearchList()" style="margin-bottom: 16px;" data-ar-ph="ابحث عن رياضة...">
+    
+
+
+
+    <div id="sport-search-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;">
+      <div id="sport-search-grid" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;"></div>
+    </div>
+  </div>
+</div>
+
+<div id="goal-modal" class="modal-overlay">
+  <div class="modal-content" style="max-width:520px;">
+    <button class="modal-close" onclick="closeGoalModal()"></button>
+    <h3><i class="fa-solid fa-bullseye"></i> <span data-ar="هدف اللياقة التفصيلي">Your Detailed Fitness Goal</span></h3>
+    <div id="goal-modal-content"></div>
+    <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:16px;">
+      <label style="font-weight:600;margin-bottom:6px;display:block;" data-ar="تفاصيل إضافية للهدف">Additional Goal Details</label>
+      <textarea id="goal-extra-notes" rows="3" placeholder="Describe your goal in more detail..." style="width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:.9rem;resize:vertical;background:var(--white);color:var(--text);" data-ar-ph="صف هدفك بمزيد من التفصيل..."></textarea>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+        <div><label style="font-size:.85rem;" data-ar="الوزن المستهدف (كجم)">Target Weight (kg)</label><input type="number" id="goal-target-weight" placeholder="e.g. 75" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.9rem;background:var(--white);color:var(--text);" data-ar-ph="مثال: 75" /></div>
+        <div><label style="font-size:.85rem;" data-ar="التاريخ المستهدف">Target Date</label><input type="date" id="goal-target-date" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.9rem;background:var(--white);color:var(--text);" /></div>
+      </div>
+      <div style="margin-top:12px;">
+        <label style="font-size:.85rem;" data-ar="الأهداف الأسبوعية المصغرة">Weekly Mini-Goals</label>
+        <textarea id="goal-weekly-targets" rows="2" placeholder="e.g. Run 3x per week, Lose 0.5kg..." style="width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:.9rem;resize:vertical;background:var(--white);color:var(--text);" data-ar-ph="مثال: اركض 3 مرات أسبوعياً، افقد 0.5 كجم..."></textarea>
+      </div>
+    </div>
+    <button class="btn primary" onclick="closeGoalModal()" style="margin-top: 20px;" data-ar="حفظ ومتابعة">Save & Continue</button>
+  </div>
+</div>
+
+<div id="welcome-modal" class="modal-overlay">
+  <div class="modal-content" style="text-align:center;">
+    <button class="modal-close" onclick="closeModal('welcome-modal')" style="align-self: flex-end; margin-bottom: -10px;"></button>
+    <h2 style="margin-bottom:8px;" data-ar="مرحباً بك في فولتا! 🚀">Welcome to Volta! 🚀</h2>
+    <p style="color:var(--muted); margin-bottom:24px;" data-ar="رفيقك المتكامل للياقة الذكية. إليك ما يمكنك فعله:">Your all-in-one smart fitness companion. Here is what you can do:</p>
+    <div class="welcome-feature"><i class="fa-solid fa-dumbbell"></i><div><b data-ar="الرياضة والتتبع">Sports & Tracker</b><small data-ar="سجّل جلساتك المباشرة بالمؤقت وحساب السعرات.">Log live sessions with timers and calorie tracking.</small></div></div>
+    <div class="welcome-feature"><i class="fa-solid fa-clipboard-check"></i><div><b data-ar="التمرين اليومي">Daily Exercise</b><small data-ar="خطتك التدريبية اليومية مع مؤقتات وتتبّع للتقدم.">Your daily training plan with guided timers and progress tracking.</small></div></div>
+    <div class="welcome-feature"><i class="fa-solid fa-cloud-arrow-up"></i><div><b data-ar="مزامنة سحابية">Cloud Sync</b><small data-ar="تقدمك محفوظ على السيرفر ويتبعك على كل جهاز.">Your progress is saved to your server and follows you to any device.</small></div></div>
+    <div class="welcome-feature"><i class="fa-solid fa-utensils"></i><div><b data-ar="النظام الغذائي">Diet System</b><small data-ar="احصل على وجبات ومغذيات دقيقة تناسب أهدافك.">Get accurate meals and macros tailored to your goals.</small></div></div>
+    <div class="welcome-feature"><i class="fa-solid fa-calculator"></i><div><b data-ar="حاسبة اللياقة">Fitness Calculator</b><small data-ar="اعرف متى بالضبط ستصل إلى وزنك المستهدف.">Find out exactly when you'll hit your target weight.</small></div></div>
+    <button class="btn primary" onclick="closeModal('welcome-modal')" style="margin-top:24px;" data-ar="هيا بنا!">Let's Go!</button>
+  </div>
+</div>
+
+
+
+
+<div id="coach-profile-modal" class="modal-overlay" style="z-index:10004;">
+  <div class="modal-content" style="max-width:480px;">
+    <button class="modal-close" onclick="closeModal('coach-profile-modal')" style="align-self: flex-end; margin-bottom: -10px;"></button>
+    <div id="coach-profile-modal-body"></div>
+  </div>
+</div>
+
+
+<div id="coach-payment-modal" class="modal-overlay" style="z-index:10005;">
+  <div class="modal-content" style="max-width:440px;">
+    <button class="modal-close" onclick="closeModal('coach-payment-modal')" style="align-self: flex-end; margin-bottom: -10px;"></button>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+      <i class="fa-solid fa-lock" style="color:var(--green);font-size:1.1rem;"></i>
+      <h2 style="margin:0;" data-ar="توظيف المدرب">Hire Coach</h2>
+    </div>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:16px;" data-ar="أدخل بيانات الدفع لتوظيف هذا المدرب.">Enter your payment details to hire this coach.</p>
+    <div style="background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:10px;padding:12px 14px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <b id="coach-pay-name" style="font-size:.95rem;">Coach Name</b>
+        <b id="coach-pay-price" style="font-size:1.3rem;color:var(--accent);">$0.00</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);">
+        <span data-ar="رسوم المنصة (10%)">Platform fee (10%)</span>
+        <span id="coach-pay-fee">$0.00</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--green);">
+        <span data-ar="يدفع المدرب (90%)">Coach receives (90%)</span>
+        <span id="coach-pay-payout">$0.00</span>
+      </div>
+    </div>
+    <label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:4px;" data-ar="اسم حامل البطاقة">Cardholder name</label>
+    <input id="coach-pay-card-name" type="text" placeholder="Alex Johnson" autocomplete="cc-name" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font-size:.95rem;margin-bottom:12px;background:var(--white);color:var(--text);" />
+    <label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:4px;" data-ar="رقم البطاقة">Card number</label>
+    <div style="position:relative;margin-bottom:12px;">
+      <input id="coach-pay-card-number" type="text" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" autocomplete="cc-number" style="width:100%;padding:11px 44px 11px 12px;border:1px solid var(--line);border-radius:8px;font-size:.95rem;background:var(--white);color:var(--text);font-family:monospace;letter-spacing:.5px;" oninput="VoltaMarketplace.formatCardNumber(this)" />
+      <i class="fa-regular fa-credit-card" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1rem;"></i>
+    </div>
+    <div style="display:flex;gap:12px;margin-bottom:12px;">
+      <div style="flex:1;">
+        <label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:4px;" data-ar="تاريخ الانتهاء">Expiry</label>
+        <input id="coach-pay-card-expiry" type="text" inputmode="numeric" maxlength="5" placeholder="MM/YY" autocomplete="cc-exp" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font-size:.95rem;background:var(--white);color:var(--text);font-family:monospace;" oninput="VoltaMarketplace.formatCardExpiry(this)" />
+      </div>
+      <div style="flex:1;">
+        <label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:4px;" data-ar="رمز الأمان (CVC)">CVC</label>
+        <input id="coach-pay-card-cvc" type="text" inputmode="numeric" maxlength="4" placeholder="123" autocomplete="cc-csc" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font-size:.95rem;background:var(--white);color:var(--text);font-family:monospace;" />
+      </div>
+    </div>
+    <label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:4px;" data-ar="الرمز البريدي">ZIP / Postal code</label>
+    <input id="coach-pay-card-zip" type="text" inputmode="numeric" maxlength="10" placeholder="10001" autocomplete="postal-code" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font-size:.95rem;margin-bottom:14px;background:var(--white);color:var(--text);font-family:monospace;" />
+    <p id="coach-pay-error" style="color:var(--red);font-size:.82rem;margin:-4px 0 12px;display:none;font-weight:600;"></p>
+    <button class="btn primary" id="coach-pay-submit-btn" style="width:100%;padding:13px;font-size:1rem;" onclick="VoltaMarketplace.processPayment()" data-ar="ادفع وتوظيف المدرب">Pay &amp; Hire Coach</button>
+    <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;color:var(--muted);font-size:.72rem;">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span data-ar="محمي بتشفير 256-bit (تجريبي)">Secured with 256-bit encryption (demo)</span>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<div id="premium-modal" class="modal-overlay" style="z-index:10010;">
+  <div class="modal-content vp-modal">
+    <button class="modal-close" onclick="closeModal('premium-modal')"></button>
+    <div id="premium-modal-body"></div>
+  </div>
+</div>
+
+<div id="meditation-overlay" class="meditation-overlay">
+  <button class="meditation-close" onclick="stopMeditation()" aria-label="Close"></button>
+  <div class="breath-circle" id="breath-circle" data-ar="شهيق">Breathe In</div>
+  <p style="opacity:0.8; font-size:1.1rem;" data-ar="اتبع الدائرة">Follow the circle</p>
+  <div id="meditation-audio" style="margin-top:30px; display: flex; gap: 10px; flex-direction: column; align-items: center;"></div>
+</div>
+
+
+
+<div id="manual-meal-modal" class="modal-overlay" style="z-index:10002;">
+  <div class="modal-content" style="max-width:460px;">
+    <button class="modal-close" onclick="closeModal('manual-meal-modal')"></button>
+    <h3><i class="fa-solid fa-utensils"></i> <span data-ar="إضافة وجبة يدوياً">Add Meal Manually</span></h3>
+    <p style="color:var(--muted);font-size:.85rem;margin-bottom:14px;" data-ar="أدخل تفاصيل وجبتك. لا تعرف القيم الدقيقة؟ لا تقلق، أدخل ما تعرفه واترك الباقي صفراً.">Enter your meal details. Don't know exact values? No worries — enter what you know and leave the rest as 0.</p>
+    <form onsubmit="return submitManualMeal(event)" style="margin-top:16px;">
+      <label data-ar="اسم الوجبة">Meal Name</label>
+      <input type="text" id="meal-name-input" placeholder="e.g. Grilled Chicken Salad" required data-ar-ph="مثال: سلطة دجاج مشوي" style="margin-bottom:12px;" />
+      <label data-ar="نوع الوجبة">Meal Type</label>
+      <select id="meal-type-input" style="margin-bottom:12px;">
+        <option value="breakfast" data-ar="فطور">Breakfast</option>
+        <option value="lunch" data-ar="غداء">Lunch</option>
+        <option value="dinner" data-ar="عشاء">Dinner</option>
+        <option value="snack" data-ar="وجبة خفيفة">Snack</option>
+      </select>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+        <div>
+          <label data-ar="السعرات الحرارية (كيلو)">Calories (kcal)</label>
+          <input type="number" id="meal-kcal-input" placeholder="e.g. 350" min="0" value="0" data-ar-ph="مثال: 350" />
+        </div>
+        <div>
+          <label data-ar="الكمية (جرام)">Amount (grams)</label>
+          <input type="number" id="meal-grams-input" placeholder="e.g. 200" min="0" value="" data-ar-ph="مثال: 200" />
+        </div>
+      </div>
+      <p style="font-size:.72rem;color:var(--muted);margin:-6px 0 12px;" data-ar="إذا تركت السعرات صفراً مع إدخال المغذيات، سنحسبها تلقائياً.">Tip: leave Calories as 0 and fill the macros — Volta computes kcal automatically.</p>
+      <div style="background:var(--accent-soft);border-radius:10px;padding:12px;margin-bottom:12px;">
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:8px;" data-ar="المغذيات الكلية (اختياري - اتركها صفراً إذا لم تكن متأكداً)">Macros (optional — leave as 0 if unsure)</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          <div>
+            <label style="font-size:.75rem;color:var(--red);" data-ar="بروتين (غ)">Protein (g)</label>
+            <input type="number" id="meal-protein-input" min="0" value="0" style="font-size:.9rem;padding:8px;" />
+          </div>
+          <div>
+            <label style="font-size:.75rem;color:var(--amber);" data-ar="كربوهيدرات (غ)">Carbs (g)</label>
+            <input type="number" id="meal-carbs-input" min="0" value="0" style="font-size:.9rem;padding:8px;" />
+          </div>
+          <div>
+            <label style="font-size:.75rem;color:var(--accent);" data-ar="دهون (غ)">Fat (g)</label>
+            <input type="number" id="meal-fat-input" min="0" value="0" style="font-size:.9rem;padding:8px;" />
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn primary" style="margin-top:8px;"><i class="fa-solid fa-plus"></i> <span data-ar="إضافة الوجبة">Add Meal</span></button>
+    </form>
+  </div>
+</div>
+
+<div id="workout-detail-modal" class="modal-overlay" style="z-index:10001;">
+  <div class="modal-content workout-detail-modal-content" style="max-width:640px;">
+    
+
+
+
+
+    <button class="modal-close" id="workout-detail-close" onclick="closeWorkoutDetail()" aria-label="Close workout popup"></button>
+    <div id="workout-detail-body"></div>
+  </div>
+</div>
+
+
+
+
+<div id="streak-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="streak-popup-title">
+  <div id="streak-popup-card">
+    <div class="streak-flame"><i class="fa-solid fa-fire"></i></div>
+    <div class="streak-count" id="streak-popup-count">1</div>
+    <div class="streak-label" id="streak-popup-title" data-ar="يوم في السلسلة!">Day Streak!</div>
+    <div class="streak-sub" id="streak-popup-sub" data-ar="أحسنت! وصلت إلى هدفك اليومي. استمر!">Great job! You hit your daily goal. Keep going!</div>
+    <button class="streak-close-btn" onclick="closeStreakPopup()" data-ar="متابعة">Keep Going</button>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+<div id="great-work-overlay" role="dialog" aria-modal="true">
+  <div id="great-work-card">
+    <div class="gw-flame-container">
+      <div class="gw-flame gw-flame-1"></div>
+      <div class="gw-flame gw-flame-2"></div>
+      <div class="gw-flame gw-flame-3"></div>
+      <div class="gw-flame gw-flame-4"></div>
+      <div class="gw-flame gw-flame-5"></div>
+      <div class="gw-streak-number" id="gw-streak-number">0</div>
+      <div class="gw-streak-label" data-ar="يوم متتالي">DAY STREAK</div>
+    </div>
+    <div class="gw-headline" id="great-work-headline" data-ar="عمل رائع!">GREAT WORK!</div>
+    <div class="gw-sub" id="great-work-sub" data-ar="لقد أكملت تمرين اليوم. استمر!">You crushed today's workout. Keep it up!</div>
+    <div class="gw-sparks-row">
+      <span class="gw-spark">✦</span>
+      <span class="gw-spark">✦</span>
+      <span class="gw-spark">✦</span>
+      <span class="gw-spark">✦</span>
+      <span class="gw-spark">✦</span>
+    </div>
+    <button class="gw-close-btn" onclick="closeGreatWorkPopup()" data-ar="متابعة">Continue</button>
+  </div>
+</div>
+
+
+
+
+<div id="weekly-survey-modal" class="modal-overlay" style="z-index:10060;">
+  <div class="modal-content" style="max-width:520px;max-height:90vh;overflow-y:auto;">
+    <button class="modal-close" onclick="closeWeeklySurvey()"></button>
+    <h3><i class="fa-solid fa-clipboard-check" style="color:var(--accent);"></i> <span data-ar="استبيان التقدم الأسبوعي">Weekly Progress Check-in</span></h3>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:16px;" data-ar="مر أسبوع! أخبرنا كيف كان تقدمك لنعدّل خطة التدريب والوجبات.">It's been a week! Tell us how your progress went so we can adjust your plan.</p>
+    <div id="weekly-survey-body"></div>
+    <button class="btn primary" onclick="saveWeeklySurvey()" style="margin-top:14px;width:100%;"><i class="fa-solid fa-check"></i> <span data-ar="حفظ ومتابعة">Save & Continue</span></button>
+  </div>
+</div>
+
+
+
+
+
+
+<div id="plan-view-modal" class="modal-overlay" style="z-index:10055;">
+  <div class="modal-content" style="max-width:560px;max-height:88vh;overflow-y:auto;">
+    <button class="modal-close" onclick="closePlanViewPopup()"></button>
+    <h3 style="margin-top:0;"><i class="fa-solid fa-clipboard-list" style="color:var(--accent);"></i> <span data-ar="خطتي">My Plan</span></h3>
+    <p id="plan-view-sub" style="color:var(--muted);font-size:.85rem;margin:-4px 0 14px;"></p>
+    <div id="plan-view-body"></div>
+  </div>
+</div>
+
+<div id="full-plan-modal" class="modal-overlay" style="z-index:10057;">
+  <div class="modal-content" style="max-width:560px;max-height:90vh;overflow-y:auto;background:transparent;padding:0;border:none;box-shadow:none;">
+    <div id="full-plan-body" style="padding:0;"></div>
+  </div>
+</div>
+
+<div id="exercise-gallery-modal" class="modal-overlay" style="z-index:10058;">
+  <div class="modal-content eg-modal-content" style="max-width:860px;width:95vw;max-height:92vh;overflow-y:auto;padding:24px 20px;">
+    <button class="modal-close" onclick="closeExerciseGalleryModal()"></button>
+    <div class="eg-header" style="margin-bottom:16px;">
+      <h2 style="margin:0 0 6px;font-size:1.35rem;display:flex;align-items:center;gap:10px;">
+        <i class="fa-solid fa-images" style="color:var(--accent);"></i>
+        <span data-ar="معرض التمارين والتدريبات">Exercise Drills Gallery</span>
+      </h2>
+      <p style="margin:0;color:var(--muted);font-size:.88rem;" data-ar="تصفح جميع التمارين مع الوضعيات التوضيحية (البداية والنهاية) وتعليمات الأداء">Browse all training drills with clear Start &amp; Finish movement guides and technique instructions.</p>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="eg-controls" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+      <div style="position:relative;flex:1;min-width:240px;">
+        <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85rem;pointer-events:none;"></i>
+        <input type="text" id="eg-search-input" placeholder="Search exercises (e.g. Bench Press, Squat, Plank)..." data-ar-ph="ابحث عن تمرين (مثل: بنش برس، سكوات، بلانك)..." style="width:100%;box-sizing:border-box;padding:9px 12px 9px 34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:.9rem;" oninput="filterExerciseGallery()" autocomplete="off">
+      </div>
+      <div id="eg-category-chips" class="eg-chips" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"></div>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div id="eg-grid" class="eg-grid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:14px;"></div>
+  </div>
+</div>
+
+<div id="history-popup-modal" class="modal-overlay" style="z-index:10056;">
+  <div class="modal-content" style="max-width:560px;max-height:88vh;overflow-y:auto;">
+    <button class="modal-close" onclick="closeHistoryPopup()"></button>
+    <h3 style="margin-top:0;"><i class="fa-solid fa-clock-rotate-left" style="color:var(--accent);"></i> <span data-ar="سجل التمارين">Workout History</span></h3>
+    <p id="history-popup-sub" style="color:var(--muted);font-size:.85rem;margin:-4px 0 14px;"></p>
+    <div id="history-popup-body"></div>
+  </div>
+</div>
+
+<div id="nutrition-history-popup-modal" class="modal-overlay" style="z-index:10056;">
+  <div class="modal-content" style="max-width:560px;max-height:88vh;overflow-y:auto;">
+    <button class="modal-close" onclick="closeNutritionHistoryPopup()"></button>
+    <h3 style="margin-top:0;"><i class="fa-solid fa-utensils" style="color:var(--accent);"></i> <span data-ar="سجل التغذية">Nutrition History</span></h3>
+    <p id="nutrition-history-popup-sub" style="color:var(--muted);font-size:.85rem;margin:-4px 0 14px;"></p>
+    <div id="nutrition-history-popup-body"></div>
+  </div>
+</div>
+
+<div id="inbody-followup-modal" class="modal-overlay" style="z-index:10050;">
+  <div class="modal-content" style="max-width:520px;max-height:90vh;overflow-y:auto;">
+    <button class="modal-close" onclick="closeInBodyFollowup()"></button>
+    <div id="inbody-followup-body"></div>
+  </div>
+</div>
+
+
+<div id="builder-modal" class="modal-overlay" style="z-index:10060;">
+  <div class="modal-content builder-modal-content" style="max-width:620px;max-height:90vh;overflow-y:auto;">
+    <button class="modal-close" onclick="closeWorkoutBuilder()"></button>
+    <h3 style="margin-top:0;"><i class="fa-solid fa-hammer" style="color:var(--accent);"></i> <span data-ar="منشئ التمارين المخصصة">Custom Workout Builder</span></h3>
+    <input type="text" id="builder-wname" placeholder="Workout name (e.g. My Arm Day)" data-ar-ph="اسم التمرين (مثل: يوم الذراع)" />
+    <div class="builder-exercise-picker">
+      <input type="text" id="builder-search" placeholder="Search exercises..." data-ar-ph="ابحث عن التمارين..." oninput="renderBuilderLibrary()" />
+      <div id="builder-muscle-chips" class="builder-muscle-chips"></div>
+      <div id="builder-library" class="builder-library"></div>
+    </div>
+    <h4 style="margin:14px 0 8px;"><span data-ar="تمارين التمرين">Workout exercises</span> (<span id="builder-count">0</span>)</h4>
+    <div id="builder-selected" class="builder-selected"></div>
+    <button class="btn primary fit" onclick="saveCustomWorkout()"><i class="fa-solid fa-floppy-disk"></i> <span data-ar="حفظ التمرين المخصص">Save Custom Workout</span></button>
+  </div>
+</div>
+
+
+
+
+
+
+<script defer src="vendor/chart.umd.js"></script>
+<script defer src="vendor/leaflet/leaflet.js"></script>
+<script defer src="vendor/tesseract/tesseract.min.js?v=20261012-1"></script>
+
+<script defer src="js/db.js?v=20261016-1"></script>
+<script defer src="js/volta-schemas.js"></script>
+<script defer src="js/data/meals.js"></script>
+<script defer src="js/data/meals-countries.js?v=20261016-1"></script>   
+<script defer src="js/data/meals-countries-v60.js?v=20261016-1"></script>
+<script defer src="js/data/meals-egypt-traditional-200.js?v=20261018-1"></script>
+<script defer src="js/data/meals-egypt-drive-200.js?v=20261026-1"></script>
+<script defer src="js/data/meals-snacks-v64.js?v=20261016-1"></script>  
+<script defer src="js/meal-engine.js?v=20261013-1"></script>
+<script defer src="js/data/recipe-ar.js"></script>       
+<script defer src="js/data/workouts.js"></script>
+<script defer src="js/data/workouts-v60.js"></script>
+<script defer src="js/tflite-detector.js"></script>
+<script defer src="js/food-model.js"></script>
+
+
+
+<script defer src="js/cloudsync.js?v=20261016-1"></script>
+
+<script defer src="js/plan-engine.js?v=20261013-1"></script>
+
+
+<script defer src="js/lang/ar.js"></script>
+<script defer src="js/lang/ar-db.js"></script>
+<script defer src="js/pricing-fallback.js"></script>
+<script defer src="js/volta-local-ai.js"></script>
+
+
+
+<script defer src="js/pose-engine.js"></script>
+
+<script defer src="js/premium.js"></script>
+
+<script defer src="js/volta-ai.js?v=20261016-2"></script>
+
+<script defer src="js/notifications.js"></script>
+<script defer src="js/volta-time-picker.js"></script>
+
+<script defer src="js/marketplace.js?v=20261012-1"></script>
+<script defer src="js/chat.js"></script>
+<script defer src="js/dify-sse.js?v=20261013-1"></script>
+<script defer src="js/volta-chat-ai.js?v=20261016-2"></script>
+<script defer src="js/volta-features.js"></script>
+<script defer src="js/volta-sounds.js"></script>
+<script defer src="js/volta.js?v=20261016-1"></script>
+<script defer src="js/volta-animations.js"></script>
+<script defer src="js/volta-clouds.js"></script>
+<script defer src="js/volta-google.js?v=20261027-1"></script>
+<script defer src="js/volta-drive.js?v=20261031-1"></script>
+<script>
+ 
+
+
+
+(function () {
+  function appHealthy() {
+    var cssOk = false;
+    try { cssOk = getComputedStyle(document.body).backgroundColor !== 'rgba(0, 0, 0, 0)'; } catch (e) {}
+    return cssOk && typeof window.showScreen === 'function';
+  }
+  function showGuard() {
+    if (appHealthy()) {
+      var existing = document.getElementById('deploy-guard');
+      if (existing) existing.remove();
+      return;
+    }
+    var cssOk = false;
+    try { cssOk = getComputedStyle(document.body).backgroundColor !== 'rgba(0, 0, 0, 0)'; } catch (e) {}
+    var missing = [];
+    if (!cssOk) missing.push('the stylesheet folder <b>css/</b> (and most likely <b>vendor/</b> and <b>img1/–img4/</b> too)');
+    if (typeof window.showScreen !== 'function') missing.push('the script folder <b>js/</b>');
+    var box = document.getElementById('deploy-guard') || document.createElement('div');
+    box.id = 'deploy-guard';
+    box.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#ffffff;color:#1a2233;font:15px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;padding:28px 20px;overflow:auto;';
+    box.innerHTML =
+      '<div style="max-width:660px;margin:0 auto;">' +
+      '<div style="background:#eef3fe;border:1px solid #c9d8f7;border-radius:12px;padding:20px 22px;">' +
+      '<h1 style="font-size:19px;margin:0 0 12px;color:#2b4a8b;">Volta &mdash; app files are missing on this server</h1>' +
+      '<p style="margin:0 0 10px;">The page loaded, but ' + missing.join(' and ') +
+      ' returned 404 (Not Found). This happens when only <b>index.html</b> and a few loose files were uploaded, without the folders next to them.</p>' +
+      '<p style="margin:0 0 6px;"><b>How to fix &mdash; upload the complete Volta folder so the server contains ALL of these:</b></p>' +
+      '<ul style="margin:6px 0 12px;padding-left:22px;">' +
+      '<li><b>index.html</b>, <b>manifest.json</b>, <b>sw.js</b>, <b>icon-192.png</b>, <b>icon-512.png</b></li>' +
+      '<li>folder <b>css/</b> &mdash; 4 files</li>' +
+      '<li>folder <b>js/</b> &mdash; all files and subfolders</li>' +
+      '<li>folder <b>vendor/</b> &mdash; fonts, fontawesome, leaflet, chart.umd.js, tesseract</li>' +
+      '<li>folder <b>img1/</b> &mdash; banners + exercise photos a–c</li>' +
+      '<li>folders <b>img2/</b>, <b>img3/</b>, <b>img4/</b> &mdash; the other exercise photos (d–h, i–r, s–z)</li>' +
+      '<li>folder <b>api/</b> &mdash; only used when hosting on Vercel (see VERCEL-SETUP.txt)</li>' +
+      '</ul>' +
+      '<p style="margin:0 0 10px;"><b>Quick check:</b> open <b>/css/volta.css</b> in the browser &mdash; it must show CSS code, not a Not Found page.</p>' +
+      '<p style="margin:0;color:#5a6577;">After re-uploading, hard-refresh this page (Ctrl+Shift+R). If it still looks unstyled, clear the old offline copy: browser DevTools &rarr; Application &rarr; Clear storage. This message disappears automatically once the files are found.</p>' +
+      '</div></div>';
+    if (!box.parentNode) document.body.appendChild(box);
+    var tries = 0;
+    var t = setInterval(function () {
+      tries++;
+      if (appHealthy()) { clearInterval(t); var b = document.getElementById('deploy-guard'); if (b) b.remove(); }
+      else if (tries > 200) clearInterval(t);
+    }, 200);
+  }
+  // Auto-dismiss guard as soon as app is healthy
+  var pollInit = setInterval(function() {
+    if (appHealthy()) {
+      clearInterval(pollInit);
+      var b = document.getElementById('deploy-guard');
+      if (b) b.remove();
+    }
+  }, 100);
+  function start() {
+    var delay = (window.location && window.location.protocol === 'file:') ? 8000 : 5000;
+    setTimeout(showGuard, delay);
+  }
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start);
+})();
+</script>
+<script id="volta-production-runtime-fixes">
+(function(){
+  var idle = window.requestIdleCallback || function(cb){ return setTimeout(cb, 32); };
+
+  /* 1. Splash Screen Dismissal – handled by volta.js; no fast-dismiss here */
+
+  /* 2. Ring Animation: Pure 60 FPS requestAnimationFrame Easing (No Glitches / No CSS Fights) */
+  var RING_CIRC = { 'ring-kcal-arc': 527.79, 'ring-mins-arc': 408.41, 'ring-ex-arc': 289.03 };
+  var activeRingAnimations = {};
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function animateRing60Fps(el, targetRatio, durationMs, forceStartOffset) {
+    if (!el) return;
+    var id = el.id || ('ring_' + Math.random().toString(36).slice(2, 7));
+    if (activeRingAnimations[id]) {
+      cancelAnimationFrame(activeRingAnimations[id]);
+      delete activeRingAnimations[id];
+    }
+
+    var r = parseFloat(el.getAttribute('r')) || 50;
+    var C = 2 * Math.PI * r;
+    el.style.strokeDasharray = C + ' ' + C;
+    el.style.transition = 'none';
+
+    var currentOffset = parseFloat(el.style.strokeDashoffset);
+    if (isNaN(currentOffset)) currentOffset = C;
+
+    var startOffset = (typeof forceStartOffset === 'number') ? forceStartOffset : currentOffset;
+    var pct = Math.max(0, Math.min(1, Number(targetRatio) || 0));
+    var targetOffset = C * (1 - pct);
+
+    var duration = durationMs || 900;
+    var startTime = performance.now();
+
+    function step(now) {
+      var elapsed = now - startTime;
+      var progress = Math.min(1, elapsed / duration);
+      var eased = easeOutCubic(progress);
+      var val = startOffset + (targetOffset - startOffset) * eased;
+      el.style.strokeDashoffset = val.toFixed(2);
+
+      if (progress < 1) {
+        activeRingAnimations[id] = requestAnimationFrame(step);
+      } else {
+        el.style.strokeDashoffset = targetOffset.toFixed(2);
+        delete activeRingAnimations[id];
+      }
+    }
+    activeRingAnimations[id] = requestAnimationFrame(step);
+  }
+
+  window.animateRing60Fps = animateRing60Fps;
+
+  function playHomeRingsAnimation(){
+    var panel = document.getElementById('dash-rings-panel');
+    if (!panel) return;
+    // Animate all arcs from full (0 offset) down to their calculated progress in smooth 60fps
+    for (var id in RING_CIRC) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.style.transition = 'none';
+        el.style.strokeDashoffset = '0';
+      }
+    }
+    if (typeof renderActivityRings === 'function') {
+      renderActivityRings(true); // pass true for animateFromFull
+    }
+  }
+  window.playHomeRingsFullToZeroAnimation = playHomeRingsAnimation;
+  window.playHomeRingsAnimation = playHomeRingsAnimation;
+
+  /* 3. Strip "Hours" and "Minutes" labels on demand (no heavy MutationObserver) */
+  function stripUnits(root){
+    (root||document).querySelectorAll('#rem-time-display small,.rem-time-display small').forEach(function(e){e.remove();});
+    (root||document).querySelectorAll('[role="dialog"] small,[role="dialog"] span,[role="dialog"] label,.vtp-modal small,.vtp-modal span').forEach(function(e){
+      if(!e.children.length && /^(hours?|minutes?|hr|min|ساعات|ساعة|دقائق|دقيقة)$/i.test((e.textContent||'').trim())){
+        e.textContent=''; e.style.display='none';
+      }
+    });
+  }
+
+  /* 4. Reminder Alarm Sound When Time Is Over (Pre-unlocked Audio + Web Audio Fallback) */
+  var alarmInt=null, alarmTo=null, actx=null, alarmAudio=null, firedKey='vfit_fired_alarms_v1';
+  var _audioUnlocked=false, _ctxUnlocked=false, _isAlarmRinging=false, _alarmStartedAt=0, _lastAlarmStoppedAt=0;
+
+  function ensureAlarmAudio(){
+    try{
+      if(!alarmAudio){
+        alarmAudio=new Audio('sounds/alarm.mp3');
+        alarmAudio.preload='auto';
+        alarmAudio.loop=true;
+        alarmAudio.volume=1;
+      }
+    }catch(e){}
+    return alarmAudio;
+  }
+
+  function unlockAlarmAudio(){
+    try{
+      var C=window.AudioContext||window.webkitAudioContext;
+      if(C){
+        if(!actx||actx.state==='closed') actx=new C();
+        if(actx.state==='suspended') actx.resume().catch(function(){});
+        if(!_ctxUnlocked && actx.state!=='closed'){
+          var buf=actx.createBuffer(1,1,22050);
+          var src=actx.createBufferSource();
+          src.buffer=buf;
+          src.connect(actx.destination);
+          src.start(0);
+          _ctxUnlocked=true;
+        }
+      }
+    }catch(e){}
+    try{
+      var a=ensureAlarmAudio();
+      if(a && !_audioUnlocked && !_isAlarmRinging){
+        a.muted=true;
+        var pr=a.play();
+        if(pr && typeof pr.then==='function'){
+          pr.then(function(){
+            if(!_isAlarmRinging){
+              try{a.pause(); a.currentTime=0;}catch(e){}
+            }
+            a.muted=false;
+            _audioUnlocked=true;
+          }).catch(function(){
+            a.muted=false;
+          });
+        }else{
+          a.pause(); a.currentTime=0; a.muted=false; _audioUnlocked=true;
+        }
+      }
+    }catch(e){}
+  }
+
+  try{
+    ['pointerdown','touchstart','click','keydown'].forEach(function(ev){
+      document.addEventListener(ev, unlockAlarmAudio, { passive: true, capture: true });
+    });
+  }catch(e){}
+
+  function beep(){
+    try{
+      var C=window.AudioContext||window.webkitAudioContext; if(!C)return;
+      if(!actx||actx.state==='closed') actx=new C();
+      if(actx.state==='suspended') actx.resume().catch(function(){});
+      var t=actx.currentTime;
+      // Gentle harmonic chime chords: 528Hz (Solfeggio relaxation) + 660Hz (E5) + 792Hz (G5)
+      [528, 660, 792].forEach(function(f, i){
+        var o=actx.createOscillator(), g=actx.createGain();
+        o.type='sine'; o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.exponentialRampToValueAtTime(0.22 / (i + 1), t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t); o.stop(t + 1.45);
+      });
+    }catch(e){}
+  }
+
+  function resetAlarmPlayback(){
+    _isAlarmRinging=false;
+    if(alarmInt){clearInterval(alarmInt);alarmInt=null;}
+    if(alarmTo){clearTimeout(alarmTo);alarmTo=null;}
+    if(alarmAudio){try{alarmAudio.pause();alarmAudio.currentTime=0;alarmAudio.muted=false;}catch(e){}}
+    var b=document.getElementById('volta-alarm-banner'); if(b)b.remove();
+  }
+
+  function stopAlarm(){
+    _lastAlarmStoppedAt = Date.now();
+    resetAlarmPlayback();
+    try {
+      if (typeof currentUser === 'function') {
+        var u = currentUser();
+        if (u && Array.isArray(u.reminders)) {
+          var now = new Date();
+          u.reminders.forEach(function(r){
+            var rDate = new Date((r.date || '') + 'T' + (r.time || '09:00'));
+            var diff = (rDate - now) / 1000;
+            if (diff <= 60 && diff >= -180) {
+              r.triggered = true;
+              if (r.repeat) {
+                if (typeof getNextRepeatDate === 'function') r.date = getNextRepeatDate(r.date, r.repeatDays);
+                r.triggered = false;
+              } else {
+                r._removeWhenDone = true;
+              }
+              try {
+                var fired = JSON.parse(localStorage.getItem(firedKey) || '{}');
+                var id = r.id || (r.title + '_' + r.date + '_' + r.time);
+                fired[id] = Date.now();
+                localStorage.setItem(firedKey, JSON.stringify(fired));
+              } catch(_) {}
+            }
+          });
+          u.reminders = u.reminders.filter(function(r){
+            return !(r._removeWhenDone || (!r.repeat && r.triggered));
+          });
+          if (typeof saveUser === 'function' && typeof store !== 'undefined' && store.session) saveUser(store.session, u);
+          if (typeof renderReminders === 'function') renderReminders();
+        }
+      }
+    } catch(e){}
+  }
+
+  function startAlarm(rem){
+    if (_isAlarmRinging && (Date.now() - _alarmStartedAt < 4000)) return;
+    if (Date.now() - _lastAlarmStoppedAt < 20000) return;
+    resetAlarmPlayback();
+    _lastAlarmStoppedAt = 0;
+    _isAlarmRinging = true;
+    _alarmStartedAt = Date.now();
+    try{
+      var a=ensureAlarmAudio();
+      if(a){
+        a.muted=false;
+        a.volume=1;
+        a.loop=true;
+        try{a.currentTime=0;}catch(e){}
+        var p=a.play();
+        if(p&&p.catch){
+          p.catch(function(){
+            beep();
+            var retry=function(){
+              if(_isAlarmRinging && alarmAudio && alarmAudio.paused){
+                alarmAudio.muted=false;
+                alarmAudio.play().catch(function(){beep();});
+              }
+              document.removeEventListener('pointerdown', retry, true);
+              document.removeEventListener('touchstart', retry, true);
+            };
+            document.addEventListener('pointerdown', retry, { capture: true, passive: true });
+            document.addEventListener('touchstart', retry, { capture: true, passive: true });
+          });
+        }
+      }else{
+        beep();
+      }
+    }catch(e){beep();}
+    alarmInt=setInterval(function(){
+      if(_isAlarmRinging && (!alarmAudio||alarmAudio.paused)) beep();
+    }, 2800);
+    alarmTo=setTimeout(stopAlarm, 60000);
+    var ar=(localStorage.getItem('vfit_lang')==='ar');
+    var safeTitle = (rem && rem.title ? String(rem.title).replace(/⏰\s*/g, '') : '') || (ar ? 'حان وقت التذكير!' : 'Reminder Time is Up!');
+    var safeNote = (rem && rem.note ? String(rem.note).replace(/⏰\s*/g, '') : '') || (ar ? 'انتهى وقت التذكير المحدد — حان وقت التمرين!' : 'Scheduled reminder time reached — time for your session!');
+    var b=document.getElementById('volta-alarm-banner'); if(b)b.remove();
+    b=document.createElement('div'); b.id='volta-alarm-banner';
+    b.innerHTML='<i class="fa-solid fa-bell" style="color:#60a5fa;font-size:1.4rem;"></i>'+
+      '<div style="flex:1"><b style="display:block;font-size:1.05rem;">'+safeTitle+'</b>'+
+      '<small style="color:#cbd5e1">'+safeNote+'</small></div>'+
+      '<button type="button" class="alarm-stop-btn">'+(ar?'إيقاف المنبه':'Stop Alarm')+'</button>';
+    document.body.appendChild(b);
+    b.querySelector('button').onclick=stopAlarm;
+  }
+  window.playReminderAlarm=startAlarm; window.stopReminderAlarm=stopAlarm;
+
+  function parseReminderTimestamp(dateStr, timeStr){
+    var t = String(timeStr || '09:00').trim();
+    if (/^\d{1,2}:\d{2}$/.test(t)) t += ':00';
+    return Date.parse(String(dateStr || '').trim() + 'T' + t);
+  }
+
+  function checkReminders(){
+    try{
+      var userReminders = [];
+      try {
+        if (typeof currentUser === 'function') {
+          var u = currentUser();
+          if (u && Array.isArray(u.reminders)) userReminders = u.reminders;
+        }
+      } catch (_) {}
+      var storedReminders = JSON.parse(localStorage.getItem('vfit_reminders') || '[]');
+      var list = userReminders.length ? userReminders : (window.reminders || storedReminders);
+      if (!Array.isArray(list) || !list.length) return;
+      var fired = JSON.parse(localStorage.getItem(firedKey) || '{}');
+      var now = Date.now();
+      for(var i=0;i<list.length;i++){
+        var r=list[i]; if(!r||!r.date||!r.time||r.enabled===false)continue;
+        var id=r.id||(r.title+'_'+r.date+'_'+r.time); if(fired[id])continue;
+        var ms=parseReminderTimestamp(r.date, r.time), d=now-ms;
+        if(!isNaN(ms)&&d>=0&&d<=90000){
+          fired[id]=now; localStorage.setItem(firedKey,JSON.stringify(fired));
+          startAlarm(r);
+          if (window.VoltaNotifications && typeof VoltaNotifications.sendReminder === 'function') {
+            VoltaNotifications.sendReminder(r.title, r.note);
+          }
+          break;
+        }
+      }
+    }catch(e){}
+  }
+
+  /* 5. Cached, Idle-Time Egyptian Meals & Arabic Translation (Zero UI Blocking) */
+  var AR_MAP=[
+    [/\bFul Medames\b|\bFoul Medames\b/gi,'فول مدمس مصري'],
+    [/\bTaameya\b|\bFalafel\b/gi,'طعمية مصرية'],
+    [/\bKoshari\b|\bKoshary\b/gi,'كشري مصري'],
+    [/\bMolokhia\b/gi,'ملوخية مصرية'],[/\bMahshi\b/gi,'محشي مشكل'],
+    [/\bHawawshi\b/gi,'حواوشي بلدي'],[/\bFatta\b|\bFatteh\b/gi,'فتة مصرية'],
+    [/\bBesarah\b/gi,'بصارة مصرية'],[/\bShakshuka\b/gi,'شكشوكة بالبيض والطماطم'],
+    [/\bKebda\b|\bAlexandrian Liver\b/gi,'كبدة إسكندراني'],
+    [/\bSayadiya\b/gi,'سمك صيادية'],[/\bKofta\b/gi,'كفتة مشوية'],
+    [/\bShish Tawook\b/gi,'شيش طاووق'],[/\bBamya\b|\bOkra\b/gi,'طاجن بامية'],
+    [/\bMoussaka\b|\bMesaqaa\b/gi,'مسقعة بالباذنجان'],
+    [/\bAreesh Cheese\b|\bCottage Cheese\b/gi,'جبنة قريش بالطماطم'],
+    [/\bTermes\b|\bLupini\b/gi,'ترمس بالليمون والكمون'],
+    [/\bBelila\b/gi,'بليلة باللبن'],[/\bOm Ali\b/gi,'أم علي'],
+    [/\bwith\b/gi,'مع'],[/\band\b/gi,'و'],[/\bgrilled\b/gi,'مشوي'],
+    [/\broasted\b/gi,'محمص'],[/\bbaked\b/gi,'مخبوز'],[/\bboiled\b/gi,'مسلوق'],
+    [/\bfresh\b/gi,'طازج'],[/\bsandwich\b/gi,'ساندوتش'],[/\bsalad\b/gi,'سلطة'],
+    [/\bsoup\b/gi,'شوربة'],[/\bchicken\b/gi,'دجاج'],[/\bbeef\b|\bmeat\b/gi,'لحم'],
+    [/\bfish\b/gi,'سمك'],[/\btuna\b/gi,'تونة'],[/\bsalmon\b/gi,'سلمون'],
+    [/\beggs?\b/gi,'بيض'],[/\bcheese\b/gi,'جبنة'],[/\brice\b/gi,'أرز'],
+    [/\bbread\b|\bpita\b/gi,'خبز بلدي'],[/\bvegetables?\b/gi,'خضروات'],
+    [/\btomato(es)?\b/gi,'طماطم'],[/\bcucumber(s)?\b/gi,'خيار'],
+    [/\bonion(s)?\b/gi,'بصل'],[/\bgarlic\b/gi,'ثوم'],[/\bolive oil\b/gi,'زيت زيتون'],
+    [/\blemon\b/gi,'ليمون'],[/\bcumin\b/gi,'كمون'],[/\bparsley\b/gi,'بقدونس'],
+    [/\bpotato(es)?\b/gi,'بطاطس'],[/\bsweet potato(es)?\b/gi,'بطاطا حلوة'],
+    [/\boats?\b|\boatmeal\b/gi,'شوفان'],[/\byogurt\b/gi,'زبادي'],
+    [/\bmilk\b/gi,'حليب'],[/\bhoney\b/gi,'عسل'],[/\bnuts\b/gi,'مكسرات'],
+    [/\btahini\b/gi,'طحينة'],[/\blentils?\b/gi,'عدس'],[/\bchickpeas\b/gi,'حمص'],
+    [/\bbeans\b/gi,'فول'],[/\bheat\b/gi,'سخّن'],[/\bcook\b/gi,'اطهِ'],
+    [/\bmix\b/gi,'اخلط'],[/\bchop\b/gi,'قطّع'],[/\badd\b/gi,'أضف'],
+    [/\bserve\b/gi,'قدّم'],[/\bminutes?\b|\bmins?\b/gi,'دقيقة'],
+    [/\btbsp\b/gi,'ملعقة كبيرة'],[/\btsp\b/gi,'ملعقة صغيرة'],
+    [/\bcups?\b/gi,'كوب'],[/(\d+)\s*g\b/gi,'$1 جم']
+  ];
+
+  function toAr(s){
+    if(!s)return ''; s=String(s).trim();
+    var m=s.match(/\(([^)]*[\u0600-\u06FF][^)]*)\)/);
+    if(m&&m[1]) return m[1].trim();
+    if(/[\u0600-\u06FF]/.test(s)&&!/[a-zA-Z]{4,}/.test(s)) return s;
+    for(var i=0;i<AR_MAP.length;i++) s=s.replace(AR_MAP[i][0],AR_MAP[i][1]);
+    return s;
+  }
+
+  var catalogMerged = false;
+  var lastLangApplied = null;
+
+  function mergeEgyptianCatalogOnce(){
+    if (catalogMerged) return;
+    catalogMerged = true;
+    var pool=[];
+    [window.MEALS_EGYPT_TRADITIONAL_200,window.MEALS_EGYPT_DRIVE_200,
+     window.MEALS_COUNTRIES&&window.MEALS_COUNTRIES.Egypt,
+     window.MEALS_COUNTRIES_V60&&window.MEALS_COUNTRIES_V60.Egypt].forEach(function(src){
+      if(Array.isArray(src)) pool=pool.concat(src);
+      else if(src&&typeof src==='object'){
+        ['breakfast','lunch','dinner','snack','snacks'].forEach(function(sl){
+          if(Array.isArray(src[sl])) src[sl].forEach(function(x){
+            pool.push(Object.assign({type:sl==='snacks'?'snack':sl,country:'Egypt'},x));
+          });
+        });
+      }
+    });
+    if(!Array.isArray(window.MEALS_DB)) window.MEALS_DB=[];
+    var seen=new Set(window.MEALS_DB.map(function(m){return m&&(m.id||m.name);}).filter(Boolean));
+    pool.forEach(function(m){
+      if(!m)return; m.country='Egypt'; m.region='Egypt';
+      var k=m.id||m.name; if(k&&!seen.has(k)){seen.add(k);window.MEALS_DB.push(m);}
+    });
+  }
+
+  function applyMealLanguage(forceDom){
+    mergeEgyptianCatalogOnce();
+    var lang = localStorage.getItem('vfit_lang') === 'ar' ? 'ar' : 'en';
+    if (lastLangApplied !== lang) {
+      lastLangApplied = lang;
+      var isAr = (lang === 'ar');
+      [window.MEALS_DB,window.MEALS_EGYPT_TRADITIONAL_200,window.MEALS_EGYPT_DRIVE_200,window.MEALS_SNACKS_V64].forEach(function(arr){
+        if(!Array.isArray(arr))return;
+        arr.forEach(function(m){
+          if(!m)return;
+          if(!m._en_name) m._en_name = m.name || m.title || '';
+          if(!m._en_desc) m._en_desc = m.desc || m.description || '';
+          if(!m._en_ing && Array.isArray(m.ingredients)) m._en_ing = m.ingredients.slice();
+          if(!m._en_rec && Array.isArray(m.recipe)) m._en_rec = m.recipe.slice();
+          if(!m._ar_cached){
+            m._ar_name = m.name_ar || toAr(m._en_name);
+            m._ar_desc = m.desc_ar || (/[\u0600-\u06FF]/.test(m._en_desc) ? m._en_desc : 'وجبة صحية متوازنة محضّرة بمكونات طازجة تناسب هدفك اليومي.');
+            m._ar_ing = m.ingredients_ar || (m._en_ing ? m._en_ing.map(toAr) : []);
+            m._ar_rec = m.recipe_ar || (m._en_rec ? m._en_rec.map(toAr) : []);
+            m._ar_cached = true;
+          }
+          if(isAr){
+            m.name = m._ar_name; m.title = m._ar_name;
+            m.desc = m._ar_desc; m.description = m._ar_desc;
+            if(m._ar_ing.length) m.ingredients = m._ar_ing;
+            if(m._ar_rec.length) m.recipe = m._ar_rec;
+          }else{
+            m.name = (m._en_name||'').replace(/\s*\([^)]*[\u0600-\u06FF][^)]*\)/g,'').trim() || m._en_name;
+            m.title = m.name; m.desc = m._en_desc; m.description = m._en_desc;
+            if(m._en_ing) m.ingredients = m._en_ing;
+            if(m._en_rec) m.recipe = m._en_rec;
+          }
+        });
+      });
+    }
+
+    if (forceDom && lang === 'ar') {
+      document.querySelectorAll('#tab-diet .diet-card,#tab-diet #diet-plan-body,#meal-modal .modal-content,#full-plan-modal .modal-content').forEach(function(box){
+        box.querySelectorAll('h3,h4,b,strong,p,li,span,small').forEach(function(el){
+          if(!el.children.length && el.textContent && /[a-zA-Z]{3,}/.test(el.textContent)){
+            el.textContent = toAr(el.textContent);
+          }
+        });
+      });
+    }
+  }
+
+  function hookAppFunctions(){
+    if (typeof window.showTab === 'function' && !window.showTab._vFastHook) {
+      var origTab = window.showTab;
+      window.showTab = function(tabName){
+        var res = origTab.apply(this, arguments);
+        if (!tabName || tabName === 'home') {
+          requestAnimationFrame(playHomeRingsFullToZeroAnimation);
+        } else if (tabName === 'diet') {
+          idle(function(){ applyMealLanguage(true); });
+        } else if (tabName === 'reminders') {
+          stripUnits(document);
+        }
+        return res;
+      };
+      window.showTab._vFastHook = true;
+    }
+
+    if (typeof window.showScreen === 'function' && !window.showScreen._vFastHook) {
+      var origScr = window.showScreen;
+      window.showScreen = function(screenId){
+        var res = origScr.apply(this, arguments);
+        if (screenId === 'screen-app') {
+          requestAnimationFrame(playHomeRingsFullToZeroAnimation);
+        }
+        return res;
+      };
+      window.showScreen._vFastHook = true;
+    }
+
+    if (typeof window.setLang === 'function' && !window.setLang._vFastHook) {
+      var origLang = window.setLang;
+      window.setLang = function(){
+        try { localStorage.removeItem('vfit_daily_meals_cache'); } catch(e){}
+        var r = origLang.apply(this, arguments);
+        applyMealLanguage(true);
+        if (typeof window.renderDiet === 'function') {
+          try { window.renderDiet(); } catch(e){}
+          setTimeout(function(){ applyMealLanguage(true); }, 40);
+        }
+        return r;
+      };
+      window.setLang._vFastHook = true;
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    if (e.target && e.target.closest && e.target.closest('#rem-time-display')) {
+      setTimeout(function(){ stripUnits(document); }, 20);
+    }
+    if (e.target && e.target.closest && e.target.closest('.diet-card, #see-more-btn')) {
+      setTimeout(function(){ applyMealLanguage(true); }, 30);
+    }
+  }, { passive: true });
+
+  function init(){
+    stripUnits(document);
+    hookAppFunctions();
+    requestAnimationFrame(playHomeRingsFullToZeroAnimation);
+    idle(function(){ applyMealLanguage(true); });
+    setInterval(checkReminders, 3000);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  window.addEventListener('load', function(){
+    hookAppFunctions();
+    playHomeRingsFullToZeroAnimation();
+    idle(function(){ applyMealLanguage(true); });
+  });
+})();
+</script>
+</body>
+</html>
