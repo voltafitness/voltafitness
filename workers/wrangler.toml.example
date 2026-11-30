@@ -1,0 +1,11 @@
+name = "volta-account-sync"
+main = "account-sync.js"
+compatibility_date = "2026-10-13"
+
+[vars]
+FIREBASE_PROJECT_ID = "replace-with-your-firebase-project-id"
+APP_ORIGINS = "https://your-app.example"
+
+[[kv_namespaces]]
+binding = "VOLTA_ACCOUNT_SYNC"
+id = "replace-with-your-kv-namespace-id"
