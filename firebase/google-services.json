@@ -1,0 +1,23 @@
+{
+  "project_info": {
+    "project_number": "718181833048",
+    "project_id": "volta-692ae",
+    "storage_bucket": "volta-692ae.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:718181833048:android:75d581cd50ff2225916d2d",
+        "android_client_info": {
+          "package_name": "com.volta.volta_fitness.updated"
+        }
+      },
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPTneFl6Rzn2SoTqVmS5ZRxfIc9Zm0KWo"
+        }
+      ]
+    }
+  ],
+  "configuration_version": "1"
+}
