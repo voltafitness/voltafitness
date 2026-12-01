@@ -1,0 +1,1032 @@
+/* ==========================================================================
+   VOLTA v4 DESIGN SYSTEM: LANDING PAGE, AUTH (LOGIN/SIGNUP) & EXERCISE POPUP
+   Clean light athletic sports-tech design for PC & Phone
+   ========================================================================== */
+
+/* 1. LANDING PAGE (#screen-landing) */
+#screen-landing.active {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh;
+  background:
+    radial-gradient(760px 420px at 84% 26%, rgba(19, 102, 255, 0.08), transparent 66%),
+    radial-gradient(540px 340px at 14% 72%, rgba(0, 208, 132, 0.06), transparent 66%),
+    #f6f8fc !important;
+  color: #0b1120 !important;
+  font-family: 'Barlow', 'Inter', system-ui, sans-serif;
+}
+
+#screen-landing .landing-nav {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 22px clamp(18px, 4vw, 52px);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px;
+}
+
+#screen-landing .landing-nav .brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px;
+  font-family: 'Barlow Condensed', 'Oswald', 'Inter', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 1.85rem !important;
+  letter-spacing: 0.02em;
+  color: #0b1120 !important;
+}
+
+#screen-landing .landing-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+#screen-landing .landing-links a {
+  text-decoration: none;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #1e293b;
+  transition: color 0.18s ease;
+}
+
+#screen-landing .landing-links a:hover {
+  color: #1366ff;
+}
+
+#screen-landing .landing-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#screen-landing .landing-nav .btn.ghost {
+  padding: 9px 20px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid #cbd5e1 !important;
+  background: #ffffff !important;
+  color: #0b1120 !important;
+  font-weight: 600 !important;
+  font-size: 0.92rem !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+}
+
+#screen-landing .landing-nav .btn.primary {
+  padding: 9px 22px !important;
+  border-radius: 999px !important;
+  border: none !important;
+  background: linear-gradient(135deg, #1366ff, #0a52e0) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 0.92rem !important;
+  box-shadow: 0 8px 20px rgba(19, 102, 255, 0.28) !important;
+}
+
+#screen-landing .landing-hero {
+  width: 100%;
+  max-width: 1320px !important;
+  margin: 0 auto !important;
+  padding: 18px clamp(18px, 4vw, 52px) 26px !important;
+  display: grid !important;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 44px;
+  align-items: center !important;
+  text-align: start !important;
+}
+
+#screen-landing .landing-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+#screen-landing .landing-kicker {
+  display: inline-block !important;
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+  color: #1366ff !important;
+  text-transform: uppercase;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 0 10px 0 !important;
+}
+
+#screen-landing .landing-hero h1 {
+  font-family: 'Barlow Condensed', 'Oswald', 'Inter', sans-serif !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  font-size: clamp(3rem, 5.4vw, 4.75rem) !important;
+  line-height: 0.91 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: uppercase;
+  color: #0b1120 !important;
+  text-shadow: none !important;
+  margin: 0 !important;
+}
+
+#screen-landing .landing-hero h1 > span {
+  font-style: normal !important;
+  color: #0b1120 !important;
+}
+
+#screen-landing .landing-hero h1 .hl {
+  display: block;
+  font-style: normal !important;
+  color: #1366ff !important;
+}
+
+body.lang-ar #screen-landing .landing-hero h1 {
+  font-family: 'Cairo', 'Barlow Condensed', sans-serif !important;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.12 !important;
+}
+
+#screen-landing .landing-hero p {
+  font-size: 1.12rem !important;
+  line-height: 1.5 !important;
+  color: #334155 !important;
+  margin: 18px 0 0 0 !important;
+  max-width: 470px;
+}
+
+#screen-landing .landing-cta-stack {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-top: 24px !important;
+}
+
+#screen-landing .landing-cta-btn {
+  width: auto !important;
+  min-width: 196px;
+  padding: 14px 28px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #1366ff, #0a52e0) !important;
+  box-shadow: 0 12px 26px rgba(19, 102, 255, 0.30) !important;
+  color: #ffffff !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  border: none !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#screen-landing .landing-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(19, 102, 255, 0.36) !important;
+}
+
+#screen-landing .vp-landing-btn {
+  width: auto !important;
+  min-width: 170px;
+  padding: 14px 28px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(180, 138, 45, 0.38) !important;
+  background: linear-gradient(135deg, #efe0b4 0%, #d8b566 100%) !important;
+  box-shadow: 0 10px 22px rgba(180, 138, 45, 0.22) !important;
+  color: #1f1604 !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#screen-landing .vp-landing-btn:hover {
+  transform: translateY(-2px);
+}
+
+#screen-landing .landing-hero-visual {
+  height: 390px;
+  width: 100%;
+  border-radius: 26px;
+  padding: 2.5px;
+  background: linear-gradient(135deg, #0ea5e9 0%, #186aff 55%, #00d084 100%);
+  box-shadow: 0 24px 50px rgba(19, 102, 255, 0.20), 0 8px 20px rgba(0, 208, 132, 0.10);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#screen-landing .landing-hero-visual:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 28px 56px rgba(19, 102, 255, 0.25), 0 10px 24px rgba(0, 208, 132, 0.14);
+}
+
+#screen-landing .landing-hero-visual-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  background: #186aff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px 64px;
+}
+
+#screen-landing .landing-hero-visual-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+#screen-landing .landing-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 23, 56, 0.28) 0%, transparent 32%);
+  pointer-events: none;
+}
+
+#screen-landing .landing-hud-row {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#screen-landing .landing-hud-pill {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.20);
+  border-radius: 999px;
+  padding: 8px 16px 8px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0b1120;
+}
+
+#screen-landing .landing-hud-emerald {
+  background: linear-gradient(135deg, #9df3d2, #6ee7b7);
+  box-shadow: 0 10px 24px rgba(0, 208, 132, 0.26);
+  border-radius: 999px;
+  padding: 9px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #064e3b;
+}
+
+#screen-landing .landing-features {
+  width: 100%;
+  max-width: 1320px !important;
+  margin: 10px auto 24px !important;
+  padding: 0 clamp(18px, 4vw, 52px) !important;
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+#screen-landing .landing-feature {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05) !important;
+  border-radius: 20px !important;
+  padding: 20px 14px 18px !important;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #0b1120 !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#screen-landing .landing-feature:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(19, 102, 255, 0.10) !important;
+}
+
+#screen-landing .landing-feature .lf-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: #eff5ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+#screen-landing .landing-feature .lf-ico.ico-blue { color: #1366ff; background: #eff5ff; }
+#screen-landing .landing-feature .lf-ico.ico-dark { color: #0b1120; background: #f1f5f9; }
+#screen-landing .landing-feature .lf-ico.ico-green { color: #059669; background: #ecfdf5; }
+#screen-landing .landing-feature .lf-ico i {
+  margin: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  color: inherit !important;
+  font-size: inherit !important;
+}
+
+#screen-landing .landing-feature h3 {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  line-height: 1.25;
+  color: #0b1120 !important;
+  margin: 0 !important;
+}
+
+#screen-landing .landing-feature p {
+  font-size: 0.82rem !important;
+  line-height: 1.45;
+  color: #64748b !important;
+  margin: 0 !important;
+}
+
+#screen-landing .landing-legal {
+  max-width: 1216px !important;
+  width: calc(100% - clamp(36px, 8vw, 104px)) !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.07) !important;
+  color: #0b1120 !important;
+}
+
+#screen-landing .landing-legal-head h2,
+#screen-landing .landing-legal-card summary {
+  color: #0b1120 !important;
+}
+
+#screen-landing .landing-legal-head p,
+#screen-landing .landing-legal-card p,
+#screen-landing .landing-legal-updated {
+  color: #475569 !important;
+}
+
+/* 2. LOGIN / SIGN UP PAGE (#screen-auth) */
+#screen-auth.active {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 28px clamp(18px, 4vw, 48px) !important;
+  background:
+    radial-gradient(650px 420px at 18% 20%, rgba(19, 102, 255, 0.09), transparent 65%),
+    radial-gradient(500px 360px at 42% 85%, rgba(0, 208, 132, 0.08), transparent 65%),
+    #f6f8fc !important;
+  color: #0b1120 !important;
+  font-family: 'Barlow', 'Inter', system-ui, sans-serif;
+}
+
+#screen-auth .auth-mobile-top {
+  display: none;
+}
+
+#screen-auth .auth-shell {
+  width: 100%;
+  max-width: 1220px !important;
+  display: grid !important;
+  grid-template-columns: 1.12fr 0.88fr !important;
+  gap: 44px;
+  align-items: center;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  border-radius: 0 !important;
+  animation: none !important;
+}
+
+#screen-auth .auth-side {
+  position: relative;
+  height: 640px;
+  border-radius: 28px;
+  padding: 30px 32px !important;
+  background: #186aff !important;
+  border: 2.5px solid transparent;
+  background-image: linear-gradient(#186aff, #186aff), linear-gradient(140deg, #0ea5e9 0%, #186aff 50%, #00d084 100%) !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
+  box-shadow: 0 24px 52px rgba(19, 102, 255, 0.18), 0 8px 20px rgba(0, 208, 132, 0.10) !important;
+  overflow: hidden;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#screen-auth .auth-side-art {
+  position: absolute;
+  left: 50%;
+  top: 28px;
+  transform: translateX(-50%);
+  width: 440px;
+  max-width: 90%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+#screen-auth .auth-side-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 23, 56, 0.28) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+#screen-auth .auth-side .brand {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'Barlow Condensed', 'Oswald', 'Inter', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 1.95rem !important;
+  letter-spacing: 0.02em;
+  color: #ffffff !important;
+}
+
+#screen-auth .auth-side .brand i {
+  font-size: 1.5rem;
+  color: #ffffff;
+}
+
+#screen-auth .auth-side-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 16px 36px rgba(11, 23, 56, 0.22);
+  border-radius: 22px;
+  padding: 22px 24px;
+  max-width: 540px;
+}
+
+#screen-auth .auth-side-kicker {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #1366ff;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+#screen-auth .auth-side-title {
+  font-family: 'Barlow Condensed', 'Oswald', 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 2.65rem;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #0b1120;
+}
+
+#screen-auth .auth-side-title .hl {
+  display: block;
+  color: #1366ff;
+}
+
+body.lang-ar #screen-auth .auth-side-title {
+  font-family: 'Cairo', 'Barlow Condensed', sans-serif;
+  text-transform: none;
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+#screen-auth .auth-side-chip-mobile {
+  display: none;
+}
+
+#screen-auth .auth-side-perks {
+  display: flex;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  gap: 8px !important;
+  list-style: none;
+  margin: 14px 0 0 0 !important;
+  padding: 0;
+}
+
+#screen-auth .auth-side-perks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1e293b !important;
+  opacity: 1 !important;
+}
+
+#screen-auth .auth-side-perks li i {
+  color: #1366ff;
+}
+
+#screen-auth .auth-main {
+  background: #ffffff !important;
+  border-radius: 28px !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.08) !important;
+  padding: 36px 40px !important;
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto;
+  color: #0b1120 !important;
+}
+
+#screen-auth .back-to-home {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: #475569 !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  margin-bottom: 16px !important;
+  cursor: pointer;
+}
+
+#screen-auth .back-to-home:hover {
+  color: #1366ff !important;
+}
+
+#screen-auth .card-title {
+  font-family: 'Barlow Condensed', 'Oswald', 'Inter', sans-serif !important;
+  font-style: normal !important;
+  font-size: 2.3rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  line-height: 1 !important;
+  color: #0b1120 !important;
+  margin: 0 !important;
+}
+
+body.lang-ar #screen-auth .card-title {
+  font-family: 'Cairo', 'Barlow Condensed', sans-serif !important;
+  text-transform: none;
+  font-size: 1.9rem !important;
+}
+
+#screen-auth .tagline {
+  font-size: 0.92rem !important;
+  color: #64748b !important;
+  margin: 6px 0 20px !important;
+}
+
+#screen-auth .auth-tabs {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px !important;
+  border-radius: 999px !important;
+  background: #eef2f7 !important;
+  border: none !important;
+  margin-bottom: 20px !important;
+}
+
+#screen-auth .auth-tab {
+  border: none !important;
+  background: transparent !important;
+  padding: 10px 0 !important;
+  border-radius: 999px !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  color: #64748b !important;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#screen-auth .auth-tab.active {
+  background: #ffffff !important;
+  color: #0b1120 !important;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08) !important;
+}
+
+#screen-auth form label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155 !important;
+  margin-bottom: 6px;
+}
+
+#screen-auth input[type="email"],
+#screen-auth input[type="password"],
+#screen-auth input[type="text"] {
+  width: 100%;
+  padding: 12px 15px !important;
+  border-radius: 14px !important;
+  border: 1.5px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+  color: #0b1120 !important;
+  font-size: 0.95rem !important;
+}
+
+#screen-auth input:focus {
+  border-color: #1366ff !important;
+  background: #ffffff !important;
+}
+
+#screen-auth #auth-submit {
+  width: 100% !important;
+  padding: 13px 0 !important;
+  border-radius: 999px !important;
+  border: none !important;
+  background: linear-gradient(135deg, #1366ff, #0a52e0) !important;
+  box-shadow: 0 12px 24px rgba(19, 102, 255, 0.28) !important;
+  color: #ffffff !important;
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  margin-top: 6px !important;
+}
+
+#screen-auth .btn.google {
+  width: 100% !important;
+  padding: 12px 0 !important;
+  border-radius: 999px !important;
+  border: 1.5px solid #dbe2ea !important;
+  background: #ffffff !important;
+  color: #0b1120 !important;
+  font-weight: 600 !important;
+}
+
+/* 3. EXERCISE DETAIL POPUP (#workout-detail-modal) */
+#workout-detail-modal .workout-detail-modal-content {
+  max-width: 740px !important;
+  padding: 0 !important;
+  border-radius: 26px !important;
+  background: var(--bg, #f8fafd) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+#workout-detail-modal #workout-detail-close {
+  position: absolute !important;
+  top: 16px !important;
+  right: 18px !important;
+  z-index: 35 !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 0 !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  margin: 0 !important;
+  background: var(--bg, #f1f5f9) !important;
+  color: var(--text, #334155) !important;
+  border: 1px solid var(--line, #e2e8f0) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.lang-ar #workout-detail-modal #workout-detail-close {
+  right: auto !important;
+  left: 18px !important;
+}
+
+#workout-detail-modal #workout-detail-close::after {
+  font-size: 1.15rem !important;
+}
+
+#workout-detail-modal #workout-detail-body {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 90vh;
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+
+.wd-head {
+  padding: 18px 64px 14px 24px;
+  background: var(--white, #ffffff);
+  border-bottom: 1px solid var(--line, #eef2f7);
+  flex-shrink: 0;
+}
+
+body.lang-ar .wd-head {
+  padding: 18px 24px 14px 64px;
+}
+
+.wd-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #1366ff;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+body.lang-ar .wd-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.wd-head h3 {
+  font-family: 'Barlow Condensed', 'Oswald', 'Inter', sans-serif !important;
+  font-size: 1.95rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  line-height: 0.98 !important;
+  color: var(--text, #0b1120) !important;
+  margin: 0 !important;
+}
+
+body.lang-ar .wd-head h3 {
+  font-family: 'Cairo', 'Barlow Condensed', sans-serif !important;
+  text-transform: none;
+  font-size: 1.45rem !important;
+}
+
+.wd-scroll-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wd-hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.wd-img-frame {
+  border-radius: 18px;
+  padding: 2px;
+  background: linear-gradient(135deg, #1366ff 0%, #38bdf8 55%, #00d084 100%);
+  box-shadow: 0 12px 26px rgba(19, 102, 255, 0.14);
+}
+
+.wd-img-frame.is-hidden {
+  display: none;
+}
+
+#workout-detail-modal .workout-detail-img-wrap {
+  margin: 0 !important;
+  border-radius: 16px !important;
+  background: #0f172a !important;
+  max-height: 225px !important;
+}
+
+#workout-detail-modal .workout-detail-img-wrap .workout-detail-img {
+  border-radius: 16px !important;
+  max-height: 225px !important;
+  object-fit: cover !important;
+}
+
+.wd-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Orange Fire & Orange Frame Calorie Pill (No Real Weight / No Duration Text) */
+.wd-burn-row {
+  background: linear-gradient(135deg, #fff4e8, #ffe8d1) !important;
+  border: 1.6px solid #fb923c !important;
+  box-shadow: 0 5px 14px rgba(249, 115, 22, 0.10) !important;
+  border-radius: 14px !important;
+  padding: 9px 14px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+}
+
+html[data-vfit-theme="dark"] .wd-burn-row,
+body.dark-mode .wd-burn-row {
+  background: rgba(255, 87, 34, 0.14) !important;
+  border-color: rgba(251, 146, 60, 0.65) !important;
+}
+
+.wd-burn-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #ffe0c2;
+  border: 1.8px solid #f97316;
+  box-shadow: 0 4px 10px rgba(255, 87, 34, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ff5722;
+  font-size: 16px;
+}
+
+html[data-vfit-theme="dark"] .wd-burn-ico,
+body.dark-mode .wd-burn-ico {
+  background: rgba(255, 87, 34, 0.24);
+  border-color: #fb923c;
+  color: #ff7849;
+}
+
+.wd-burn-val {
+  font-family: 'Barlow Condensed', 'Oswald', 'Inter', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text, #0b1120);
+  line-height: 1;
+}
+
+#workout-detail-modal .wd-assist {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  margin: 0 !important;
+}
+
+#workout-detail-modal .wd-assist-chip {
+  width: 100%;
+  background: var(--white, #ffffff) !important;
+  border: 1.5px solid var(--line, #e2e8f0) !important;
+  border-radius: 13px !important;
+  padding: 9px 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  color: var(--text, #0b1120) !important;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.03);
+}
+
+#workout-detail-modal .wd-assist-chip i {
+  color: #1366ff !important;
+}
+
+#workout-detail-modal .wd-assist-chip.on {
+  background: #eff5ff !important;
+  border-color: #1366ff !important;
+  color: #0a52e0 !important;
+}
+
+#workout-detail-modal .wd-assist-chip .vp-ai-lock {
+  margin-inline-start: auto !important;
+  background: linear-gradient(135deg, #f5e6ba, #e2c170) !important;
+  border: none !important;
+  color: #78500a !important;
+  font-size: 0.58rem !important;
+  font-weight: 800 !important;
+  padding: 2.5px 8px !important;
+  border-radius: 999px !important;
+}
+
+.wd-desc-mobile {
+  display: none;
+  font-size: 0.85rem;
+  color: var(--muted, #475569);
+  margin: 0 !important;
+  line-height: 1.4;
+}
+
+.wd-lists-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 14px;
+}
+
+#workout-detail-modal .wd-list-block {
+  background: var(--white, #ffffff) !important;
+  border: 1px solid var(--line, #e6ebf2) !important;
+  border-radius: 16px !important;
+  padding: 14px 16px !important;
+  margin: 0 !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+}
+
+#workout-detail-modal .wd-list-title {
+  font-size: 0.7rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.12em !important;
+  color: #1366ff !important;
+  margin-bottom: 10px !important;
+}
+
+#workout-detail-modal .wd-list-block.is-tips .wd-list-title {
+  color: #059669 !important;
+}
+
+#workout-detail-modal .wd-steps {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  counter-reset: wdstep;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#workout-detail-modal .wd-steps li {
+  counter-increment: wdstep;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.84rem;
+  color: var(--text, #1e293b);
+}
+
+#workout-detail-modal .wd-steps li::before {
+  content: counter(wdstep);
+  width: 21px;
+  height: 21px;
+  border-radius: 999px;
+  background: #eff5ff;
+  color: #1366ff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#workout-detail-modal .wd-tips {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#workout-detail-modal .wd-tips li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--muted, #334155);
+}
+
+#workout-detail-modal .wd-tips li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #10b981;
+  flex-shrink: 0;
+}
+
+.wd-footer {
+  padding: 14px 24px 18px;
+  background: var(--white, #ffffff);
+  border-top: 1px solid var(--line, #eef2f7);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wd-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wd-desc-pc {
+  font-size: 0.84rem;
+  color: var(--muted, #475569);
+  margin: 0 !important;
+  line-height: 1.4;
+}
+
+.wd-footer #workout-btn-slot {
+  flex-shrink: 0;
+}
+
+.wd-footer #workout-start-timer-btn {
+  padding: 12px 28px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #1366ff, #0a52e0) !important;
+  box-shadow: 0 10px 22px rgba(19, 102, 255, 0.28) !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+}
+
+/* Tablet / Narrow Desktop adjustment before phone breakpoint */
+@media (max-width: 1080px) and (min-width: 901px) {
+  #screen-landing .landing-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}

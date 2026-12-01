@@ -1134,50 +1134,17 @@ body:not(.dark-mode) #tab-recovery .recovery-screen-panel :is(h1,h2,h3,h4,p,span
   }
 
   /* Center the report card ring on all phone sizes except Pro Max (screen width <= 425px) */
-  @media (max-width: 425px) {
+  /* Weekly Report Card: Match horizontal side-by-side layout on ALL phones and size 4 bars compactly to fit */
+  @media (max-width: 900px) {
     #weekly-report-panel .report-card-wrap,
     .report-card-wrap {
-      flex-direction: column !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
-    #weekly-report-panel .report-grade-box,
-    .report-grade-box {
-      margin: 0 auto 12px auto !important;
-      align-self: center !important;
-      text-align: center !important;
-      width: 100% !important;
       display: flex !important;
-      flex-direction: column !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
-    #weekly-report-panel .report-grade-svg-wrap,
-    .report-grade-svg-wrap {
-      margin: 0 auto !important;
-    }
-    #weekly-report-panel .report-grade-label,
-    .report-grade-label {
-      text-align: center !important;
-      margin: 4px auto 0 auto !important;
-      display: block !important;
-    }
-    #weekly-report-panel .report-subjects,
-    .report-subjects {
-      width: 100% !important;
-      flex: 1 1 100% !important;
-    }
-  }
-
-  /* Restore the old report card ring and text styling for Pro Max phone screens only (426px to 480px) */
-  @media (min-width: 426px) and (max-width: 480px) {
-    #weekly-report-panel .report-card-wrap,
-    .report-card-wrap {
       flex-direction: row !important;
       align-items: center !important;
       justify-content: flex-start !important;
-      gap: 16px !important;
+      gap: 12px !important;
       flex-wrap: nowrap !important;
+      width: 100% !important;
     }
     #weekly-report-panel .report-grade-box,
     .report-grade-box {
@@ -1190,39 +1157,90 @@ body:not(.dark-mode) #tab-recovery .recovery-screen-panel :is(h1,h2,h3,h4,p,span
       text-align: center !important;
     }
     #weekly-report-panel .report-grade-svg-wrap,
-    .report-grade-svg-wrap {
-      width: 96px !important;
-      height: 96px !important;
-      margin: 0 auto !important;
-    }
+    .report-grade-svg-wrap,
     #weekly-report-panel .report-grade-svg,
     .report-grade-svg {
-      width: 96px !important;
-      height: 96px !important;
+      width: 78px !important;
+      height: 78px !important;
+      margin: 0 auto !important;
     }
     #weekly-report-panel .report-grade-inner b,
     .report-grade-inner b {
-      font-size: 2.2rem !important;
+      font-size: 1.85rem !important;
     }
     #weekly-report-panel .report-grade-label,
     .report-grade-label {
-      font-size: 0.72rem !important;
+      font-size: 0.60rem !important;
       font-weight: 800 !important;
-      letter-spacing: 0.08em !important;
-      margin-top: 4px !important;
+      letter-spacing: 0.05em !important;
+      margin: 4px auto 0 auto !important;
       text-align: center !important;
+      white-space: nowrap !important;
     }
     #weekly-report-panel .report-subjects,
     .report-subjects {
-      flex: 1 !important;
+      flex: 1 1 0% !important;
       min-width: 0 !important;
       width: auto !important;
       display: grid !important;
-      gap: 8px !important;
+      gap: 6px !important;
     }
+    #weekly-report-panel .report-subject,
+    .report-subject {
+      gap: 3px !important;
+    }
+    #weekly-report-panel .report-subject-head,
     .report-subject-head {
-      font-size: 0.82rem !important;
+      font-size: 0.70rem !important;
       font-weight: 700 !important;
+      gap: 6px !important;
+      align-items: baseline !important;
+    }
+    #weekly-report-panel .report-subject-head span {
+      min-width: 0 !important;
+      line-height: 1.18 !important;
+      overflow-wrap: anywhere !important;
+    }
+    #weekly-report-panel .report-subject-head span small {
+      font-size: 0.62rem !important;
+    }
+    #weekly-report-panel .report-subject-head b {
+      flex-shrink: 0 !important;
+      font-size: 0.70rem !important;
+    }
+    #weekly-report-panel .report-subject-bar,
+    .report-subject-bar {
+      height: 5px !important;
+    }
+    #weekly-report-panel .report-note,
+    .report-note {
+      margin-top: 10px !important;
+      padding: 8px 10px !important;
+      font-size: 0.74rem !important;
+      line-height: 1.35 !important;
+    }
+  }
+
+  /* Restore slightly larger ring sizing for Pro Max phone screens (426px to 480px) */
+  @media (min-width: 426px) and (max-width: 480px) {
+    #weekly-report-panel .report-card-wrap,
+    .report-card-wrap {
+      gap: 15px !important;
+    }
+    #weekly-report-panel .report-grade-svg-wrap,
+    .report-grade-svg-wrap,
+    #weekly-report-panel .report-grade-svg,
+    .report-grade-svg {
+      width: 92px !important;
+      height: 92px !important;
+    }
+    #weekly-report-panel .report-grade-inner b,
+    .report-grade-inner b {
+      font-size: 2.15rem !important;
+    }
+    #weekly-report-panel .report-grade-label,
+    .report-grade-label {
+      font-size: 0.68rem !important;
     }
   }
 
@@ -1573,5 +1591,331 @@ body:not(.dark-mode) #tab-recovery .recovery-screen-panel :is(h1,h2,h3,h4,p,span
   .dash-rings-wrap::before,
   .dash-stat-card::after {
     filter: none !important;
+  }
+
+  /* ========================================================================
+     VOLTA v4 MOBILE RESPONSIVE LAYOUT: LANDING, LOGIN & EXERCISE POPUP
+     ======================================================================== */
+  /* Landing (Phone): matches volta_v4_homepage_phone.png */
+  #screen-landing.active {
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #screen-landing .landing-nav {
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 10px !important;
+  }
+  #screen-landing .landing-links {
+    display: none !important;
+  }
+  #screen-landing .landing-nav .brand {
+    font-size: 1.5rem !important;
+  }
+  #screen-landing .landing-nav .btn.ghost,
+  #screen-landing .landing-nav .btn.primary {
+    padding: 7px 14px !important;
+    font-size: 0.8rem !important;
+  }
+  #screen-landing .landing-hero {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 8px 16px 18px !important;
+    gap: 14px !important;
+  }
+  #screen-landing .landing-hero-copy {
+    width: 100%;
+    order: 1;
+  }
+  #screen-landing .landing-kicker {
+    font-size: 0.72rem !important;
+    letter-spacing: 0.14em !important;
+    margin-bottom: 4px !important;
+  }
+  #screen-landing .landing-hero h1 {
+    font-size: 2.7rem !important;
+    line-height: 0.94 !important;
+  }
+  #screen-landing .landing-hero p {
+    font-size: 0.88rem !important;
+    line-height: 1.4 !important;
+    margin-top: 6px !important;
+  }
+  #screen-landing .landing-hero-visual {
+    order: 2;
+    height: 236px !important;
+    border-radius: 22px !important;
+  }
+  #screen-landing .landing-hero-visual-inner {
+    border-radius: 20px !important;
+    padding: 16px 12px 44px !important;
+  }
+  #screen-landing .landing-hud-row {
+    position: static !important;
+  }
+  #screen-landing .landing-hud-pill {
+    position: absolute !important;
+    left: 10px !important;
+    bottom: 10px !important;
+    padding: 6px 12px 6px 8px !important;
+    font-size: 0.72rem !important;
+  }
+  #screen-landing .landing-hud-emerald {
+    position: absolute !important;
+    right: 10px !important;
+    top: 10px !important;
+    padding: 5px 11px !important;
+    font-size: 0.7rem !important;
+  }
+  #screen-landing .landing-cta-stack {
+    order: 3;
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: 1.12fr 1fr !important;
+    gap: 10px !important;
+    margin-top: 2px !important;
+  }
+  #screen-landing .landing-cta-btn,
+  #screen-landing .vp-landing-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 12px 10px !important;
+    font-size: 0.86rem !important;
+  }
+  #screen-landing .landing-features {
+    padding: 0 16px 16px !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 9px !important;
+    margin-top: 0 !important;
+  }
+  #screen-landing .landing-feature {
+    padding: 11px 10px !important;
+    border-radius: 16px !important;
+    flex-direction: row !important;
+    text-align: start !important;
+    align-items: center !important;
+    gap: 9px !important;
+  }
+  #screen-landing .landing-feature:last-child {
+    grid-column: span 2;
+    justify-content: center;
+  }
+  #screen-landing .landing-feature .lf-ico {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 10px !important;
+    font-size: 0.9rem !important;
+    flex-shrink: 0;
+  }
+  #screen-landing .landing-feature h3 {
+    font-size: 0.78rem !important;
+  }
+  #screen-landing .landing-feature p {
+    display: none !important;
+  }
+  #screen-landing .landing-legal {
+    width: calc(100% - 32px) !important;
+    padding: 18px 14px !important;
+    margin: 4px auto 16px !important;
+  }
+
+  /* Login / Sign up (Phone): matches volta_v4_login_phone.png */
+  #screen-auth.active {
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+    justify-content: flex-start !important;
+  }
+  #screen-auth .auth-mobile-top {
+    width: 100%;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  #screen-auth .back-to-home-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+  }
+  #screen-auth .auth-mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Barlow Condensed', 'Oswald', 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+    color: #0b1120;
+  }
+  #screen-auth .auth-shell {
+    width: 100% !important;
+    max-width: 500px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+  }
+  #screen-auth .auth-side {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+    min-height: 176px !important;
+    height: auto !important;
+    border-radius: 22px !important;
+    padding: 18px 20px !important;
+    justify-content: center !important;
+  }
+  #screen-auth .auth-side .brand,
+  #screen-auth .auth-side-perks {
+    display: none !important;
+  }
+  #screen-auth .auth-side-art {
+    left: auto !important;
+    right: -12px !important;
+    top: 8px !important;
+    transform: none !important;
+    width: auto !important;
+    height: 168px !important;
+  }
+  #screen-auth .auth-side-scrim {
+    background: linear-gradient(95deg, #186aff 0%, #186aff 46%, rgba(24, 106, 255, 0.45) 60%, rgba(24, 106, 255, 0) 74%) !important;
+  }
+  #screen-auth .auth-side-card {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 215px !important;
+    border-radius: 0 !important;
+  }
+  #screen-auth .auth-side-kicker {
+    color: #dbeafe !important;
+    font-size: 0.62rem !important;
+  }
+  #screen-auth .auth-side-title {
+    color: #ffffff !important;
+    font-size: 1.55rem !important;
+  }
+  #screen-auth .auth-side-title .hl {
+    color: #a7f3d0 !important;
+  }
+  #screen-auth .auth-side-chip-mobile {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.95);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #0b1120;
+  }
+  #screen-auth .auth-side-chip-mobile i {
+    color: #1366ff;
+  }
+  #screen-auth .auth-main {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 22px 20px 24px !important;
+    border-radius: 26px !important;
+  }
+  #screen-auth .auth-main .back-to-home {
+    display: none !important;
+  }
+
+  /* Exercise Popup (Phone): matches media_1796151414015_e2ad7a63.jpg */
+  #workout-detail-modal .workout-detail-modal-content {
+    max-width: 100% !important;
+    max-height: calc(100% - 16px) !important;
+    border-radius: 24px !important;
+  }
+  #workout-detail-modal #workout-detail-body {
+    max-height: calc(100dvh - 36px) !important;
+  }
+  #workout-detail-modal .wd-head {
+    padding: 15px 54px 11px 16px !important;
+  }
+  body.lang-ar #workout-detail-modal .wd-head {
+    padding: 15px 16px 11px 54px !important;
+  }
+  #workout-detail-modal .wd-head h3 {
+    font-size: 1.65rem !important;
+  }
+  #workout-detail-modal #workout-detail-close {
+    top: 13px !important;
+    right: 13px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    padding: 0 !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+  }
+  #workout-detail-modal .wd-scroll-body {
+    padding: 12px 14px !important;
+    gap: 10px !important;
+  }
+  #workout-detail-modal .wd-hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  #workout-detail-modal .workout-detail-img-wrap,
+  #workout-detail-modal .workout-detail-img-wrap .workout-detail-img {
+    max-height: 155px !important;
+  }
+  #workout-detail-modal .wd-desc-mobile {
+    display: block !important;
+    font-size: 0.8rem !important;
+  }
+  #workout-detail-modal .wd-desc-pc {
+    display: none !important;
+  }
+  #workout-detail-modal .wd-assist {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+  }
+  #workout-detail-modal .wd-assist-chip {
+    flex-direction: column !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 9px 5px 8px !important;
+    gap: 4px !important;
+    font-size: 0.7rem !important;
+    line-height: 1.15 !important;
+  }
+  #workout-detail-modal .wd-assist-chip .vp-ai-lock {
+    margin-inline-start: 0 !important;
+    font-size: 0.54rem !important;
+  }
+  #workout-detail-modal .wd-lists-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  #workout-detail-modal .wd-list-block {
+    padding: 12px 13px !important;
+  }
+  #workout-detail-modal .wd-footer {
+    padding: 10px 14px 14px !important;
+  }
+  #workout-detail-modal .wd-footer-row {
+    width: 100%;
+    display: block !important;
+  }
+  #workout-detail-modal #workout-btn-slot,
+  #workout-detail-modal #workout-start-timer-btn {
+    width: 100% !important;
   }
 }
