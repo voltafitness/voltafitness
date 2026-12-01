@@ -1,0 +1,1562 @@
+/* ==========================================================================
+   VOLTA MOBILE RESPONSIVE ENGINE (PHONE UI & APP SHELL)
+   Optimized for all smartphone viewports (320px - 480px, tablets up to 900px)
+   ========================================================================== */
+
+/* Recovery IQ reference correction: text is dark in light mode, white in dark mode. */
+html[data-vfit-theme="dark"] #tab-recovery .recovery-screen-panel :is(h1,h2,h3,h4,p,span,small,b,strong,li,label,a),
+html[data-vfit-theme="dark"] #tab-recovery .recovery-screen-panel .vai-recov-item,
+html[data-vfit-theme="dark"] #tab-recovery .recovery-screen-panel .vai-answer,
+html[data-vfit-theme="dark"] #tab-recovery .recovery-screen-panel .vai-recov-move,
+html[data-vfit-theme="dark"] #tab-recovery .recovery-screen-panel .vai-recov-session-title,
+html[data-vfit-theme="dark"] #tab-recovery .recovery-screen-panel .vai-recov-session-note,
+html[data-vfit-theme="dark"] #tab-recovery .recovery-screen-panel .vai-note,
+body.dark-mode #tab-recovery .recovery-screen-panel :is(h1,h2,h3,h4,p,span,small,b,strong,li,label,a) { color:#ffffff !important; }
+
+html[data-vfit-theme="light"] #tab-recovery .recovery-screen-panel,
+html[data-vfit-theme="light"] #tab-recovery .recovery-screen-panel :is(h1,h2,h3,h4,p,span,small,b,strong,li,label,a),
+html[data-vfit-theme="light"] #tab-recovery .recovery-screen-panel .vai-recov-item,
+html[data-vfit-theme="light"] #tab-recovery .recovery-screen-panel .vai-answer,
+html[data-vfit-theme="light"] #tab-recovery .recovery-screen-panel .vai-recov-move,
+html[data-vfit-theme="light"] #tab-recovery .recovery-screen-panel .vai-recov-session-title,
+html[data-vfit-theme="light"] #tab-recovery .recovery-screen-panel .vai-recov-session-note,
+html[data-vfit-theme="light"] #tab-recovery .recovery-screen-panel .vai-note,
+body:not(.dark-mode) #tab-recovery .recovery-screen-panel,
+body:not(.dark-mode) #tab-recovery .recovery-screen-panel :is(h1,h2,h3,h4,p,span,small,b,strong,li,label,a) { color:#0f172a !important; }
+
+#tab-recovery .recovery-screen-panel .vai-head h3,
+#tab-recovery .recovery-screen-panel .vai-head small { color:#ffffff !important; }
+
+/* --------------------------------------------------------------------------
+   PHONE & COMPACT DEVICE SCREEN OPTIMIZATIONS (<= 900px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  /* 1. Root & Typography Normalization */
+  html {
+    font-size: 16px !important;
+    -webkit-text-size-adjust: 100% !important;
+  }
+
+  body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    overscroll-behavior-y: contain !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  /* 2. Completely Remove Desktop Sidebar & Toggle Handles on Mobile */
+  #sidebar,
+  .sidebar,
+  .expand-btn,
+  .collapse-btn,
+  #mobile-menu-btn,
+  #mobile-sidebar-overlay,
+  #mobile-sidebar-overlay-coach,
+  #screen-app.sidebar-collapsed .expand-btn {
+    display: none !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    height: 0 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    left: -9999px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  /* 3. Screen App Shell: Full Mobile Viewport */
+  #screen-app.active {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-height: 100dvh !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+
+  /* 4. Main Scrollable Container: Removed bulky edges, cleared below notch */
+  #screen-app .main,
+  .main {
+    flex: 1 1 0% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    padding-top: calc(10px + env(safe-area-inset-top, 0px)) !important; /* Clears notch & Dynamic Island without extra blank space */
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    padding-bottom: calc(88px + max(8px, calc(env(safe-area-inset-bottom, 0px) * 0.35))) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-padding-bottom: 96px !important;
+    box-sizing: border-box !important;
+  }
+
+  #screen-app .tab,
+  .tab {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 5. Compact Panels & Cards: Edge-to-edge with clean 10-12px padding */
+  .panel,
+  #screen-app .panel {
+    padding: 12px 12px !important;
+    margin-bottom: 10px !important;
+    border-radius: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .dash-hero {
+    padding: 16px 16px !important;
+    border-radius: 20px !important;
+    margin-bottom: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    min-height: 82px !important;
+  }
+
+  .dash-hero-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+
+  .dash-hero-id {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .dash-hero-idtext {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  .dash-avatar {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    border-radius: 14px !important;
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 6px 14px rgba(74, 123, 217, .32) !important;
+  }
+
+  .dash-hero-idtext h1,
+  .dash-hero #greeting,
+  #tab-home .dash-hero #greeting {
+    font-family: 'Barlow Condensed', 'Inter', system-ui, sans-serif !important;
+    font-size: clamp(1.08rem, 4.3vw, 1.42rem) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    line-height: 1.15 !important;
+    font-weight: 800 !important;
+    font-style: italic !important;
+    letter-spacing: .01em !important;
+    text-transform: uppercase !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-bottom: none !important;
+  }
+
+  body.lang-ar .dash-hero-idtext h1,
+  body.lang-ar .dash-hero #greeting,
+  body.lang-ar #tab-home .dash-hero #greeting {
+    font-family: 'Cairo', sans-serif !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+  }
+
+  .dash-hero-date {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .dash-date-chip {
+    font-size: .66rem !important;
+    font-weight: 800 !important;
+    letter-spacing: .07em !important;
+    padding: 5px 10px !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+    align-self: center !important;
+  }
+
+  .dash-day-ghost,
+  #dash-day-num {
+    display: inline-block !important;
+    visibility: visible !important;
+    font-family: 'Barlow Condensed', sans-serif !important;
+    font-size: 3rem !important;
+    font-weight: 800 !important;
+    font-style: italic !important;
+    line-height: 0.85 !important;
+    color: transparent !important;
+    -webkit-text-stroke: 2px rgba(47, 124, 255, .4) !important;
+    opacity: 0.72 !important;
+    user-select: none !important;
+  }
+
+  /* Stat Cards Grid: 2-column compact layout fitting all screen widths */
+  .dash-stat-cards-grid,
+  .dash-stats-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin-bottom: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Text moved UP above the glowing bottom bar */
+  .dash-stat-card {
+    min-height: 98px !important;
+    padding: 10px 8px 24px 8px !important; /* Generous bottom spacing for glowing bar */
+    border-radius: 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 2px !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+  }
+
+  .dash-stat-card .dash-stat-body {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-bottom: 4px !important; /* Moves BMI and Water Target text up */
+    z-index: 2 !important;
+  }
+
+  .dash-stat-card .dash-stat-body b {
+    font-size: 1.35rem !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+  }
+
+  .dash-stat-card .dash-stat-body small {
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    margin-top: 3px !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  /* Glowing bar moved slightly up for optimal spacing */
+  .dash-stat-card::before {
+    bottom: 11px !important;
+    height: 3.5px !important;
+    width: 42px !important;
+    z-index: 1 !important;
+  }
+
+  /* 6. PICTURE 1 REPLACEMENT: NATIVE WHITE DOCK ANCHORED NEAR BOTTOM BORDER */
+  #bottom-nav,
+  .bottom-nav {
+    display: none;
+    position: fixed !important;
+    bottom: max(8px, calc(env(safe-area-inset-bottom, 0px) * 0.35)) !important;
+    left: 12px !important;
+    right: 12px !important;
+    top: auto !important;
+    width: calc(100% - 24px) !important;
+    max-width: 480px !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 64px !important;
+    padding: 6px 4px 8px 4px !important;
+    background: #ffffff !important; /* Pure white dock matching Picture 1 */
+    border: 1px solid rgba(0, 0, 0, 0.06) !important;
+    border-radius: 28px !important; /* All 4 corners rounded matching Picture 1 */
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+    z-index: 9500 !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    justify-content: stretch !important;
+  }
+
+  /* In dark mode, bottom dock is dark instead of white (phone only) */
+  html[data-vfit-theme="dark"] #bottom-nav,
+  html[data-vfit-theme="dark"] .bottom-nav,
+  body.dark-mode #bottom-nav,
+  body.dark-mode .bottom-nav {
+    background: #0f172a !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  /* Blue safe-area bottom indicator line under the dock matching Picture 1 */
+  #bottom-nav::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: -6px !important;
+    left: 14px !important;
+    right: 14px !important;
+    height: 3.5px !important;
+    background: #3b82f6 !important;
+    border-radius: 2px !important;
+    pointer-events: none !important;
+    z-index: 9501 !important;
+  }
+
+  /* Show bottom nav when user is in the app */
+  #screen-app.active ~ #bottom-nav,
+  #screen-app.active ~ * #bottom-nav,
+  body.app-active #bottom-nav,
+  .app-active #bottom-nav {
+    display: flex !important;
+  }
+
+  /* Hide bottom nav on unauthenticated / landing / auth screens */
+  #screen-landing.active ~ #bottom-nav,
+  #screen-auth.active ~ #bottom-nav,
+  #screen-forgot.active ~ #bottom-nav,
+  #screen-onboarding.active ~ #bottom-nav,
+  #screen-coach-auth.active ~ #bottom-nav {
+    display: none !important;
+  }
+
+  /* Bottom Nav Items Container */
+  #bottom-nav .bottom-nav-items,
+  .bottom-nav-items {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    justify-content: space-around !important;
+    align-items: center !important;
+    gap: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Bottom Nav Buttons (Picture 1 style) */
+  #bottom-nav .bottom-nav-item,
+  .bottom-nav-item,
+  body.dark-mode #bottom-nav .bottom-nav-item.active,
+  html[data-vfit-theme="light"] #bottom-nav .bottom-nav-item.active,
+  #bottom-nav .bottom-nav-item.active {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 2px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    box-sizing: border-box !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  /* Squircle container: covers BOTH icon and text (uniform size fitting 2-line labels without cutoff) */
+  #bottom-nav .v-nav-active-pill,
+  .v-nav-active-pill {
+    width: 66px !important;
+    min-width: 64px !important;
+    max-width: 68px !important;
+    height: 52px !important;
+    min-height: 52px !important;
+    max-height: 54px !important;
+    padding: 2px 2px !important;
+    border-radius: 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  /* Inactive icon */
+  #bottom-nav .bottom-nav-item .v-nav-active-pill i {
+    font-size: 1.18rem !important;
+    color: #8e9ba8 !important;
+    background: transparent !important;
+    margin: 0 0 1px 0 !important;
+    line-height: 1 !important;
+  }
+
+  #bottom-nav .bottom-nav-item .v-nav-active-pill svg {
+    display: block !important;
+    color: #8e9ba8 !important;
+    background: transparent !important;
+    margin: 0 0 1px 0 !important;
+  }
+
+  /* Active state: Soft light-blue squircle covering icon AND text */
+  #bottom-nav .bottom-nav-item.active .v-nav-active-pill,
+  .bottom-nav-item.active .v-nav-active-pill {
+    background: #e8f0fe !important;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12) !important;
+  }
+
+  #bottom-nav .bottom-nav-item.active .v-nav-active-pill i {
+    color: #2563eb !important;
+    background: transparent !important;
+  }
+
+  #bottom-nav .bottom-nav-item.active .v-nav-active-pill svg {
+    color: #2563eb !important;
+    background: transparent !important;
+  }
+
+  /* Navigation Labels: slightly smaller font and compact line height so full text is visible with zero clipping */
+  #bottom-nav .bottom-nav-item .v-nav-lbl,
+  #bottom-nav .bottom-nav-item span.v-nav-lbl {
+    font-size: 9.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.08 !important;
+    text-align: center !important;
+    letter-spacing: 0 !important;
+    text-transform: uppercase !important;
+    color: #8e9ba8 !important;
+    white-space: normal !important;
+    max-width: 100% !important;
+    display: block !important;
+    margin-top: 1px !important;
+    background: transparent !important;
+  }
+
+  #bottom-nav .bottom-nav-item.active .v-nav-lbl,
+  #bottom-nav .bottom-nav-item.active span.v-nav-lbl {
+    color: #2563eb !important;
+    font-weight: 800 !important;
+    background: transparent !important;
+  }
+
+  /* Dark mode active pill & item colors (phone only) */
+  html[data-vfit-theme="dark"] #bottom-nav .bottom-nav-item.active .v-nav-active-pill,
+  html[data-vfit-theme="dark"] .bottom-nav-item.active .v-nav-active-pill,
+  body.dark-mode #bottom-nav .bottom-nav-item.active .v-nav-active-pill,
+  body.dark-mode .bottom-nav-item.active .v-nav-active-pill {
+    background: rgba(37, 99, 235, 0.22) !important;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25) !important;
+  }
+
+  html[data-vfit-theme="dark"] #bottom-nav .bottom-nav-item.active .v-nav-active-pill i,
+  html[data-vfit-theme="dark"] #bottom-nav .bottom-nav-item.active .v-nav-active-pill svg,
+  html[data-vfit-theme="dark"] #bottom-nav .bottom-nav-item.active .v-nav-lbl,
+  body.dark-mode #bottom-nav .bottom-nav-item.active .v-nav-active-pill i,
+  body.dark-mode #bottom-nav .bottom-nav-item.active .v-nav-active-pill svg,
+  body.dark-mode #bottom-nav .bottom-nav-item.active .v-nav-lbl {
+    color: #60a5fa !important;
+  }
+
+  html[data-vfit-theme="dark"] #bottom-nav .bottom-nav-item .v-nav-active-pill i,
+  html[data-vfit-theme="dark"] #bottom-nav .bottom-nav-item .v-nav-active-pill svg,
+  html[data-vfit-theme="dark"] #bottom-nav .bottom-nav-item .v-nav-lbl,
+  body.dark-mode #bottom-nav .bottom-nav-item .v-nav-active-pill i,
+  body.dark-mode #bottom-nav .bottom-nav-item .v-nav-active-pill svg,
+  body.dark-mode #bottom-nav .bottom-nav-item .v-nav-lbl {
+    color: #94a3b8 !important;
+  }
+
+  /* Disable glider */
+  .v-nav-glider,
+  #v-nav-glider-el {
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* 7. Thin Sleek Energy Level Bar */
+  #tab-moodmorph .mm2-slider-wrap input[type="range"],
+  .mm2-slider-wrap input[type="range"] {
+    height: 6px !important;
+    min-height: 6px !important;
+    max-height: 6px !important;
+    border-radius: 999px !important;
+  }
+
+  #tab-moodmorph .mm2-slider-wrap input[type="range"]::-webkit-slider-runnable-track,
+  .mm2-slider-wrap input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px !important;
+    border-radius: 999px !important;
+  }
+
+  #tab-moodmorph .mm2-slider-wrap input[type="range"]::-webkit-slider-thumb,
+  .mm2-slider-wrap input[type="range"]::-webkit-slider-thumb {
+    width: 18px !important;
+    height: 18px !important;
+    margin-top: -6px !important;
+    border-radius: 50% !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  #tab-moodmorph .mm2-slider-wrap input[type="range"]::-moz-range-track,
+  .mm2-slider-wrap input[type="range"]::-moz-range-track {
+    height: 6px !important;
+    border-radius: 999px !important;
+  }
+
+  #tab-moodmorph .mm2-slider-wrap input[type="range"]::-moz-range-thumb,
+  .mm2-slider-wrap input[type="range"]::-moz-range-thumb {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  /* 7. Bottom Nav "More" Sheet (Matching Picture 1 reference) */
+  #bottom-nav-more,
+  .bottom-nav-more {
+    position: fixed !important;
+    bottom: calc(78px + max(8px, calc(env(safe-area-inset-bottom, 0px) * 0.35))) !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-width: 480px !important;
+    margin: 0 auto !important;
+    border-radius: 22px !important;
+    background: #0f172a !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5) !important;
+    padding: 10px !important;
+    z-index: 9502 !important;
+    box-sizing: border-box !important;
+  }
+
+  html[data-vfit-theme="light"] #bottom-nav-more,
+  html[data-vfit-theme="light"] .bottom-nav-more {
+    background: #edf0f5 !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16) !important;
+  }
+
+  .bottom-nav-more-rows {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .bottom-nav-more-row {
+    display: grid !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .bottom-nav-more-row.row-4 {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+
+  .bottom-nav-more-row.row-3 {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+
+  .bottom-nav-more-row.row-2 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Each card matching Picture 1 */
+  .bottom-nav-more-item {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-radius: 14px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25) !important;
+    padding: 10px 4px !important;
+    min-height: 70px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    cursor: pointer !important;
+    transition: transform .15s ease, background .15s ease !important;
+  }
+
+  html[data-vfit-theme="light"] .bottom-nav-more-item {
+    background: #ffffff !important;
+    color: #475569 !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03) !important;
+  }
+
+  .bottom-nav-more-item:active {
+    transform: scale(0.96) !important;
+  }
+
+  .bottom-nav-more-item i {
+    font-size: 22px !important;
+    color: #2563eb !important;
+    margin-bottom: 2px !important;
+  }
+
+  .bottom-nav-more-item span {
+    font-size: 0.76rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.4px !important;
+    text-transform: uppercase !important;
+    text-align: center !important;
+    line-height: 1.15 !important;
+    display: block !important;
+  }
+
+  /* Log Out card: Red icon & red text */
+  .bottom-nav-more-logout i {
+    color: #dc2626 !important;
+  }
+  .bottom-nav-more-logout span {
+    color: #dc2626 !important;
+  }
+
+  /* MoodMorph always visible */
+  .bottom-nav-more-item[data-more="mood"] {
+    display: flex !important;
+  }
+
+  /* Row 2: Recovery IQ button visible ONLY for premium users */
+  .bottom-nav-more-recovery {
+    display: none !important;
+  }
+
+  body.is-premium .bottom-nav-more-recovery,
+  .is-premium .bottom-nav-more-recovery {
+    display: flex !important;
+    grid-column: 3 / 4 !important;
+  }
+
+  /* 8. Sub-screen layouts (Sports Tracker: 2 in 1 row with bigger sports cards & controls) */
+  #tab-sports #sports-grid,
+  #tab-sports .sports-grid,
+  #sports-grid,
+  .sports-grid,
+  #sport-search-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin-bottom: 16px !important;
+  }
+
+  #tab-sports #sports-grid .sport-card,
+  #tab-sports .sports-grid .sport-card,
+  #sports-grid .sport-card,
+  .sports-grid .sport-card,
+  #sport-search-grid .sport-card {
+    min-height: 140px !important;
+    padding: 14px 10px 12px 10px !important;
+    border-radius: 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+    cursor: pointer !important;
+  }
+
+  html[data-vfit-theme="dark"] #tab-sports #sports-grid .sport-card,
+  html[data-vfit-theme="dark"] #sports-grid .sport-card,
+  html[data-vfit-theme="dark"] #sport-search-grid .sport-card {
+    background: #1e293b !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  #tab-sports #sports-grid .sport-card.recommended,
+  #sports-grid .sport-card.recommended,
+  .sport-card.recommended {
+    border: 2px solid var(--green, #22c55e) !important;
+  }
+
+  #tab-sports #sports-grid .sport-card .s-icon,
+  #sports-grid .sport-card .s-icon,
+  #sport-search-grid .sport-card .s-icon {
+    width: 58px !important;
+    height: 58px !important;
+    border-radius: 16px !important;
+    background: #eff6ff !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 6px auto 6px auto !important;
+    box-shadow: none !important;
+  }
+
+  #tab-sports #sports-grid .sport-card .s-icon i,
+  #sports-grid .sport-card .s-icon i,
+  #sport-search-grid .sport-card .s-icon i {
+    font-size: 26px !important;
+    color: #3b82f6 !important;
+  }
+
+  /* In dark mode, sport icons appear in dark tiles instead of bright white */
+  html[data-vfit-theme="dark"] #tab-sports #sports-grid .sport-card .s-icon,
+  html[data-vfit-theme="dark"] #sports-grid .sport-card .s-icon,
+  html[data-vfit-theme="dark"] #sport-search-grid .sport-card .s-icon,
+  body.dark-mode #tab-sports #sports-grid .sport-card .s-icon,
+  body.dark-mode #sports-grid .sport-card .s-icon,
+  body.dark-mode #sport-search-grid .sport-card .s-icon {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  html[data-vfit-theme="dark"] #tab-sports #sports-grid .sport-card .s-icon i,
+  html[data-vfit-theme="dark"] #sports-grid .sport-card .s-icon i,
+  html[data-vfit-theme="dark"] #sport-search-grid .sport-card .s-icon i,
+  body.dark-mode #tab-sports #sports-grid .sport-card .s-icon i,
+  body.dark-mode #sports-grid .sport-card .s-icon i,
+  body.dark-mode #sport-search-grid .sport-card .s-icon i {
+    color: #60a5fa !important;
+  }
+
+  #tab-sports #sports-grid .sport-card b,
+  #sports-grid .sport-card b,
+  #sport-search-grid .sport-card b {
+    font-size: 0.98rem !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    line-height: 1.25 !important;
+    color: #1e293b !important;
+    margin: 4px 0 0 0 !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+
+  html[data-vfit-theme="dark"] #tab-sports #sports-grid .sport-card b,
+  html[data-vfit-theme="dark"] #sports-grid .sport-card b,
+  html[data-vfit-theme="dark"] #sport-search-grid .sport-card b {
+    color: #f1f5f9 !important;
+  }
+
+  #tab-sports #sports-grid .sport-card .rec-badge,
+  #sports-grid .sport-card .rec-badge {
+    position: absolute !important;
+    font-size: 0.68rem !important;
+    font-weight: 800 !important;
+    padding: 4px 8px !important;
+    top: 7px !important;
+    right: 7px !important;
+    border-radius: 8px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.03em !important;
+    background: #e8f5e9 !important;
+    color: #16a34a !important;
+  }
+
+  /* In dark mode, recommended tag appears dark instead of bright light green */
+  html[data-vfit-theme="dark"] #tab-sports #sports-grid .sport-card .rec-badge,
+  html[data-vfit-theme="dark"] #sports-grid .sport-card .rec-badge,
+  body.dark-mode #tab-sports #sports-grid .sport-card .rec-badge,
+  body.dark-mode #sports-grid .sport-card .rec-badge {
+    background: rgba(34, 197, 94, 0.16) !important;
+    color: #4ade80 !important;
+    border: 1px solid rgba(74, 222, 128, 0.28) !important;
+  }
+
+  #tab-sports #sports-grid .sport-card .info-btn,
+  #sports-grid .sport-card .info-btn,
+  #sport-search-grid .sport-card .info-btn,
+  .sport-card .info-btn {
+    position: absolute !important;
+    top: 4px !important;
+    left: 4px !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    font-size: 1.45rem !important;
+    color: #3b82f6 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 5 !important;
+  }
+
+  #tab-sports #sports-grid .sport-card .info-btn i,
+  #sports-grid .sport-card .info-btn i,
+  #sport-search-grid .sport-card .info-btn i,
+  .sport-card .info-btn i {
+    font-size: 1.45rem !important;
+  }
+
+  body.lang-ar #tab-sports #sports-grid .sport-card .info-btn,
+  body.lang-ar #sports-grid .sport-card .info-btn,
+  body.lang-ar #sport-search-grid .sport-card .info-btn,
+  [dir="rtl"] #tab-sports #sports-grid .sport-card .info-btn,
+  [dir="rtl"] #sports-grid .sport-card .info-btn,
+  [dir="rtl"] #sport-search-grid .sport-card .info-btn {
+    right: 5px !important;
+    left: auto !important;
+  }
+
+  body.lang-ar #tab-sports #sports-grid .sport-card .rec-badge,
+  body.lang-ar #sports-grid .sport-card .rec-badge,
+  [dir="rtl"] #tab-sports #sports-grid .sport-card .rec-badge,
+  [dir="rtl"] #sports-grid .sport-card .rec-badge {
+    left: 7px !important;
+    right: auto !important;
+  }
+
+  #tab-sports #sports-grid .see-more-btn,
+  #sports-grid .see-more-btn {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    font-weight: 700 !important;
+    font-size: 0.88rem !important;
+    background: #ffffff !important;
+    border: 1.5px dashed rgba(59, 130, 246, 0.35) !important;
+    color: #2563eb !important;
+    cursor: pointer !important;
+  }
+
+  html[data-vfit-theme="dark"] #tab-sports #sports-grid .see-more-btn,
+  html[data-vfit-theme="dark"] #sports-grid .see-more-btn {
+    background: #1e293b !important;
+    border: 1.5px dashed rgba(59, 130, 246, 0.4) !important;
+    color: #60a5fa !important;
+  }
+
+  /* 4 Stats cards below Explore All Sports in 2x2 grid */
+  #tab-sports .cards-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    margin-top: 14px !important;
+  }
+
+  .mood-cards-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  .diet-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  .cards-row {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+
+  .banner-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  /* AI Floating Chat Button - Anchored cleanly just above the bottom nav */
+  #volta-ai-chat-btn {
+    bottom: calc(80px + max(8px, calc(env(safe-area-inset-bottom, 0px) * 0.35))) !important;
+    right: 12px !important;
+    width: 48px !important;
+    height: 48px !important;
+    font-size: 1.15rem !important;
+    z-index: 9600 !important;
+  }
+
+  /* Modals: fit phone dynamic viewport (100dvh) cleanly without cutting off tall popups */
+  .modal-overlay {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    padding: max(12px, env(safe-area-inset-top, 12px)) 10px max(16px, env(safe-area-inset-bottom, 16px)) 10px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    align-items: safe center !important;
+    box-sizing: border-box !important;
+  }
+  .modal-overlay .modal-content {
+    max-width: 94vw !important;
+    width: 94vw !important;
+    max-height: calc(100dvh - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+    border-radius: 18px !important;
+    padding: 16px !important;
+    margin: auto !important;
+    box-sizing: border-box !important;
+  }
+  #sport-search-modal .modal-content {
+    height: min(80dvh, calc(100dvh - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))) !important;
+  }
+
+  /* Phone only: AI chatbot popup takes smaller space & no white frame */
+  #volta-ai-chat-modal {
+    padding: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(0, 0, 0, .65) !important;
+  }
+  #volta-ai-chat-modal .modal-content,
+  #volta-ai-chat-modal .vcoach-window {
+    width: 90vw !important;
+    max-width: 390px !important;
+    height: min(560px, calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))) !important;
+    max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 20px !important;
+    margin: auto !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: 0 16px 40px rgba(0,0,0,.35) !important;
+    overflow: hidden !important;
+  }
+  #volta-ai-chat-modal .vcoach-head {
+    border-radius: 20px 20px 0 0 !important;
+  }
+  #volta-ai-chat-modal .vcoach-input-wrap {
+    border-radius: 0 0 20px 20px !important;
+  }
+
+  /* Phone only: See full plan popup takes smaller space & no white frame */
+  #full-plan-modal {
+    padding: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(0, 0, 0, .65) !important;
+  }
+  #full-plan-modal .modal-content {
+    width: 90vw !important;
+    max-width: 410px !important;
+    max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 22px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+  #full-plan-modal .fp-card {
+    border-radius: 22px !important;
+    box-shadow: 0 16px 40px rgba(0,0,0,.35) !important;
+    max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    overflow-y: auto !important;
+  }
+
+  /* Phone only: ProgressIQ popup filled with white title and aligned close button */
+  #vai-prog-modal {
+    padding: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(0, 0, 0, .65) !important;
+  }
+  #vai-prog-modal .modal-content,
+  #vai-prog-modal .vai-modal {
+    width: 95vw !important;
+    max-width: 480px !important;
+    max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    margin: auto !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 16px 40px rgba(0,0,0,.35) !important;
+    border-radius: 20px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    position: relative !important;
+  }
+  html[data-vfit-theme="dark"] #vai-prog-modal .modal-content,
+  html[data-vfit-theme="dark"] #vai-prog-modal .vai-modal,
+  body.dark-mode #vai-prog-modal .modal-content,
+  body.dark-mode #vai-prog-modal .vai-modal {
+    background: #0f172a !important;
+  }
+  #vai-prog-modal .vai-head {
+    margin: 0 !important;
+    padding: 18px 56px 18px 18px !important;
+    border-radius: 20px 20px 0 0 !important;
+    background: linear-gradient(120deg, #1a2233 0%, #2a3a55 100%) !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #vai-prog-modal .vai-head h3,
+  .vai-modal .vai-head h3,
+  .modal-content .vai-head h3 {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 1.15rem !important;
+    font-weight: 800 !important;
+  }
+  #vai-prog-modal .vai-head small,
+  .vai-modal .vai-head small,
+  .modal-content .vai-head small {
+    color: rgba(255, 255, 255, 0.85) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.85) !important;
+  }
+  #vai-prog-modal .vai-inner {
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #vai-prog-modal .vai-prog-form-body {
+    padding: 18px 18px 22px !important;
+    box-sizing: border-box !important;
+  }
+  #vai-prog-modal .modal-close {
+    position: absolute !important;
+    top: 14px !important;
+    right: 14px !important;
+    left: auto !important;
+    z-index: 25 !important;
+    margin: 0 !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    border-radius: 50% !important;
+    background: #334158 !important;
+    border: 1px solid rgba(255, 255, 255, .2) !important;
+    color: #ffffff !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+  }
+  body.lang-ar #vai-prog-modal .modal-close {
+    right: auto !important;
+    left: 14px !important;
+  }
+  body.lang-ar #vai-prog-modal .vai-head {
+    padding: 18px 18px 18px 56px !important;
+  }
+
+  /* Blue & grey underlines removed entirely */
+  .panel h3::after, .modal-content h3::after, #screen-app .main > h1::after,
+  #screen-app .tab > h1::after, #tab-weather > h1::after, #tab-recovery > h1::after,
+  .vp-modal h3::after, .vp-plan .vp-plan-underline, .history-day-head::after,
+  .dash-panel-title::after, .weather-temp-card::after, .sport-card::before {
+    content: none !important;
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  .panel h3, .modal-content h3, #screen-app .panel h3,
+  #screen-app .main > h1, #screen-app .tab > h1, #tab-weather > h1,
+  .dash-panel-title {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* Equipment checkmark render without cuts */
+  #sport-modal-equip .fa-circle-check {
+    overflow: visible !important;
+    line-height: 1 !important;
+  }
+
+  /* Move expand arrow to far right while keeping it at the bottom */
+  .history-drill-head {
+    position: relative !important;
+    padding-bottom: 22px !important;
+  }
+  .history-drill-chev {
+    position: absolute !important;
+    bottom: 6px !important;
+    right: 14px !important;
+    left: auto !important;
+    color: var(--muted) !important;
+    font-size: .75rem !important;
+    transition: transform .2s ease !important;
+  }
+  body.lang-ar .history-drill-chev {
+    right: auto !important;
+    left: 14px !important;
+  }
+
+  /* Center the report card ring on all phone sizes except Pro Max (screen width <= 425px) */
+  @media (max-width: 425px) {
+    #weekly-report-panel .report-card-wrap,
+    .report-card-wrap {
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    #weekly-report-panel .report-grade-box,
+    .report-grade-box {
+      margin: 0 auto 12px auto !important;
+      align-self: center !important;
+      text-align: center !important;
+      width: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    #weekly-report-panel .report-grade-svg-wrap,
+    .report-grade-svg-wrap {
+      margin: 0 auto !important;
+    }
+    #weekly-report-panel .report-grade-label,
+    .report-grade-label {
+      text-align: center !important;
+      margin: 4px auto 0 auto !important;
+      display: block !important;
+    }
+    #weekly-report-panel .report-subjects,
+    .report-subjects {
+      width: 100% !important;
+      flex: 1 1 100% !important;
+    }
+  }
+
+  /* Restore the old report card ring and text styling for Pro Max phone screens only (426px to 480px) */
+  @media (min-width: 426px) and (max-width: 480px) {
+    #weekly-report-panel .report-card-wrap,
+    .report-card-wrap {
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 16px !important;
+      flex-wrap: nowrap !important;
+    }
+    #weekly-report-panel .report-grade-box,
+    .report-grade-box {
+      margin: 0 !important;
+      width: auto !important;
+      flex-shrink: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center !important;
+    }
+    #weekly-report-panel .report-grade-svg-wrap,
+    .report-grade-svg-wrap {
+      width: 96px !important;
+      height: 96px !important;
+      margin: 0 auto !important;
+    }
+    #weekly-report-panel .report-grade-svg,
+    .report-grade-svg {
+      width: 96px !important;
+      height: 96px !important;
+    }
+    #weekly-report-panel .report-grade-inner b,
+    .report-grade-inner b {
+      font-size: 2.2rem !important;
+    }
+    #weekly-report-panel .report-grade-label,
+    .report-grade-label {
+      font-size: 0.72rem !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.08em !important;
+      margin-top: 4px !important;
+      text-align: center !important;
+    }
+    #weekly-report-panel .report-subjects,
+    .report-subjects {
+      flex: 1 !important;
+      min-width: 0 !important;
+      width: auto !important;
+      display: grid !important;
+      gap: 8px !important;
+    }
+    .report-subject-head {
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+    }
+  }
+
+  /* Enlarge all general texts across the dashboard & app on phone screens */
+  .panel h3,
+  .modal-content h3,
+  #screen-app .panel h3,
+  #screen-app .main > h1,
+  #screen-app .tab > h1,
+  #tab-weather > h1,
+  .dash-panel-title {
+    font-size: 1.32rem !important;
+    font-weight: 800 !important;
+  }
+  .panel p,
+  .dash-panel-sub,
+  .section-sub,
+  .lead-text,
+  .dash-hero-idtext p,
+  .dash-hero-idtext small {
+    font-size: 0.94rem !important;
+  }
+  .btn {
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+  }
+  .reminder-actions-row {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+    margin: 0 !important;
+    height: 36px !important;
+  }
+  .reminder-item-switch {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    transform: none !important;
+    height: 36px !important;
+  }
+  .reminder-item .r-details b {
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+  }
+  .reminder-item .r-details small,
+  .rem-time-left {
+    font-size: 0.85rem !important;
+  }
+  .safety-item,
+  #tab-weather .safety-item {
+    border: 1.5px solid var(--line) !important;
+    border-radius: 18px !important;
+    background: var(--white) !important;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06) !important;
+    clip-path: none !important;
+  }
+  body.dark-mode .safety-item,
+  body.dark-mode #tab-weather .safety-item,
+  html[data-vfit-theme="dark"] .safety-item,
+  html[data-vfit-theme="dark"] #tab-weather .safety-item {
+    border: 1.5px solid rgba(255, 255, 255, 0.12) !important;
+    background: #1e2430 !important;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3) !important;
+  }
+  .safety-item b,
+  #tab-weather .safety-item b {
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+  }
+  .weather-safe-pill,
+  .weather-unsafe-pill {
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+  }
+
+  /* Activity goal panel & text beneath ring enlarged cleanly inside border (phone only) */
+  #tab-home #dash-rings-panel,
+  .dash-rings-panel {
+    padding: 18px 14px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+  #tab-home #dash-rings-panel .dash-rings-info,
+  .dash-rings-info {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  #tab-home #dash-rings-panel .dash-rings-eyebrow,
+  .dash-rings-eyebrow {
+    font-size: 0.86rem !important;
+    max-width: 100% !important;
+  }
+  #screen-app .panel h3.dash-rings-title,
+  #tab-home #dash-rings-panel h3.dash-rings-title,
+  .dash-rings-title {
+    font-size: 1.08rem !important;
+    line-height: 1.28 !important;
+    white-space: normal !important;
+    display: block !important;
+    text-align: center !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    overflow: visible !important;
+    margin: 4px 0 10px !important;
+  }
+  #tab-home #dash-rings-panel .dash-rings-sub,
+  .dash-rings-sub {
+    font-size: 0.96rem !important;
+    line-height: 1.48 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+    padding: 0 2px !important;
+    box-sizing: border-box !important;
+  }
+  #tab-home #dash-rings-panel .dash-rings-legend,
+  .dash-rings-legend {
+    max-width: 100% !important;
+    justify-content: center !important;
+    gap: 8px 14px !important;
+  }
+  #tab-home #dash-rings-panel .ring-lg,
+  .dash-rings-legend .ring-lg {
+    font-size: 0.82rem !important;
+  }
+  #tab-home #dash-rings-panel .ring-lg b,
+  .dash-rings-legend .ring-lg b {
+    font-size: 0.98rem !important;
+  }
+  #tab-home #dash-rings-panel .ring-lg .ring-tgt,
+  .dash-rings-legend .ring-lg .ring-tgt {
+    font-size: 0.78rem !important;
+  }
+
+  /* 1. Weekly Survey Sliders matching sleek thin track + white-bordered blue thumb (phone only) */
+  #weekly-survey-modal input[type="range"] {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 100% !important;
+    height: 8px !important;
+    min-height: 8px !important;
+    max-height: 8px !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 999px !important;
+    background: #e3e8f0 !important;
+    box-shadow: none !important;
+    margin: 10px 0 !important;
+    outline: none !important;
+  }
+  html[data-vfit-theme="dark"] #weekly-survey-modal input[type="range"],
+  body.dark-mode #weekly-survey-modal input[type="range"] {
+    background: #232a36 !important;
+  }
+  #weekly-survey-modal input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    border: none !important;
+  }
+  #weekly-survey-modal input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 22px !important;
+    height: 22px !important;
+    margin-top: -7px !important;
+    border-radius: 50% !important;
+    background: #2f7cff !important;
+    border: 3px solid #ffffff !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22) !important;
+    cursor: pointer !important;
+  }
+  #weekly-survey-modal input[type="range"]::-moz-range-track {
+    height: 8px !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    border: none !important;
+  }
+  #weekly-survey-modal input[type="range"]::-moz-range-thumb {
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 50% !important;
+    background: #2f7cff !important;
+    border: 3px solid #ffffff !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22) !important;
+    cursor: pointer !important;
+  }
+
+  /* 2. Daily Exercise flame calorie counter: black in light mode, white in dark mode (phone only) */
+  html[data-vfit-theme="light"] .de-kcal-flame-num,
+  body:not(.dark-mode) .de-kcal-flame-num {
+    color: #000000 !important;
+    text-shadow: none !important;
+  }
+  html[data-vfit-theme="dark"] .de-kcal-flame-num,
+  body.dark-mode .de-kcal-flame-num {
+    color: #ffffff !important;
+  }
+
+  /* 3. Meal cards stay cleanly inside container border without shrinking text/buttons (phone only) */
+  #tab-diet .panel,
+  #tab-diet .diet-grid,
+  #diet-meals.diet-grid,
+  .diet-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #tab-diet .diet-grid,
+  #diet-meals.diet-grid,
+  .diet-grid {
+    overflow: visible !important;
+  }
+  #tab-diet .diet-card,
+  #diet-meals .diet-card,
+  .diet-card,
+  .gemini-meal {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  #tab-diet .diet-card > *,
+  #diet-meals .diet-card > * {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 4. Headers font & letter-spacing matching Picture 7 on phone only */
+  #screen-app h1:not(#greeting),
+  #screen-app h2,
+  #screen-app h3,
+  #screen-app h4,
+  #screen-app h5,
+  #screen-app .panel h3,
+  #screen-app .tab > h1,
+  #screen-app .main > h1,
+  #tab-weather > h1,
+  .modal-content h3,
+  .modal-content h2,
+  .auth-card h2,
+  .card-title,
+  .dash-panel-title,
+  .dash-section-headtext h2,
+  .dash-rings-title {
+    font-family: 'Inter', 'Barlow', system-ui, sans-serif !important;
+    letter-spacing: 0 !important;
+  }
+  body.lang-ar #screen-app h1:not(#greeting),
+  body.lang-ar #screen-app h2,
+  body.lang-ar #screen-app h3,
+  body.lang-ar #screen-app h4,
+  body.lang-ar #screen-app h5,
+  body.lang-ar #screen-app .panel h3,
+  body.lang-ar .modal-content h3,
+  body.lang-ar .dash-panel-title,
+  body.lang-ar .dash-section-headtext h2,
+  body.lang-ar .dash-rings-title {
+    font-family: 'Cairo', sans-serif !important;
+    letter-spacing: 0 !important;
+  }
+
+  /* 5. RecoveryIQ panel flush edge-to-edge matching rounded card border */
+  #screen-app #tab-recovery .panel.recovery-screen-panel,
+  #tab-recovery .panel.recovery-screen-panel,
+  .panel.recovery-screen-panel {
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 20px !important;
+  }
+  #screen-app #tab-recovery .recovery-screen-panel .vai-head,
+  #tab-recovery .recovery-screen-panel .vai-head {
+    margin: 0 !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+    padding: 18px 20px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Weather & Safety: replace 'Outdoor sport safety right now' with 'Outdoor safety' on phone */
+  #tab-weather .weather-safety-heading-text {
+    font-size: 0 !important;
+  }
+  #tab-weather .weather-safety-heading-text::after {
+    content: "Outdoor safety" !important;
+    font-size: 1.15rem !important;
+    font-weight: 800 !important;
+  }
+  body.lang-ar #tab-weather .weather-safety-heading-text::after,
+  [dir="rtl"] #tab-weather .weather-safety-heading-text::after {
+    content: "السلامة الخارجية" !important;
+  }
+
+  /* Dashboard ring bigger on phone */
+  .dash-rings-wrap,
+  #dash-rings-panel .dash-rings-wrap {
+    width: 236px !important;
+    height: 236px !important;
+    min-width: 236px !important;
+    max-width: 240px !important;
+    margin: 0 auto 12px auto !important;
+  }
+  .dash-rings-center b,
+  #rings-center-num {
+    font-size: 2.6rem !important;
+  }
+  .dash-rings-svg {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* Remove blurry effect entirely inside the app on phone; sharp text and high contrast */
+  *, *::before, *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
+  }
+  h1, h2, h3, h4, b, p, span, small {
+    text-shadow: none !important;
+  }
+  .dash-hero::before,
+  .dash-hero::after,
+  .dash-rings-wrap::before,
+  .dash-stat-card::after {
+    filter: none !important;
+  }
+}
