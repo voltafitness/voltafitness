@@ -100,9 +100,30 @@ window.VoltaPremium = (function () {
    
    
    
+  const VIP_GRANTS = {
+    'amrd1700@gmail.com': {
+      plan: 'yearly',
+      startedAt: Date.UTC(2026, 11, 1),
+      expiry: Date.UTC(2027, 11, 1)
+    }
+  };
+
+  function activeVipGrant() {
+    try {
+      const u = user();
+      const raw = (u && u.email) || (typeof store !== 'undefined' && store.session) || '';
+      const email = String(raw).trim().toLowerCase();
+      const g = email && VIP_GRANTS[email];
+      if (g && (!g.expiry || Date.now() < g.expiry)) return g;
+    } catch (e) {}
+    return null;
+  }
+
   function isPremium() {
     const u = user();
-    if (!u || u.isPremium !== true) return false;
+    if (!u) return false;
+    if (activeVipGrant()) return true;
+    if (u.isPremium !== true) return false;
     if (u.premiumExpiry) {
       if (Date.now() >= u.premiumExpiry) return false;  
     }
@@ -112,6 +133,25 @@ window.VoltaPremium = (function () {
   function premiumInfo() {
     const u = user();
     if (!u || !isPremium()) return null;
+    const grant = activeVipGrant();
+    if (grant && u.isPremium !== true) {
+      const gStart = grant.startedAt || Date.UTC(2026, 11, 1);
+      const gExpiry = grant.expiry || 0;
+      const gMsLeft = gExpiry ? Math.max(0, gExpiry - Date.now()) : Infinity;
+      const gPeriodMs = Math.max(1, gExpiry - gStart);
+      return {
+        plan: grant.plan || 'yearly',
+        expiry: gExpiry,
+        startedAt: gStart,
+        daysLeft: isFinite(gMsLeft) ? Math.ceil(gMsLeft / 864e5) : null,
+        pctLeft: gExpiry ? Math.max(0, Math.min(100, (gMsLeft / gPeriodMs) * 100)) : 100,
+        cancelAtPeriodEnd: true,
+        status: 'active',
+        currency: 'USD',
+        amount: 0,
+        provider: 'vip'
+      };
+    }
     const expiry = u.premiumExpiry || 0;
     const start = u.premiumStartedAt || (expiry - 30 * 864e5);
     const msLeft = expiry ? Math.max(0, expiry - Date.now()) : Infinity;
@@ -134,8 +174,9 @@ window.VoltaPremium = (function () {
   function applyServerState(s) {
     const u = user();
     if (!u || !s) return false;
-    u.isPremium = !!s.premium;
-    u.premiumPlan = s.plan || u.premiumPlan;
+    const grant = activeVipGrant();
+    u.isPremium = !!s.premium || !!grant;
+    u.premiumPlan = s.plan || u.premiumPlan || (grant && grant.plan);
     u.premiumStatus = s.status || 'active';
     if (s.periodEnd) {
       const serverEnd = new Date(s.periodEnd).getTime();
