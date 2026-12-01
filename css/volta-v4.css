@@ -737,6 +737,7 @@ body.lang-ar .wd-eyebrow {
 
 .wd-head h3 {
   font-family: 'Barlow Condensed', 'Oswald', 'Inter', sans-serif !important;
+  font-style: normal !important;
   font-size: 1.95rem !important;
   font-weight: 800 !important;
   text-transform: uppercase;
