@@ -9915,66 +9915,80 @@ function openWorkoutDetail(index) {
   const ar = (store.lang === 'ar');
   const wName = (x) => ar ? (WORKOUT_AR_NAMES[x] || x) : x;
   const duration = getWorkoutDuration(w ? w.name : '');
-   
-   
-   
-   
-   
-   
+  const L = wdAssistLabels();
+  const prem = (typeof VoltaPremium !== 'undefined') && VoltaPremium.isPremium();
+  const lock = prem ? '' : '<span class="vp-ai-lock">PREMIUM</span>';
+  const assistChip = (id, icon, label, onclick, pressed) => `
+      <button type="button" id="${id}" class="wd-assist-chip ${prem ? '' : 'locked'}" onclick="${onclick}"${pressed ? ' aria-pressed="false"' : ''}>
+        <i class="fa-solid ${icon}"></i> <span>${label}</span>
+        ${lock}
+      </button>`;
+
   const startBtnLabel = ar ? 'ابدأ التمرين' : 'Start Workout';
-   
-   
   const seImg = workoutSEImg(info.img);
   const mustFinishTimerMsg = ar ? 'أكمل المؤقت أولاً لإكمال التمرين' : 'Finish the timer first to complete the exercise';
-   
-   
-   
-   
-   
-   
+  const muscleTag = (info && info.muscle) || (w && w.info && w.info.muscle) || (ar ? 'تمرين يومي' : 'Daily Workout');
+  const equipTag = (info && info.equipment && info.equipment !== 'None') ? info.equipment : (ar ? 'وزن الجسم' : 'Bodyweight');
+  const eyebrowText = `${muscleTag} · ${equipTag}`;
+
   document.getElementById('workout-detail-body').innerHTML = `
-    <h3>${wName(w.name)}</h3>
-    <!-- v25 (user, picture 4): "when the user clicks on a workout, display
-         the photo of the workout and how many calories you burn" — burn row
-         under the title: estimated kcal for the full exercise duration +
-         the MET value behind the estimate. Integer only. -->
-    <div class="wd-burn-row" style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--accent-soft);border-radius:10px;margin:10px 0 14px;">
-      <i class="fa-solid fa-fire" style="color:#ff5722;font-size:.95rem;animation:fireBurn 0.6s ease-in-out infinite alternate;transform-origin:bottom center;"></i>
-      <b style="font-size:1.05rem;color:var(--text);line-height:1;">~${getWorkoutCalories(w.name)} <span style="font-size:.7rem;font-weight:700;color:var(--muted);">${ar ? 'سعرة' : 'kcal'}</span></b>
-      <span style="font-size:.72rem;color:var(--muted);">${ar ? 'تحرقها في' : 'burned in'} ${duration >= 60 ? Math.floor(duration/60) + ' ' + (ar ? 'د' : 'min') + ' ' + (duration%60) + ' ' + (ar ? 'ث' : 's') : duration + ' ' + (ar ? 'ثانية' : 'seconds')} · ${WORKOUT_MET[w.name] ? 'MET ' + WORKOUT_MET[w.name] : (ar ? 'وزنك الحقيقي' : 'your real weight')}</span>
+    <div class="wd-head">
+      <div class="wd-eyebrow">${eyebrowText}</div>
+      <h3>${wName(w.name)}</h3>
     </div>
-    <!-- v3: AI assists live INSIDE this popup — chips + shared camera on top -->
-    ${wdAssistHtml(w)}
-    <!-- v15 (user): "make all workout image have start and end" — the popup
-         now shows the two-panel START→END guide image (se/{bucket}.jpg) with
-         START / END chips over the halves; falls back to the classic photo
-         when the guide image is missing. -->
-    <div class="workout-detail-img-wrap loading" id="workout-detail-img-wrap" style="background:transparent;">
-      <img src="${seImg || info.img}" class="workout-detail-img" alt="${wName(w.name)}" id="workout-detail-img-tag"
-           data-se="${seImg}" data-classic="${info.img}"
-           onerror="__wdImgFail(this)">
-      ${seImg ? `<span class="wd-se-label wd-se-start" id="wd-se-label-start" style="display:none;top:10px;bottom:auto;" data-ar="البداية">${ar ? 'البداية' : 'START'}</span><span class="wd-se-label wd-se-end wd-se-finish" id="wd-se-label-end" style="display:none;top:10px;bottom:auto;" data-ar="النهاية">${ar ? 'النهاية' : 'FINISH'}</span>` : ''}
+    <div class="wd-scroll-body">
+      <div class="wd-hero-grid">
+        <div class="wd-img-frame" id="workout-detail-img-frame">
+          <div class="workout-detail-img-wrap loading" id="workout-detail-img-wrap">
+            <img src="${seImg || info.img}" class="workout-detail-img" alt="${wName(w.name)}" id="workout-detail-img-tag"
+                 data-se="${seImg}" data-classic="${info.img}"
+                 onerror="__wdImgFail(this)">
+            ${seImg ? `<span class="wd-se-label wd-se-start" id="wd-se-label-start" style="display:none;top:10px;bottom:auto;" data-ar="البداية">${ar ? 'البداية' : 'START'}</span><span class="wd-se-label wd-se-end wd-se-finish" id="wd-se-label-end" style="display:none;top:10px;bottom:auto;" data-ar="النهاية">${ar ? 'النهاية' : 'FINISH'}</span>` : ''}
+          </div>
+        </div>
+        <p class="wd-desc-mobile">${info.desc}</p>
+        <div class="wd-side-col">
+          <div class="wd-burn-row">
+            <div class="wd-burn-ico"><i class="fa-solid fa-fire"></i></div>
+            <div class="wd-burn-val">~${getWorkoutCalories(w.name)} ${ar ? 'سعرة' : 'kcal'}</div>
+          </div>
+          <div class="wd-assist" id="wd-assist">
+            ${assistChip('wd-chip-form', 'fa-video', L.form, "toggleWorkoutAssist('form')", true)}
+            ${assistChip('wd-chip-reps', 'fa-stopwatch-20', L.reps, "toggleWorkoutAssist('reps')", true)}
+            ${assistChip('wd-chip-suggest', 'fa-dumbbell', L.suggest, `deProgressLaunch('${__deAttr(w.name)}')`, false)}
+            <span class="wd-cam-status" id="wd-cam-status"></span>
+          </div>
+        </div>
+      </div>
+      <div class="wd-cam-panel" id="wd-cam-panel" style="display:none;">
+        <video id="wd-cam-video" playsinline muted></video>
+        <div class="wd-cam-msg" id="wd-cam-msg"><i class="fa-solid fa-video"></i><div>${L.startCam}</div></div>
+        <div class="wd-rep-hud" id="wd-rep-hud" style="display:none;">
+          <b id="wd-rep-count">0</b>
+        </div>
+      </div>
+      <div id="wd-form-result"></div>
+      <div class="wd-lists-grid">
+        ${info.steps && info.steps.length ? `<div class="wd-list-block"><b class="wd-list-title">${ar ? 'خطوات الأداء' : 'How to perform'}</b><ol class="wd-steps">${info.steps.map(st => `<li>${st}</li>`).join('')}</ol></div>` : ''}
+        ${info.tips && info.tips.length ? `<div class="wd-list-block is-tips"><b class="wd-list-title">${ar ? 'نصائح' : 'Coaching Tips'}</b><ul class="wd-tips">${info.tips.map(tp => `<li>${tp}</li>`).join('')}</ul></div>` : ''}
+      </div>
     </div>
-    <p style="color:var(--muted);margin-bottom:16px;">${info.desc}</p>
-    ${info.steps && info.steps.length ? `<div class="wd-list-block"><b class="wd-list-title">${ar ? 'خطوات الأداء' : 'How to perform'}</b><ol class="wd-steps">${info.steps.map(st => `<li>${st}</li>`).join('')}</ol></div>` : ''}
-    ${info.tips && info.tips.length ? `<div class="wd-list-block"><b class="wd-list-title">${ar ? 'نصائح' : 'Tips'}</b><ul class="wd-tips">${info.tips.map(tp => `<li>${tp}</li>`).join('')}</ul></div>` : ''}
-    <div class="workout-timer-display" id="workout-timer-display" style="display:none;">${String(Math.floor(duration/60)).padStart(2,'0')}:${String(duration%60).padStart(2,'0')}</div>
-    <button class="btn ghost" id="workout-pause-btn" style="display:none;width:100%;margin-top:8px;" onclick="pauseWorkoutTimer()"><i class="fa-solid fa-pause"></i> <span>Pause</span></button>
-    <div id="workout-btn-slot">
-      <button class="btn primary" style="width:100%;background:var(--accent);" id="workout-start-timer-btn" onclick="startWorkoutTimer(${index})"><i class="fa-solid fa-play"></i> ${startBtnLabel}</button>
+    <div class="wd-footer">
+      <div class="workout-timer-display" id="workout-timer-display" style="display:none;">${String(Math.floor(duration/60)).padStart(2,'0')}:${String(duration%60).padStart(2,'0')}</div>
+      <button class="btn ghost" id="workout-pause-btn" style="display:none;width:100%;" onclick="pauseWorkoutTimer()"><i class="fa-solid fa-pause"></i> <span>Pause</span></button>
+      <div class="wd-footer-row">
+        <p class="wd-desc-pc">${info.desc}</p>
+        <div id="workout-btn-slot">
+          <button class="btn primary" id="workout-start-timer-btn" onclick="startWorkoutTimer(${index})"><i class="fa-solid fa-play"></i> ${startBtnLabel}</button>
+        </div>
+      </div>
+      <p style="text-align:center;color:var(--muted);font-size:.78rem;margin:0;display:none;" id="workout-complete-hint" data-ar="أكمل المؤقت أولاً لإكمال التمرين">${mustFinishTimerMsg}</p>
     </div>
-    <p style="text-align:center;color:var(--muted);font-size:.78rem;margin-top:8px;display:none;" id="workout-complete-hint" data-ar="أكمل المؤقت أولاً لإكمال التمرين">${mustFinishTimerMsg}</p>
   `;
-   
-   
-   
-   
-   
-   
-   
-   
+
   const imgTag = document.getElementById('workout-detail-img-tag');
   const imgWrap = document.getElementById('workout-detail-img-wrap');
+  const imgFrame = document.getElementById('workout-detail-img-frame');
   if (imgTag && imgWrap) {
     const seLabelS = document.getElementById('wd-se-label-start');
     const seLabelE = document.getElementById('wd-se-label-end');
@@ -9988,6 +10002,7 @@ function openWorkoutDetail(index) {
       imgWrap.classList.remove('loading');
       imgWrap.classList.add('img-failed');
       imgTag.style.display = 'none';
+      if (imgFrame) imgFrame.classList.add('is-hidden');
     };
     const trySrc = function (src, withSE, onFail) {
       if (!src) { onFail(); return; }
