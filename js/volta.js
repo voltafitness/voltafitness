@@ -635,6 +635,9 @@ function getVibePlaylistIds(vibe, count) {
 }
  
 function playlistEmbedHtml(id, name) {
+  if (window.VoltaMediaHub && typeof VoltaMediaHub.embedHtml === 'function') {
+    return VoltaMediaHub.embedHtml(id, name || 'Spotify playlist', 152);
+  }
   return '<iframe style="border-radius:12px;" src="https://open.spotify.com/embed/playlist/' + id +
     '" width="100%" height="152" frameBorder="0" loading="lazy" allowfullscreen="" title="' + (name || 'Spotify playlist') +
     '" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>';
@@ -645,17 +648,31 @@ function renderMusicPanel() {
   const chipsEl = document.getElementById('music-vibe-chips');
   const gridEl = document.getElementById('music-grid');
   if (!chipsEl || !gridEl) return;
-  chipsEl.innerHTML = Object.keys(VOLTA_PLAYLISTS).map(v =>
+  const userPlaylists = (window.VoltaProfileMedia && typeof VoltaProfileMedia.getUserPlaylists === 'function')
+    ? VoltaProfileMedia.getUserPlaylists()
+    : [];
+  const myChipHtml = userPlaylists.length
+    ? ('<button type="button" class="music-chip' + (musicVibeSel === 'my' ? ' active' : '') + '" onclick="toggleMusicVibe(\'my\')" data-ar="قوائمي">' +
+        '<i class="fa-solid fa-headphones"></i> My Playlists</button>')
+    : '';
+  chipsEl.innerHTML = myChipHtml + Object.keys(VOLTA_PLAYLISTS).map(v =>
     '<button type="button" class="music-chip' + (v === musicVibeSel ? ' active' : '') + '" onclick="toggleMusicVibe(\'' + v + '\')" data-ar="' + MUSIC_VIBES[v].ar + '">' +
     '<i class="fa-solid ' + MUSIC_VIBES[v].icon + '"></i> ' + MUSIC_VIBES[v].en + '</button>'
   ).join('');
   const ar = (typeof store !== 'undefined' && store.lang === 'ar');
-  const vibeMeta = MUSIC_VIBES[musicVibeSel];
-  const playlists = VOLTA_PLAYLISTS[musicVibeSel] || [];
+  if (musicVibeSel === 'my' && !userPlaylists.length) musicVibeSel = 'beast';
+  const isMy = musicVibeSel === 'my' && userPlaylists.length;
+  const vibeMeta = isMy ? { en: 'My Playlists', ar: 'قوائمي' } : MUSIC_VIBES[musicVibeSel];
+  const playlists = isMy ? userPlaylists : (VOLTA_PLAYLISTS[musicVibeSel] || []);
   const countEl = document.getElementById('music-vibe-count');
   if (countEl) countEl.textContent = ar
     ? (playlists.length + ' قوائم · ' + vibeMeta.ar)
     : (playlists.length + ' playlists · ' + vibeMeta.en);
+  const nextGridKey = musicVibeSel + ':' + playlists.map(p => p.id).join(',');
+  if (gridEl.dataset.renderedKey === nextGridKey && gridEl.querySelector('.volta-sp-slot')) {
+    return;
+  }
+  gridEl.dataset.renderedKey = nextGridKey;
   gridEl.innerHTML = playlists.map((p, i) =>
     '<div class="music-playlist-card">' +
       '<div class="music-playlist-head"><span class="music-playlist-num">' + (i + 1) + '</span><b>' + p.name + '</b></div>' +
@@ -664,6 +681,7 @@ function renderMusicPanel() {
   ).join('') + (!navigator.onLine
     ? '<p class="music-offline-note"><i class="fa-solid fa-wifi"></i> <span data-ar="أنت غير متصل — قد لا تُحمّل قوائم التشغيل حتى تعود للاتصال.">You\'re offline — playlists may not load until you reconnect.</span></p>'
     : '');
+  try { if (window.VoltaMediaHub) VoltaMediaHub.hydrate(gridEl); } catch (e) {}
 }
 function toggleMusicVibe(v) {
   musicVibeSel = v;
@@ -709,6 +727,10 @@ function setLang(lang) {
           else if (tabName === 'profile') { try { renderProfile(); } catch (e) {} }
           else if (tabName === 'weather') { try { if (lastWeather) renderWeather(); } catch (e) {} }
         }
+      }
+      const onboardingActive = document.getElementById('screen-onboarding') && document.getElementById('screen-onboarding').classList.contains('active');
+      if (onboardingActive && document.getElementById('survey-area') && document.getElementById('survey-area').style.display !== 'none') {
+        try { renderSurveyQuestion(); } catch (e) {}
       }
 
        
@@ -944,6 +966,13 @@ function arDbTranslateWalk() {
       if (typeof SPORT_AR_NAMES !== 'undefined') db._mergeInto(SPORT_AR_NAMES);
       if (typeof WORKOUT_AR_NAMES !== 'undefined') db._mergeInto(WORKOUT_AR_NAMES);
       if (typeof MEAL_AR_NAMES !== 'undefined') db._mergeInto(MEAL_AR_NAMES);
+      if (window.VOLTA_AR_WORKOUT_CONTENT) {
+        var wc = window.VOLTA_AR_WORKOUT_CONTENT;
+        if (wc.names) db._mergeInto(wc.names);
+        if (wc.muscles) db._mergeInto(wc.muscles);
+        if (wc.equips) db._mergeInto(wc.equips);
+        if (wc.phrases) db._mergeInto(wc.phrases);
+      }
       db._runtimeMerged = true;
     }
   } catch (e) {}
@@ -954,7 +983,7 @@ function arDbTranslateWalk() {
     const el = document.querySelector(sel);
     if (el) roots.push(el);
   });
-  document.querySelectorAll('.modal.active, .popup-modal.active').forEach(function (el) { roots.push(el); });
+  document.querySelectorAll('.modal-overlay.active, .modal.active, .popup-modal.active, .session-overlay.active').forEach(function (el) { roots.push(el); });
   roots.forEach(function (root) {
     let walker;
     try {
@@ -1090,6 +1119,16 @@ function applyTranslations() {
      
      
     try { arDbTranslateWalk(); } catch (e) {}
+    try {
+      document.querySelectorAll('#landing-lang-switch .lls-btn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-lang') === (isAr ? 'ar' : 'en'));
+      });
+    } catch (e) {}
+    try {
+      if (window.VoltaChatAI && typeof VoltaChatAI.refreshLocale === 'function') {
+        VoltaChatAI.refreshLocale();
+      }
+    } catch (e) {}
      
      
     try { positionToggleThumbs(); } catch (e) {}
@@ -1503,6 +1542,7 @@ function openModal(id) {
    
   document.body.classList.add('modal-open');
   document.documentElement.classList.add('modal-open');
+  try { if (store && store.lang === 'ar' && typeof applyTranslations === 'function') applyTranslations(); } catch (e) {}
   __voltaSetMainOverflow(true);
 }
 function closeModal(id) {
@@ -1565,7 +1605,30 @@ function updateAppVisibility() {
   document.body.classList.toggle('app-active', !!isAppActive);
 }
 
-function switchAuthTab(mode) { authMode = mode; document.getElementById('tab-login').classList.toggle('active', mode === 'login'); document.getElementById('tab-signup').classList.toggle('active', mode === 'signup'); const isCoach = document.getElementById('auth-coach-toggle') && document.getElementById('auth-coach-toggle').checked; if (isCoach) { document.getElementById('auth-submit').textContent = mode === 'login' ? 'Log in as Coach' : 'Sign up as Coach'; document.getElementById('auth-coach-fields').style.display = (mode === 'signup') ? 'block' : 'none'; } else { document.getElementById('auth-submit').textContent = mode === 'login' ? 'Log in' : 'Sign up'; } setMsg('auth-msg', ''); }
+function switchAuthTab(mode) {
+  authMode = mode;
+  document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+  document.getElementById('tab-signup').classList.toggle('active', mode === 'signup');
+  const isCoach = document.getElementById('auth-coach-toggle') && document.getElementById('auth-coach-toggle').checked;
+  const subBtn = document.getElementById('auth-submit');
+  const ar = (store.lang === 'ar');
+  if (subBtn) {
+    const enLabel = isCoach
+      ? (mode === 'login' ? 'Log in as Coach' : 'Sign up as Coach')
+      : (mode === 'login' ? 'Log in' : 'Sign up');
+    const arLabel = isCoach
+      ? (mode === 'login' ? 'تسجيل الدخول كمدرب' : 'إنشاء حساب كمدرب')
+      : (mode === 'login' ? 'تسجيل الدخول' : 'إنشاء حساب');
+    subBtn.setAttribute('data-en', enLabel);
+    subBtn.setAttribute('data-ar', arLabel);
+    subBtn.textContent = ar ? arLabel : enLabel;
+  }
+  if (isCoach) {
+    const cf = document.getElementById('auth-coach-fields');
+    if (cf) cf.style.display = (mode === 'signup') ? 'block' : 'none';
+  }
+  setMsg('auth-msg', '');
+}
 async function handleAuth(e) {
   e.preventDefault();
   const email = document.getElementById('auth-email').value.trim().toLowerCase();
@@ -1697,6 +1760,22 @@ function voltaDisplayName() {
 }
 window.voltaDisplayName = voltaDisplayName;
 
+function voltaNormalizeSport(val) {
+  const s = String(val || '').trim();
+  if (!s || s === 'undefined' || s === 'null') return '';
+  if (/^\d+(?:[.,]\d+)?(?:\s*(?:kg|kgs|lb|lbs|cm|m|min|mins|hr|hrs|kcal|cal|%|كجم|رطل|سم|دقيقة|سنة|عام|yrs?))?$/i.test(s)) return '';
+  if (typeof SPORTS !== 'undefined' && Array.isArray(SPORTS)) {
+    const exact = SPORTS.find(x => x.name.toLowerCase() === s.toLowerCase());
+    if (exact) return exact.name;
+    if (typeof SPORT_AR_NAMES === 'object' && SPORT_AR_NAMES) {
+      const enKey = Object.keys(SPORT_AR_NAMES).find(k => String(SPORT_AR_NAMES[k] || '').trim() === s);
+      if (enKey) return enKey;
+    }
+    return '';
+  }
+  return s;
+}
+
 function ensureMinimalProfile(u) {
   if (!u) return u;
   if (!u.profile || typeof u.profile !== 'object') u.profile = {};
@@ -1710,6 +1789,10 @@ function ensureMinimalProfile(u) {
   if (!p.height) p.height = 170;
   if (!p.weight) p.weight = 70;
   if (!p.goal) p.goal = 'Stay healthy';
+  if (p.sport && !voltaNormalizeSport(p.sport)) {
+    p.sport = 'General Fitness';
+    if (u.survey && u.survey.sport && !voltaNormalizeSport(u.survey.sport)) u.survey.sport = 'General Fitness';
+  }
    
    
   if (!u.survey || typeof u.survey !== 'object') u.survey = {};
@@ -1859,33 +1942,49 @@ function doLogout() {
 }
 
  
+const SURVEY_OPT_AR = {
+  'Male': 'ذكر', 'Female': 'أنثى',
+  'Lose weight': 'خسارة الوزن', 'Build muscle': 'بناء العضلات', 'Improve endurance': 'تحسين التحمل',
+  'Stay healthy': 'الحفاظ على الصحة', 'Improve flexibility': 'تحسين المرونة', 'Sports performance': 'الأداء الرياضي',
+  'Beginner': 'مبتدئ', 'Intermediate': 'متوسط', 'Advanced': 'متقدم',
+  'None': 'لا يوجد', 'Knees': 'الركبتان', 'Lower back': 'أسفل الظهر', 'Shoulders': 'الأكتاف',
+  '1-2 days': '1-2 أيام', '3-4 days': '3-4 أيام', '5+ days': '5+ أيام', 'Everyday': 'كل يوم',
+  '15 minutes': '15 دقيقة', '30 minutes': '30 دقيقة', '45 minutes': '45 دقيقة',
+  'Home': 'المنزل', 'Gym': 'النادي الرياضي', 'Outdoors': 'في الهواء الطلق', 'Mixed': 'متنوع',
+  '1 meal': 'وجبة واحدة', '2 meals': 'وجبتان', '3 meals': '3 وجبات', '3+ meals': 'أكثر من 3 وجبات',
+  'Less than 5h': 'أقل من 5 ساعات', '5-6 hours': '5-6 ساعات', '7-8 hours': '7-8 ساعات', 'More than 8h': 'أكثر من 8 ساعات',
+  'Low': 'منخفض', 'Moderate': 'متوسط', 'High': 'مرتفع', 'Very High': 'مرتفع جداً',
+  'Vegetarian': 'نباتي', 'Vegan': 'نباتي صرف', 'Gluten-free': 'خالٍ من الغلوتين', 'Keto': 'كيتو', 'Halal': 'حلال',
+  'Diabetes': 'السكري', 'Hypertension': 'ارتفاع ضغط الدم', 'Asthma': 'الربو', 'Heart condition': 'حالة قلبية',
+  'Rarely drink water': 'نادراً ما أشرب الماء', '1-2L per day': '1-2 لتر يومياً', '2-3L per day': '2-3 لتر يومياً', '3L+ per day': '3+ لتر يومياً',
+  'Morning': 'الصباح', 'Afternoon': 'بعد الظهر', 'Evening': 'المساء', 'Night': 'الليل',
+  'Poor': 'ضعيف', 'Average': 'متوسط', 'Good': 'جيد', 'Excellent': 'ممتاز'
+};
+
 const surveyQuestions = [
-  {key:'name', q:'What is your full name?', icon:'fa-user', type:'text', placeholder:'e.g. Alex Johnson'},
-  {key:'gender', q:'What is your gender?', icon:'fa-venus-mars', type:'select', options:['Male', 'Female']},
-  {key:'age', q:'How old are you?', icon:'fa-cake-candles', type:'number', placeholder:'e.g. 25'},
-  {key:'height', q:'What is your height in cm?', icon:'fa-ruler-vertical', type:'number', placeholder:'e.g. 175'},
-  {key:'weight', q:'What is your current weight in kg?', icon:'fa-weight-scale', type:'number', placeholder:'e.g. 75'},
-  {key:'goal', q:'What is your primary fitness goal?', icon:'fa-bullseye', type:'select', options:['Lose weight', 'Build muscle', 'Improve endurance', 'Stay healthy', 'Improve flexibility', 'Sports performance']},
-  {key:'sport', q:'What is your favorite sport?', icon:'fa-trophy', type:'text', placeholder:'e.g. Basketball'},
-  {key:'level', q:'How would you rate your current fitness level?', icon:'fa-chart-line', type:'select', options:['Beginner', 'Intermediate', 'Advanced']},
-  {key:'injury', q:'Do you have any injuries or joint pain?', icon:'fa-band-aid', type:'select', options:['None', 'Knees', 'Lower back', 'Shoulders']},
-  {key:'schedule', q:'How many days a week can you train?', icon:'fa-calendar-week', type:'select', options:['1-2 days', '3-4 days', '5+ days', 'Everyday']},
-  {key:'time', q:'How much time can you spare per session?', icon:'fa-stopwatch', type:'select', options:['15 minutes', '30 minutes', '45 minutes']},
-  {key:'environment', q:'Where do you mostly work out?', icon:'fa-house', type:'select', options:['Home', 'Gym', 'Outdoors', 'Mixed']},
-  {key:'meals', q:'How many meals do you have a day?', icon:'fa-utensils', type:'select', options:['1 meal', '2 meals', '3 meals', '3+ meals']},
-  {key:'sleep', q:'What is your average sleep duration?', icon:'fa-bed', type:'select', options:['Less than 5h', '5-6 hours', '7-8 hours', 'More than 8h']},
-  {key:'stress', q:'How would you rate your daily stress level?', icon:'fa-brain', type:'select', options:['Low', 'Moderate', 'High', 'Very High']},
-  {key:'diet_pref', q:'Do you have any dietary preferences?', icon:'fa-seedling', type:'select', options:['None', 'Vegetarian', 'Vegan', 'Gluten-free', 'Keto', 'Halal']},
-  {key:'medical', q:'Any pre-existing medical conditions?', icon:'fa-heart-pulse', type:'select', options:['None', 'Diabetes', 'Hypertension', 'Asthma', 'Heart condition']},
-  {key:'hydration', q:'How much water do you drink daily?', icon:'fa-droplet', type:'select', options:['Rarely drink water', '1-2L per day', '2-3L per day', '3L+ per day']},
-  {key:'equipment', q:'What equipment do you have access to?', icon:'fa-dumbbell', type:'text', placeholder:'e.g. Dumbbells, Kettlebell, None'},
-  {key:'time_of_day', q:'When do you prefer to train?', icon:'fa-clock', type:'select', options:['Morning', 'Afternoon', 'Evening', 'Night']},
-  {key:'mobility', q:'How is your current mobility/flexibility?', icon:'fa-person-walking', type:'select', options:['Poor', 'Average', 'Good', 'Excellent']},
-  {key:'balance', q:'How is your balance?', icon:'fa-scale-balanced', type:'select', options:['Poor', 'Average', 'Good', 'Excellent']},
-  {key:'weight_goal', q:'Do you have a specific target weight?', icon:'fa-bullseye', type:'text', placeholder:'e.g. 70 kg'}
-   
-   
-   
+  {key:'name', q:'What is your full name?', qAr:'ما اسمك الكامل؟', icon:'fa-user', type:'text', placeholder:'e.g. Alex Johnson', placeholderAr:'مثال: أحمد علي'},
+  {key:'gender', q:'What is your gender?', qAr:'ما نوعك؟', icon:'fa-venus-mars', type:'select', options:['Male', 'Female']},
+  {key:'age', q:'How old are you?', qAr:'كم عمرك؟', icon:'fa-cake-candles', type:'number', placeholder:'e.g. 25', placeholderAr:'مثال: 25'},
+  {key:'height', q:'What is your height in cm?', qAr:'ما طولك بالسنتيمتر؟', icon:'fa-ruler-vertical', type:'number', placeholder:'e.g. 175', placeholderAr:'مثال: 175'},
+  {key:'weight', q:'What is your current weight in kg?', qAr:'ما وزنك الحالي بالكيلوجرام؟', icon:'fa-weight-scale', type:'number', placeholder:'e.g. 75', placeholderAr:'مثال: 75'},
+  {key:'goal', q:'What is your primary fitness goal?', qAr:'ما هدفك الأساسي للياقة؟', icon:'fa-bullseye', type:'select', options:['Lose weight', 'Build muscle', 'Improve endurance', 'Stay healthy', 'Improve flexibility', 'Sports performance']},
+  {key:'sport', q:'What is your favorite sport?', qAr:'ما رياضتك المفضلة؟', icon:'fa-trophy', type:'text', placeholder:'e.g. Basketball', placeholderAr:'مثال: كرة القدم'},
+  {key:'level', q:'How would you rate your current fitness level?', qAr:'كيف تقيّم مستواك الحالي في اللياقة؟', icon:'fa-chart-line', type:'select', options:['Beginner', 'Intermediate', 'Advanced']},
+  {key:'injury', q:'Do you have any injuries or joint pain?', qAr:'هل لديك أي إصابات أو آلام في المفاصل؟', icon:'fa-band-aid', type:'select', options:['None', 'Knees', 'Lower back', 'Shoulders']},
+  {key:'schedule', q:'How many days a week can you train?', qAr:'كم يوماً في الأسبوع يمكنك التمرّن؟', icon:'fa-calendar-week', type:'select', options:['1-2 days', '3-4 days', '5+ days', 'Everyday']},
+  {key:'time', q:'How much time can you spare per session?', qAr:'كم من الوقت يمكنك تخصيصه لكل جلسة؟', icon:'fa-stopwatch', type:'select', options:['15 minutes', '30 minutes', '45 minutes']},
+  {key:'environment', q:'Where do you mostly work out?', qAr:'أين تتمرّن غالباً؟', icon:'fa-house', type:'select', options:['Home', 'Gym', 'Outdoors', 'Mixed']},
+  {key:'meals', q:'How many meals do you have a day?', qAr:'كم وجبة تتناول يومياً؟', icon:'fa-utensils', type:'select', options:['1 meal', '2 meals', '3 meals', '3+ meals']},
+  {key:'sleep', q:'What is your average sleep duration?', qAr:'ما متوسط ساعات نومك اليومية؟', icon:'fa-bed', type:'select', options:['Less than 5h', '5-6 hours', '7-8 hours', 'More than 8h']},
+  {key:'stress', q:'How would you rate your daily stress level?', qAr:'كيف تقيّم مستوى التوتر اليومي؟', icon:'fa-brain', type:'select', options:['Low', 'Moderate', 'High', 'Very High']},
+  {key:'diet_pref', q:'Do you have any dietary preferences?', qAr:'هل لديك أي تفضيلات غذائية؟', icon:'fa-seedling', type:'select', options:['None', 'Vegetarian', 'Vegan', 'Gluten-free', 'Keto', 'Halal']},
+  {key:'medical', q:'Any pre-existing medical conditions?', qAr:'هل توجد أي حالات صحية مزمنة؟', icon:'fa-heart-pulse', type:'select', options:['None', 'Diabetes', 'Hypertension', 'Asthma', 'Heart condition']},
+  {key:'hydration', q:'How much water do you drink daily?', qAr:'كم لتراً من الماء تشرب يومياً؟', icon:'fa-droplet', type:'select', options:['Rarely drink water', '1-2L per day', '2-3L per day', '3L+ per day']},
+  {key:'equipment', q:'What equipment do you have access to?', qAr:'ما المعدات المتوفرة لديك؟', icon:'fa-dumbbell', type:'text', placeholder:'e.g. Dumbbells, Kettlebell, None', placeholderAr:'مثال: دمبلز، كيتل بل، لا يوجد'},
+  {key:'time_of_day', q:'When do you prefer to train?', qAr:'متى تفضّل التمرين؟', icon:'fa-clock', type:'select', options:['Morning', 'Afternoon', 'Evening', 'Night']},
+  {key:'mobility', q:'How is your current mobility/flexibility?', qAr:'كيف تقيّم مرونتك الحركية الحالية؟', icon:'fa-person-walking', type:'select', options:['Poor', 'Average', 'Good', 'Excellent']},
+  {key:'balance', q:'How is your balance?', qAr:'كيف تقيّم توازنك الجسدي؟', icon:'fa-scale-balanced', type:'select', options:['Poor', 'Average', 'Good', 'Excellent']},
+  {key:'weight_goal', q:'Do you have a specific target weight?', qAr:'هل لديك وزن مستهدف محدد؟', icon:'fa-bullseye', type:'text', placeholder:'e.g. 70 kg', placeholderAr:'مثال: 70'}
 ];
  
  
@@ -2023,61 +2122,52 @@ function renderSurveyQuestion() {
   const list = surveyList();
   const q = list[currentSurveyStep];
   const total = list.length;
-   
-  document.getElementById('survey-counter').textContent = surveyQuickMode
-    ? `Quick setup · ${currentSurveyStep + 1} of ${total}`
-    : `Question ${currentSurveyStep + 1} of ${total}`;
+  const ar = (store.lang === 'ar');
+  const counterEl = document.getElementById('survey-counter');
+  if (counterEl) {
+    counterEl.textContent = surveyQuickMode
+      ? (ar ? `إعداد سريع · ${currentSurveyStep + 1} من ${total}` : `Quick setup · ${currentSurveyStep + 1} of ${total}`)
+      : (ar ? `السؤال ${currentSurveyStep + 1} من ${total}` : `Question ${currentSurveyStep + 1} of ${total}`);
+  }
   document.getElementById('survey-progress-fill').style.width = ((currentSurveyStep + 1) / total * 100) + '%';
 
-   
-   
-   
-   
   const constraints = {
     age:           { min: 10,  max: 100,  step: 1 },
     height:        { min: 100, max: 250,  step: 1 },    
     weight:        { min: 30,  max: 300,  step: 0.1 }   
-     
   };
   const c = constraints[q.key];
+  const phText = ar ? (q.placeholderAr || q.placeholder || '') : (q.placeholder || '');
 
   let inputHtml = '';
   if (q.type === 'text' || q.type === 'number') {
     if (q.type === 'number' && c) {
-      inputHtml = `<input type="number" class="survey-text-input" id="survey-input" placeholder="${q.placeholder || ''}" value="${surveyAnswers[q.key] || ''}" min="${c.min}" max="${c.max}" step="${c.step}" oninput="validateSurveyNumber(this, ${c.min}, ${c.max})">`;
-       
-      const hint = (store.lang === 'ar')
+      inputHtml = `<input type="number" class="survey-text-input" id="survey-input" placeholder="${phText}" value="${surveyAnswers[q.key] || ''}" min="${c.min}" max="${c.max}" step="${c.step}" oninput="validateSurveyNumber(this, ${c.min}, ${c.max})">`;
+      const hint = ar
         ? `القيمة يجب أن تكون بين ${c.min} و ${c.max}`
         : `Value must be between ${c.min} and ${c.max}`;
       inputHtml += `<p style="font-size:.78rem;color:var(--muted);margin-top:6px;text-align:center;">${hint}</p>`;
     } else if (q.key === 'sport') {
-       
-      const list = SPORTS.map(s => s.name).join(',');
-      inputHtml = `<input type="text" class="survey-text-input" id="survey-input" placeholder="${q.placeholder || ''}" value="${surveyAnswers[q.key] || ''}" list="sport-list" autocomplete="off"><datalist id="sport-list">${SPORTS.map(s => `<option value="${s.name}">`).join('')}</datalist>`;
+      inputHtml = `<input type="text" class="survey-text-input" id="survey-input" placeholder="${phText}" value="${surveyAnswers[q.key] || ''}" list="sport-list" autocomplete="off"><datalist id="sport-list">${SPORTS.map(s => `<option value="${ar ? (SPORT_AR_NAMES[s.name] || s.name) : s.name}">`).join('')}</datalist>`;
     } else if (q.key === 'weight_goal') {
-       
-      inputHtml = `<input type="number" class="survey-text-input" id="survey-input" placeholder="${q.placeholder || ''}" value="${surveyAnswers[q.key] || ''}" min="30" max="300" step="0.1" oninput="validateSurveyNumber(this, 30, 300)">`;
-      const hint = (store.lang === 'ar') ? 'القيمة يجب أن تكون بين 30 و 300 كجم' : 'Value must be between 30 and 300 kg';
+      inputHtml = `<input type="number" class="survey-text-input" id="survey-input" placeholder="${phText}" value="${surveyAnswers[q.key] || ''}" min="30" max="300" step="0.1" oninput="validateSurveyNumber(this, 30, 300)">`;
+      const hint = ar ? 'القيمة يجب أن تكون بين 30 و 300 كجم' : 'Value must be between 30 and 300 kg';
       inputHtml += `<p style="font-size:.78rem;color:var(--muted);margin-top:6px;text-align:center;">${hint}</p>`;
     } else {
-       
-       
-       
       let v = surveyAnswers[q.key] || '';
       if (!v && q.key === 'name') {
-         
-         
-         
         try { v = voltaDisplayName() || ''; } catch (e) {}
       }
       v = String(v).replace(/"/g, '&quot;');
-      inputHtml = `<input type="${q.type}" class="survey-text-input" id="survey-input" placeholder="${q.placeholder || ''}" value="${v}" maxlength="80">`;
+      inputHtml = `<input type="${q.type}" class="survey-text-input" id="survey-input" placeholder="${phText}" value="${v}" maxlength="80">`;
     }
   } else if (q.type === 'select') {
     inputHtml = `<div class="survey-options-fancy">`;
     q.options.forEach(opt => {
       const selected = surveyAnswers[q.key] === opt ? 'selected' : '';
-      inputHtml += `<button class="survey-option-fancy ${selected}" onclick="selectSurveyOption('${opt}')">${opt}</button>`;
+      const dispOpt = ar ? (SURVEY_OPT_AR[opt] || opt) : opt;
+      const escOpt = String(opt).replace(/'/g, "\\'");
+      inputHtml += `<button type="button" class="survey-option-fancy ${selected}" onclick="selectSurveyOption('${escOpt}', this)">${dispOpt}</button>`;
     });
     inputHtml += `</div>`;
   }
@@ -2086,7 +2176,7 @@ function renderSurveyQuestion() {
     <div style="max-width: 580px; margin: 0 auto; animation: fadeIn .3s ease;">
       ${surveyQuickBanner()}
       <div class="survey-icon-wrapper"><i class="fa-solid ${q.icon}"></i></div>
-      <div class="survey-question-text">${q.q}</div>
+      <div class="survey-question-text">${ar ? (q.qAr || q.q) : q.q}</div>
       ${inputHtml}
     </div>
   `;
@@ -2094,6 +2184,7 @@ function renderSurveyQuestion() {
   const sPrev = document.getElementById('survey-prev-btn');
   const sNext = document.getElementById('survey-next-btn');
   if (sPrev) {
+    sPrev.innerHTML = `<i class="fa-solid fa-arrow-${ar ? 'right' : 'left'}"></i> <span>${ar ? 'رجوع' : 'Back'}</span>`;
     if (currentSurveyStep === 0) {
       sPrev.style.display = 'none';
       sPrev.style.visibility = 'hidden';
@@ -2103,7 +2194,10 @@ function renderSurveyQuestion() {
     }
   }
   if (sNext) {
-    sNext.innerHTML = currentSurveyStep === total - 1 ? 'Finish <i class="fa-solid fa-check"></i>' : 'Next <i class="fa-solid fa-arrow-right"></i>';
+    const nextArrow = ar ? 'left' : 'right';
+    sNext.innerHTML = currentSurveyStep === total - 1
+      ? `<span>${ar ? 'إنهاء' : 'Finish'}</span> <i class="fa-solid fa-check"></i>`
+      : `<span>${ar ? 'التالي' : 'Next'}</span> <i class="fa-solid fa-arrow-${nextArrow}"></i>`;
     if (currentSurveyStep === 0) {
       sNext.style.width = '100%';
       sNext.style.display = 'flex';
@@ -2123,7 +2217,8 @@ function surveyQuickBanner() {
   if (!surveyQuickMode) return '';
   const skipped = surveyQuestions.length - surveyList().length;
   if (skipped <= 0) return '';
-  return `<div class="survey-quick-note"><i class="fa-solid fa-bolt"></i> ${skipped} questions skipped — your InBody filled them in.</div>`;
+  const ar = (store.lang === 'ar');
+  return `<div class="survey-quick-note"><i class="fa-solid fa-bolt"></i> ${ar ? `تم تخطي ${skipped} أسئلة — تم تعبئتها من مسح InBody تلقائياً.` : `${skipped} questions skipped — your InBody filled them in.`}</div>`;
 }
 
  
@@ -2153,20 +2248,27 @@ function validateSurveyNumber(input, min, max) {
   }
 }
 
-function selectSurveyOption(value) {
-  const q = surveyQuestions[currentSurveyStep];
+function selectSurveyOption(value, btnEl) {
+  const list = surveyList();
+  const q = list[currentSurveyStep];
   surveyAnswers[q.key] = value;
   document.querySelectorAll('.survey-option-fancy').forEach(b => b.classList.remove('selected'));
-  event.target.classList.add('selected');
+  const target = btnEl || (typeof event !== 'undefined' && event && event.target);
+  if (target && target.classList) target.classList.add('selected');
   setTimeout(() => nextSurveyQuestion(), 300);
 }
 
 function nextSurveyQuestion() {
   const list = surveyList();
   const q = list[currentSurveyStep];
+  const ar = (store.lang === 'ar');
   if (q.type === 'text' || q.type === 'number') {
-    const val = document.getElementById('survey-input').value.trim();
-    if (!val) { alert('Please enter a value.'); return; }
+    let val = document.getElementById('survey-input').value.trim();
+    if (!val) { alert(ar ? 'يرجى إدخال قيمة.' : 'Please enter a value.'); return; }
+    if (q.key === 'sport' && typeof SPORT_AR_NAMES === 'object') {
+      const enSport = Object.keys(SPORT_AR_NAMES).find(k => SPORT_AR_NAMES[k] === val);
+      if (enSport) val = enSport;
+    }
      
     const constraints = {
       age:       { min: 10,  max: 100 },
@@ -2179,7 +2281,7 @@ function nextSurveyQuestion() {
     if (q.type === 'number' && c) {
       const num = parseFloat(val);
       if (isNaN(num) || num < c.min || num > c.max) {
-        alert((store.lang === 'ar') ? `القيمة خارج النطاق المسموح (${c.min} - ${c.max})` : `Value out of allowed range (${c.min} - ${c.max}).`);
+        alert(ar ? `القيمة خارج النطاق المسموح (${c.min} - ${c.max})` : `Value out of allowed range (${c.min} - ${c.max}).`);
         return;
       }
       surveyAnswers[q.key] = num;
@@ -2187,7 +2289,7 @@ function nextSurveyQuestion() {
       surveyAnswers[q.key] = q.type === 'number' ? parseFloat(val) : val;
     }
   } else if (!surveyAnswers[q.key]) {
-    alert('Please select an option.'); return;
+    alert(ar ? 'يرجى اختيار أحد الخيارات.' : 'Please select an option.'); return;
   }
 
   if (currentSurveyStep === list.length - 1) {
@@ -2235,7 +2337,7 @@ async function saveSurvey() {
     height: surveyAnswers.height,
     weight: surveyAnswers.weight,
     goal: surveyAnswers.goal,
-    sport: surveyAnswers.sport || 'General Fitness',
+    sport: voltaNormalizeSport(surveyAnswers.sport) || 'General Fitness',
     level: surveyAnswers.level,
     injury: surveyAnswers.injury || 'None'
   };
@@ -2390,7 +2492,9 @@ function editProfile() {
       const v = (s[key] !== undefined && s[key] !== null && s[key] !== '') ? s[key] : (p[key] !== undefined ? p[key] : fb);
       return (v === undefined || v === null) ? '' : v;
     };
-    let html = '';
+    let html = (window.VoltaProfileMedia && typeof VoltaProfileMedia.editInfoAvatarHtml === 'function')
+      ? VoltaProfileMedia.editInfoAvatarHtml(u, ar)
+      : '';
     EDIT_INFO_FIELDS.forEach(function (group) {
       html += '<div class="ei-section">' +
         '<div class="ei-section-title"><i class="fa-solid ' + group.icon + '"></i> ' + (ar ? group.sectionAr : group.section) + '</div>' +
@@ -2403,7 +2507,8 @@ function editProfile() {
         if (f.type === 'select') {
           html += '<select id="ei-' + f.key + '">';
           f.options.forEach(function (opt) {
-            html += '<option value="' + opt + '"' + (String(v) === opt ? ' selected' : '') + '>' + opt + '</option>';
+            const optLabel = (ar && window.VOLTA_AR_DB && window.VOLTA_AR_DB.lookup) ? (window.VOLTA_AR_DB.lookup(opt) || opt) : opt;
+            html += '<option value="' + opt + '"' + (String(v) === opt ? ' selected' : '') + '>' + optLabel + '</option>';
           });
           html += '</select>';
         } else if (f.type === 'sport') {
@@ -2498,12 +2603,13 @@ function saveEditInfo() {
     u.profile = u.profile || {};
     const p = u.profile;
     p.name = name;
+    try { if (window.VoltaProfileMedia && typeof VoltaProfileMedia.commitEditInfoAvatar === 'function') VoltaProfileMedia.commitEditInfoAvatar(p); } catch (e) {}
     p.gender = sel('gender') || p.gender || 'Male';
     p.age = (num('age', 10, 100, p.age) !== null) ? num('age', 10, 100, p.age) : p.age;
     p.height = (num('height', 100, 250, p.height) !== null) ? num('height', 100, 250, p.height) : p.height;
     p.weight = (num('weight', 30, 300, p.weight) !== null) ? num('weight', 30, 300, p.weight) : p.weight;
     p.goal = sel('goal') || p.goal || 'Stay healthy';
-    p.sport = txt('sport') || p.sport || 'General Fitness';
+    p.sport = voltaNormalizeSport(txt('sport')) || voltaNormalizeSport(p.sport) || 'General Fitness';
     p.level = sel('level') || p.level || 'Beginner';
     p.injury = sel('injury') || 'None';
 
@@ -3376,29 +3482,27 @@ window.cleanMealVariantName = cleanMealVariantName;
 
 function getMealName(m) {
   if (!m) return '';
-   
-   
-   
-   
   if (store.lang === 'ar') {
-     
-     
-    if (m.nameAr && window.VoltaRecipeAR && VoltaRecipeAR.hasArabic(m.nameAr)) {
+    const arRx = /[\u0600-\u06FF]/;
+    if (m.nameAr && arRx.test(m.nameAr)) {
       return cleanMealVariantName(m.nameAr);
     }
+    const rawKey = m.nameEn || m.name;
     const pk = langPack();
-    const rec = pk && pk.meals && pk.meals[m.nameEn || m.name];
-    if (rec && rec.name) return cleanMealVariantName(rec.name);
-    return cleanMealVariantName(MEAL_AR_NAMES[m.nameEn || m.name]);
+    const rec = pk && pk.meals && pk.meals[rawKey];
+    if (rec && rec.name && arRx.test(rec.name)) return cleanMealVariantName(rec.name);
+    if (MEAL_AR_NAMES[rawKey] && arRx.test(MEAL_AR_NAMES[rawKey])) return cleanMealVariantName(MEAL_AR_NAMES[rawKey]);
+    if (window.VOLTA_AR_DB && window.VOLTA_AR_DB.phrases && window.VOLTA_AR_DB.phrases[rawKey]) {
+      return cleanMealVariantName(window.VOLTA_AR_DB.phrases[rawKey]);
+    }
   }
   return cleanMealVariantName(m.name);
 }
 function getMealDesc(m) {
   if (!m) return '';
   if (store.lang === 'ar') {
-     
-     
-    if (m.descAr && window.VoltaRecipeAR && VoltaRecipeAR.hasArabic(m.descAr)) return m.descAr;
+    const arRx = /[\u0600-\u06FF]/;
+    if (m.descAr && arRx.test(m.descAr)) return m.descAr;
     if (window.VoltaRecipeAR && m.desc) {
       const t = VoltaRecipeAR.desc(m.desc);
       if (t && VoltaRecipeAR.hasArabic(t)) return t;
@@ -3413,9 +3517,7 @@ function getMealDesc(m) {
 function getMealIngredients(m) {
   if (!m) return [];
   if (store.lang === 'ar') {
-     
-     
-    if (m.ingredientsAr && m.ingredientsAr.length) return m.ingredientsAr;
+    if (m.ingredientsAr && m.ingredientsAr.length && /[\u0600-\u06FF]/.test(m.ingredientsAr[0] || '')) return m.ingredientsAr;
     if (window.VoltaRecipeAR && Array.isArray(m.ingredients) && m.ingredients.length) {
       const t = m.ingredients.map(function (x) { return VoltaRecipeAR.ingredient(x); });
       if (t && t.length && VoltaRecipeAR.hasArabic(t[0])) return t;
@@ -3430,10 +3532,7 @@ function getMealIngredients(m) {
 function getMealRecipe(m) {
   if (!m) return [];
   if (store.lang === 'ar') {
-     
-     
-     
-    if (m.recipeAr && m.recipeAr.length) return m.recipeAr;
+    if (m.recipeAr && m.recipeAr.length && /[\u0600-\u06FF]/.test(m.recipeAr[0] || '')) return m.recipeAr;
     if (window.VoltaRecipeAR && Array.isArray(m.recipe) && m.recipe.length) {
       const t = m.recipe.map(function (x) { return VoltaRecipeAR.step(x); });
       if (t && t.length && VoltaRecipeAR.hasArabic(t[0])) return t;
@@ -3784,8 +3883,12 @@ function renderHome() {
   if (gEl) gEl.textContent = `${greetingPrefix} ${displayFirst}`;
   const avEl = document.getElementById('dash-avatar');
   if (avEl) {
-    const initials = (rawName || 'VB').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
-    avEl.textContent = initials || 'VB';
+    if (window.VoltaProfileMedia && typeof VoltaProfileMedia.applyDashAvatar === 'function') {
+      VoltaProfileMedia.applyDashAvatar(avEl, rawName);
+    } else {
+      const initials = (rawName || 'VB').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+      avEl.textContent = initials || 'VB';
+    }
   }
   const nowD = new Date();
   const dateChip = document.getElementById('dash-date-chip');
@@ -4248,22 +4351,24 @@ function renderCoachRecommendation() {
       'Improve endurance':   ['Running', 'Cycling', 'Swimming', 'Rowing', 'Triathlon', 'Marathon', 'Road Cycling'],
       'Stay healthy':        ['Yoga', 'Pilates', 'General Fitness', 'Stretching', 'Zumba', 'Hiking', 'Bootcamp'],
       'Improve flexibility': ['Yoga', 'Pilates', 'Stretching', 'Gymnastics', 'Ballet', 'Contemporary', 'Martial Arts'],
-      'Sports performance':  [p.sport || 'General Fitness', 'Crossfit', 'Sprinting', 'Weightlifting', 'Bootcamp', 'Track & Field']
+      'Sports performance':  [voltaNormalizeSport(p.sport) || 'General Fitness', 'Crossfit', 'Sprinting', 'Weightlifting', 'Bootcamp', 'Track & Field']
     };
 
      
      
     const goalKey = Object.keys(sportMap).find(k => k.toLowerCase() === (p.goal || '').toLowerCase());
     let recs = sportMap[goalKey] || sportMap['Stay healthy'];
-    if (p.sport && p.sport !== 'General Fitness' && !recs.includes(p.sport)) recs.unshift(p.sport);
+    const cleanProfileSport = voltaNormalizeSport(p.sport);
+    if (cleanProfileSport && cleanProfileSport !== 'General Fitness' && !recs.includes(cleanProfileSport)) recs.unshift(cleanProfileSport);
 
      
-    recs = filterSportsBySurvey(recs, u.survey || {}, p);
+    recs = filterSportsBySurvey(recs, u.survey || {}, p)
+      .filter(n => SPORTS.some(x => x.name.toLowerCase() === String(n || '').trim().toLowerCase()));
 
      
     if (!recs || recs.length === 0) {
-      recs = (p.sport && p.sport !== 'General Fitness')
-        ? [p.sport]
+      recs = (cleanProfileSport && cleanProfileSport !== 'General Fitness')
+        ? [cleanProfileSport]
         : ['General Fitness'];
     }
 
@@ -4427,7 +4532,7 @@ function renderChart() {
   const barToday = isLight ? '#34c759' : '#30d158';
   const barDim = isLight ? 'rgba(52,199,89,.55)' : 'rgba(48,209,88,.38)';
   const colors = data.map((_, i) => i === todayBarIndex ? barToday : barDim);
-  const chartFont = { family: (ar ? 'Cairo' : 'Barlow') + ', Inter, sans-serif', size: 13, weight: 600 };
+  const chartFont = { family: (ar ? "'Lalezar', 'Cairo'" : 'Barlow') + ', Inter, sans-serif', size: 13, weight: 600 };
    
    
   weekChartStart = new Date(startOfWeek.getFullYear(), startOfWeek.getMonth(), startOfWeek.getDate());
@@ -5283,8 +5388,9 @@ function startRecoveryActivityTracker(options) {
       } catch (e) {}
     }
     playlistContainer.innerHTML = '<h3 style="font-size: 0.95rem; margin: 14px 0 8px; color: var(--text); display: flex; align-items: center; justify-content: center; gap: 6px;"><i class="fa-solid fa-music" style="color:var(--accent);"></i> <span data-ar="قائمة تشغيل الموسيقى المقترحة للتدريب">' + (ar ? 'قائمة تشغيل الموسيقى المقترحة' : 'Workout Music Playlist') + '</span></h3>' +
-      '<iframe style="border-radius:12px; border:none; width:100%; height:152px;" src="https://open.spotify.com/embed/playlist/' + plId + '" loading="lazy" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>' +
+      playlistEmbedHtml(plId, options.sport ? (options.sport + ' Workout') : 'Workout Music') +
       (!navigator.onLine ? '<p style="margin-top:8px;font-size:.78rem;color:var(--amber);"><i class="fa-solid fa-wifi"></i> <span data-ar="أنت غير متصل - قد لا تعمل قائمة التشغيل حتى تعاود الاتصال.">You\'re offline - playlist may not load until you reconnect.</span></p>' : '');
+    try { if (window.VoltaMediaHub) VoltaMediaHub.hydrate(playlistContainer); } catch (e) {}
   }
 
   if (exitBtn) exitBtn.onclick = exitRecoveryActivity;
@@ -5379,7 +5485,11 @@ function startLiveSession(name) {
   document.getElementById('session-timer').textContent = "00:00";
   document.getElementById('session-calories').innerHTML = '<i class="fa-solid fa-fire"></i> 0 kcal';
   const playlistId = getRandomPlaylist(name);
-  document.getElementById('session-playlist-container').innerHTML = `<h3 style="font-size: 1rem; margin-bottom: 10px; color: var(--text);"><i class="fa-solid fa-music"></i> <span data-ar="قائمة التشغيل الموصى بها">Recommended Playlist</span></h3><iframe style="border-radius:12px;" src="https://open.spotify.com/embed/playlist/${playlistId}" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>${!navigator.onLine ? '<p style="margin-top:8px;font-size:.78rem;color:var(--amber);"><i class="fa-solid fa-wifi"></i> <span data-ar="أنت غير متصل — قد لا تحمل قائمة التشغيل حتى تعود للاتصال.">You\'re offline — the playlist may not load until you reconnect.</span></p>' : ''}`;
+  const sessPlEl = document.getElementById('session-playlist-container');
+  if (sessPlEl) {
+    sessPlEl.innerHTML = `<h3 style="font-size: 1rem; margin-bottom: 10px; color: var(--text);"><i class="fa-solid fa-music"></i> <span data-ar="قائمة التشغيل الموصى بها">Recommended Playlist</span></h3>${playlistEmbedHtml(playlistId, name + ' Workout')}${!navigator.onLine ? '<p style="margin-top:8px;font-size:.78rem;color:var(--amber);"><i class="fa-solid fa-wifi"></i> <span data-ar="أنت غير متصل — قد لا تحمل قائمة التشغيل حتى تعود للاتصال.">You\'re offline — the playlist may not load until you reconnect.</span></p>' : ''}`;
+    try { if (window.VoltaMediaHub) VoltaMediaHub.hydrate(sessPlEl); } catch (e) {}
+  }
   const pauseBtn = document.getElementById('session-pause-btn');
   pauseBtn.classList.remove('hidden');
   pauseBtn.onclick = pauseLiveSession;
@@ -5680,6 +5790,10 @@ function showVoltaToast(message, type, duration) {
     }, duration || 2600);
   } catch (e) {   }
 }
+function toast(message, type, duration) {
+  return showVoltaToast(message, type, duration);
+}
+window.toast = toast;
 
 function localDateStr(d) {
   d = d || new Date();
@@ -6124,11 +6238,19 @@ function logAIMeal(mealName, btnIdx) {
  
  
  
+function voltaUserCountryFallback() {
+  try {
+    const u = currentUser();
+    const pc = u && ((u.profile && u.profile.country) || (u.survey && u.survey.country));
+    if (pc) return String(pc).trim();
+  } catch (e) {}
+  return '';
+}
 function mealEngineOptions(kcalTarget, count, seed) {
   let location = {};
   try { location = JSON.parse(localStorage.getItem(LOC_INFO_CACHE_KEY) || '{}') || {}; } catch (e) {}
   return {
-    country: location.country || '', city: location.city || '', dietPref: currentDietPref(),
+    country: voltaUserCountryFallback() || location.country || '', city: location.city || '', dietPref: currentDietPref(),
     targetKcal: Number(kcalTarget) || 0, count: Math.max(1, Math.min(6, Number(count) || 3)),
     email: String((store && store.session) || 'anon'), day: new Date().toDateString(), seed: Number(seed) || 0
   };
@@ -6361,8 +6483,10 @@ function renderDietPlanHtml(plan, ar) {
          
          
         const mObj = (function () {
-          try { if (MEALS_DB && MEALS_DB.length) return MEALS_DB.find(x => x.name === name) || null; } catch (e) {}
-          try { if (window.VOLTA_MEAL_SEED && window.VOLTA_MEAL_SEED.length) return window.VOLTA_MEAL_SEED.find(x => x.name === name) || null; } catch (e) {}
+          try { if (window.__voltaMealCards && window.__voltaMealCards.meals) { const c = window.__voltaMealCards.meals.find(x => x && (x.name === name || x.nameEn === name || x.baseName === name)); if (c) return c; } } catch (e) {}
+          try { if (window.VoltaMealEngine && typeof VoltaMealEngine.allMeals === 'function') { const eHit = VoltaMealEngine.allMeals().find(x => x && (x.name === name || x.nameEn === name)); if (eHit) return eHit; } } catch (e) {}
+          try { if (MEALS_DB && MEALS_DB.length) { const h = MEALS_DB.find(x => x.name === name); if (h) return h; } } catch (e) {}
+          try { if (window.VOLTA_MEAL_SEED && window.VOLTA_MEAL_SEED.length) { const s = window.VOLTA_MEAL_SEED.find(x => x.name === name); if (s) return s; } } catch (e) {}
           return MEALS.find(x => x.name === name) || null;
         })();
          
@@ -6546,7 +6670,7 @@ function showMealInfo(name) {
   window.__voltaCurrentMealName = m.name;
   const mlogBtn = document.getElementById('meal-modal-log-btn');
   if (mlogBtn) {
-    mlogBtn.setAttribute('data-ar', mlogBtn.getAttribute('data-ar') || 'تسجيل هذه الوجبة');
+    mlogBtn.removeAttribute('data-ar');
     mlogBtn.style.display = '';
     mlogBtn.setAttribute('onclick', 'logCurrentMealFromModal()');
   }
@@ -6570,16 +6694,17 @@ function showGeminiMealInfo(idx) {
     const cLabel = ar ? 'ك' : 'C';
     const fLabel = ar ? 'د' : 'F';
     document.getElementById('modal-title').textContent = geminiDisplayName(m);
-    document.getElementById('modal-desc').textContent = m.desc || '';
+    document.getElementById('modal-desc').textContent = ar ? (m.descAr && hasArabicScript(m.descAr) ? m.descAr : getMealDesc(m)) : (m.descEn || m.desc || '');
     const fiberLabel = ar ? 'ألياف' : 'fiber';
     document.getElementById('modal-macros').innerHTML = `<span class="macro-pill macro-kcal">${m.kcal} ${kcalUnit}</span><span class="macro-pill macro-p">${pLabel}: ${m.p}g</span><span class="macro-pill macro-c">${cLabel}: ${m.c}g</span><span class="macro-pill macro-f">${fLabel}: ${m.f}g</span><span class="macro-pill">${fiberLabel}: ${m.fiber || 0}g</span>`;
     const ingTitle = document.getElementById('modal-ing-title');
     const recTitle = document.getElementById('modal-rec-title');
     ingTitle.textContent = ar ? 'المكونات' : 'Ingredients';
     ingTitle.setAttribute('data-ar', 'المكونات');
-    document.getElementById('modal-ingredients').innerHTML = (m.ingredients || []).map(i => `<li>${i}</li>`).join('') || '<li>—</li>';
+    const ingList = ar ? getMealIngredients(m) : (m.ingredientsEn || m.ingredients || []);
+    document.getElementById('modal-ingredients').innerHTML = (ingList || []).map(i => `<li>${i}</li>`).join('') || '<li>—</li>';
      
-    const steps = (m.recipe || []);
+    const steps = ar ? getMealRecipe(m) : (m.recipeEn || m.recipe || []);
     const recList = document.getElementById('modal-recipe');
     recTitle.style.display = steps.length ? '' : 'none';
     recList.style.display = steps.length ? '' : 'none';
@@ -6589,7 +6714,7 @@ function showGeminiMealInfo(idx) {
     window.__voltaCurrentMealName = m.name;
     const mlogBtn = document.getElementById('meal-modal-log-btn');
     if (mlogBtn) {
-      mlogBtn.setAttribute('data-ar', mlogBtn.getAttribute('data-ar') || 'تسجيل هذه الوجبة');
+      mlogBtn.removeAttribute('data-ar');
       mlogBtn.style.display = '';
       mlogBtn.setAttribute('onclick', 'logGeminiMealFromModal(' + idx + ')');
     }
@@ -8153,7 +8278,7 @@ function resolveWorkoutImage(name, fallbackMuscle) {
   if (WORKOUT_NAME_ALIAS[norm]) return workoutImg(WORKOUT_NAME_ALIAS[norm]);
    
   for (const key in WORKOUT_INFO) {
-    if (normalizeExerciseName(key) === norm && WORKOUT_INFO[key].img) {
+    if (normalizeExerciseName(key) === norm && WORKOUT_INFO[key].img && WORKOUT_INFO[key].img.indexOf('z-cdn.chatglm.cn') === -1) {
        
       return WORKOUT_INFO[key].img;
     }
@@ -8174,15 +8299,70 @@ function resolveWorkoutImage(name, fallbackMuscle) {
 }
 
  
+function tWorkoutName(en) {
+  if (!en) return en;
+  if (store && store.lang !== 'ar') return en;
+  const c = window.VOLTA_AR_WORKOUT_CONTENT;
+  if (c && typeof c.tName === 'function') {
+    const res = c.tName(en);
+    if (res && res !== en) return res;
+  }
+  if (typeof WORKOUT_AR_NAMES !== 'undefined') {
+    if (WORKOUT_AR_NAMES[en]) return WORKOUT_AR_NAMES[en];
+    const lk = String(en).trim().toLowerCase();
+    for (const k in WORKOUT_AR_NAMES) {
+      if (k.toLowerCase() === lk) return WORKOUT_AR_NAMES[k];
+    }
+  }
+  return (window.VOLTA_AR_DB && window.VOLTA_AR_DB.lookup && window.VOLTA_AR_DB.lookup(en)) || en;
+}
+
+function tWorkoutMuscle(m) {
+  if (!m) return m;
+  if (store && store.lang !== 'ar') return m;
+  const c = window.VOLTA_AR_WORKOUT_CONTENT;
+  if (c && typeof c.tMuscle === 'function') {
+    const res = c.tMuscle(m);
+    if (res && res !== m) return res;
+  }
+  if (typeof MUSCLE_AR_NAMES !== 'undefined') {
+    if (MUSCLE_AR_NAMES[m]) return MUSCLE_AR_NAMES[m];
+    if (String(m).indexOf(',') !== -1) {
+      return String(m).split(',').map(p => MUSCLE_AR_NAMES[p.trim()] || tWorkoutMuscle(p.trim())).join('، ');
+    }
+  }
+  return (window.VOLTA_AR_DB && window.VOLTA_AR_DB.lookup && window.VOLTA_AR_DB.lookup(m)) || m;
+}
+
+function tWorkoutEquip(eq) {
+  if (!eq) return (store && store.lang === 'ar') ? 'وزن الجسم' : 'Bodyweight';
+  if (store && store.lang !== 'ar') return eq;
+  const c = window.VOLTA_AR_WORKOUT_CONTENT;
+  if (c && typeof c.tEquip === 'function') return c.tEquip(eq);
+  return (window.VOLTA_AR_DB && window.VOLTA_AR_DB.lookup && window.VOLTA_AR_DB.lookup(eq)) || eq;
+}
+
+function tWorkoutText(en) {
+  if (!en) return en;
+  if (store && store.lang !== 'ar') return en;
+  const c = window.VOLTA_AR_WORKOUT_CONTENT;
+  if (c && typeof c.tText === 'function') {
+    const res = c.tText(en);
+    if (res && res !== en) return res;
+  }
+  return (window.VOLTA_AR_DB && window.VOLTA_AR_DB.lookup && window.VOLTA_AR_DB.lookup(en)) || en;
+}
+
 function getWorkoutInfo(name, fallbackMuscle) {
   const base = (name && WORKOUT_INFO[name]) || {};
   let desc = (typeof base.desc === 'string' && base.desc.trim()) ? base.desc : '';
   let muscle = base.muscle || fallbackMuscle || '';
+  let equipment = base.equipment || '';
   let steps = [], tips = [];
    
    
    
-  if ((!desc || !muscle) && typeof WORKOUTS_DB !== 'undefined' && Array.isArray(WORKOUTS_DB)) {
+  if (typeof WORKOUTS_DB !== 'undefined' && Array.isArray(WORKOUTS_DB)) {
     const norm = normalizeExerciseName(name);
     for (let i = 0; i < WORKOUTS_DB.length; i++) {
       const w = WORKOUTS_DB[i];
@@ -8195,6 +8375,7 @@ function getWorkoutInfo(name, fallbackMuscle) {
         if (Array.isArray(w.steps)) steps = w.steps.slice();
         if (Array.isArray(w.tips)) tips = w.tips.slice();
         if (!muscle && w.muscleGroup) muscle = w.muscleGroup;
+        if (!equipment && w.equipment) equipment = w.equipment;
         break;
       }
     }
@@ -8205,11 +8386,12 @@ function getWorkoutInfo(name, fallbackMuscle) {
     img = resolveWorkoutImage(name, muscle || fallbackMuscle);
   }
   return {
-    muscle: muscle || fallbackMuscle || 'Full Body',
-    desc:   desc || WORKOUT_INFO_DEFAULT_DESC,
-    img:    img,
-    steps:  steps,
-    tips:   tips
+    muscle:    muscle || fallbackMuscle || 'Full Body',
+    equipment: equipment || 'Bodyweight',
+    desc:      desc || WORKOUT_INFO_DEFAULT_DESC,
+    img:       img,
+    steps:     steps,
+    tips:      tips
   };
 }
 
@@ -8745,7 +8927,7 @@ function renderExerciseGalleryGrid() {
     var escapedName = it.name.replace(/'/g, "\\'");
     return '<div class="eg-card" onclick="viewGalleryExerciseDetail(\'' + escapedName + '\')">' +
       '<div class="eg-card-img-wrap">' +
-        '<img src="' + it.img + '" alt="' + it.nameDisplay + '" class="eg-card-img" loading="lazy" onerror="this.onerror=null;this.src=\'' + it.fallbackImg + '\'">' +
+        '<img src="' + it.img + '" alt="' + it.nameDisplay + '" class="eg-card-img" loading="eager" decoding="async" onerror="this.onerror=null;this.src=\'' + it.fallbackImg + '\'">' +
         '<span class="eg-card-badge">' + it.category + '</span>' +
         '<span class="eg-card-se-tag"><i class="fa-solid fa-arrows-left-right"></i> ' + (ar ? 'بداية ونهاية' : 'START / FINISH') + '</span>' +
       '</div>' +
@@ -8763,8 +8945,10 @@ function viewGalleryExerciseDetail(name) {
   var key = (typeof normalizeExerciseName === 'function') ? normalizeExerciseName(exTitle).replace(/\s+/g, '_') : exTitle.toLowerCase().replace(/\s+/g, '_');
   var cat = getExerciseGalleryCategory(key);
   var info = (typeof getWorkoutInfo === 'function') ? getWorkoutInfo(exTitle, cat) : {};
-  var nameDisplay = (ar && typeof WORKOUT_AR_NAMES !== 'undefined' && WORKOUT_AR_NAMES[exTitle]) ? WORKOUT_AR_NAMES[exTitle] : exTitle;
-  var muscleDisplay = (ar && typeof MUSCLE_AR_NAMES !== 'undefined' && info.muscle && MUSCLE_AR_NAMES[info.muscle]) ? MUSCLE_AR_NAMES[info.muscle] : (info.muscle || cat);
+  var nameDisplay = ar ? tWorkoutName(exTitle) : exTitle;
+  var muscleDisplay = ar ? tWorkoutMuscle(info.muscle || cat) : (info.muscle || cat);
+  var catDisplay = ar ? tWorkoutMuscle(cat) : cat;
+  var descDisplay = (info.desc && ar) ? tWorkoutText(info.desc) : info.desc;
   var seImg = (typeof workoutSEImg === 'function') ? workoutSEImg(typeof workoutImg === 'function' ? workoutImg(key) : '') : '';
   var fallbackImg = (typeof workoutImg === 'function') ? workoutImg(key) : '';
 
@@ -8773,8 +8957,8 @@ function viewGalleryExerciseDetail(name) {
   if (modal && body) {
     var stepsHtml = '';
     if (info.steps && info.steps.length) {
-      stepsHtml = '<div class="wd-list-block" style="margin-top:14px;"><b class="wd-list-title">' + (ar ? 'كيفية أداء التمرين' : 'How to perform') + '</b><ol class="wd-steps">' +
-        info.steps.map(function (st) { return '<li>' + st + '</li>'; }).join('') +
+      stepsHtml = '<div class="wd-list-block" style="margin-top:14px;"><b class="wd-list-title">' + (ar ? 'خطوات الأداء' : 'How to perform') + '</b><ol class="wd-steps">' +
+        info.steps.map(function (st) { return '<li>' + (ar ? tWorkoutText(st) : st) + '</li>'; }).join('') +
         '</ol></div>';
     }
 
@@ -8782,14 +8966,14 @@ function viewGalleryExerciseDetail(name) {
       '<div class="wd-burn-row" style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--accent-soft);border-radius:10px;margin:10px 0 14px;">' +
         '<i class="fa-solid fa-bullseye" style="color:var(--accent);font-size:.95rem;"></i>' +
         '<b style="font-size:.95rem;color:var(--text);">' + muscleDisplay + '</b>' +
-        '<span style="font-size:.75rem;color:var(--muted);margin-left:auto;">' + cat + '</span>' +
+        '<span style="font-size:.75rem;color:var(--muted);margin-left:auto;">' + catDisplay + '</span>' +
       '</div>' +
       '<div class="workout-detail-img-wrap" style="position:relative;margin:12px 0 16px;border-radius:12px;overflow:hidden;background:transparent;">' +
         '<img src="' + (seImg || fallbackImg) + '" class="workout-detail-img" alt="' + nameDisplay + '" style="width:100%;height:auto;display:block;" onerror="this.onerror=null;this.src=\'' + fallbackImg + '\'">' +
         '<span class="wd-se-label wd-se-start" style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,.7);color:#fff;font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:6px;">' + (ar ? 'البداية' : 'START') + '</span>' +
         '<span class="wd-se-label wd-se-finish" style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,.7);color:#fff;font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:6px;">' + (ar ? 'النهاية' : 'FINISH') + '</span>' +
       '</div>' +
-      (info.desc ? '<p style="color:var(--muted);font-size:.92rem;line-height:1.6;margin-bottom:12px;">' + info.desc + '</p>' : '') +
+      (descDisplay ? '<p style="color:var(--muted);font-size:.92rem;line-height:1.6;margin-bottom:12px;">' + descDisplay + '</p>' : '') +
       stepsHtml +
       '<div style="display:flex;gap:10px;margin-top:16px;">' +
         '<button type="button" class="btn primary" onclick="closeWorkoutDetail();showTab(\'logger\');selectLoggerExercise(\'' + exTitle.replace(/'/g, "\\'") + '\');" style="flex:1;padding:12px;font-size:.92rem;"><i class="fa-solid fa-pen-to-square"></i> ' + (ar ? 'تسجيل هذا التمرين' : 'Log This Exercise') + '</button>' +
@@ -8842,11 +9026,11 @@ function renderDailyExercise() {
     }
   } catch(e) {   }
    
-  const mName = (m) => ar ? (MUSCLE_AR_NAMES[m] || m) : m;
+  const mName = (m) => ar ? tWorkoutMuscle(m) : m;
    
   const dName = (d) => ar ? (DAY_AR_NAMES[d] || d) : d;
    
-  const wName = (w) => ar ? (WORKOUT_AR_NAMES[w] || w) : w;
+  const wName = (w) => ar ? tWorkoutName(w) : w;
   const nextLabel = ar ? 'التالي' : 'Next';
   const backLabel = ar ? 'رجوع' : 'Back';
   const genLabel = ar ? 'أنشئ الخطة' : 'Generate Plan';
@@ -9559,8 +9743,8 @@ function renderWorkoutList() {
   const container = document.getElementById('workout-list-container');
   if (!container) return;
   const ar = (store.lang === 'ar');
-  const wName = (w) => ar ? (WORKOUT_AR_NAMES[w] || w) : w;
-  const mName = (m) => ar ? (MUSCLE_AR_NAMES[m] || m) : m;
+  const wName = (w) => ar ? tWorkoutName(w) : w;
+  const mName = (m) => ar ? tWorkoutMuscle(m) : m;
   const restLabel = ar ? 'راحة' : 'Rest';
   const skipLabel = ar ? 'تخطي' : 'Skip';
   const restSecsLabel = ar ? 'ثانية' : 's';
@@ -9913,7 +10097,7 @@ function openWorkoutDetail(index) {
   const w = (deState.workouts && deState.workouts[index]) || { name: 'Workout', info: { muscle: 'Full Body' } };
   const info = getWorkoutInfo(w && w.name, (w && w.info && w.info.muscle) || 'Full Body');
   const ar = (store.lang === 'ar');
-  const wName = (x) => ar ? (WORKOUT_AR_NAMES[x] || x) : x;
+  const wName = (x) => ar ? tWorkoutName(x) : x;
   const duration = getWorkoutDuration(w ? w.name : '');
   const L = wdAssistLabels();
   const prem = (typeof VoltaPremium !== 'undefined') && VoltaPremium.isPremium();
@@ -9927,9 +10111,14 @@ function openWorkoutDetail(index) {
   const startBtnLabel = ar ? 'ابدأ التمرين' : 'Start Workout';
   const seImg = workoutSEImg(info.img);
   const mustFinishTimerMsg = ar ? 'أكمل المؤقت أولاً لإكمال التمرين' : 'Finish the timer first to complete the exercise';
-  const muscleTag = (info && info.muscle) || (w && w.info && w.info.muscle) || (ar ? 'تمرين يومي' : 'Daily Workout');
-  const equipTag = (info && info.equipment && info.equipment !== 'None') ? info.equipment : (ar ? 'وزن الجسم' : 'Bodyweight');
+  const rawMuscleTag = (info && info.muscle) || (w && w.info && w.info.muscle) || 'Daily Workout';
+  const muscleTag = ar ? tWorkoutMuscle(rawMuscleTag) : rawMuscleTag;
+  const rawEquipTag = (info && info.equipment && info.equipment !== 'None') ? info.equipment : 'Bodyweight';
+  const equipTag = ar ? tWorkoutEquip(rawEquipTag) : rawEquipTag;
   const eyebrowText = `${muscleTag} · ${equipTag}`;
+  const descText = ar ? tWorkoutText(info.desc) : info.desc;
+  const stepsList = (info.steps || []).map(st => ar ? tWorkoutText(st) : st);
+  const tipsList = (info.tips || []).map(tp => ar ? tWorkoutText(tp) : tp);
 
   document.getElementById('workout-detail-body').innerHTML = `
     <div class="wd-head">
@@ -9946,7 +10135,7 @@ function openWorkoutDetail(index) {
             ${seImg ? `<span class="wd-se-label wd-se-start" id="wd-se-label-start" style="display:none;top:10px;bottom:auto;" data-ar="البداية">${ar ? 'البداية' : 'START'}</span><span class="wd-se-label wd-se-end wd-se-finish" id="wd-se-label-end" style="display:none;top:10px;bottom:auto;" data-ar="النهاية">${ar ? 'النهاية' : 'FINISH'}</span>` : ''}
           </div>
         </div>
-        <p class="wd-desc-mobile">${info.desc}</p>
+        <p class="wd-desc-mobile">${descText}</p>
         <div class="wd-side-col">
           <div class="wd-burn-row">
             <div class="wd-burn-ico"><i class="fa-solid fa-fire"></i></div>
@@ -9969,15 +10158,15 @@ function openWorkoutDetail(index) {
       </div>
       <div id="wd-form-result"></div>
       <div class="wd-lists-grid">
-        ${info.steps && info.steps.length ? `<div class="wd-list-block"><b class="wd-list-title">${ar ? 'خطوات الأداء' : 'How to perform'}</b><ol class="wd-steps">${info.steps.map(st => `<li>${st}</li>`).join('')}</ol></div>` : ''}
-        ${info.tips && info.tips.length ? `<div class="wd-list-block is-tips"><b class="wd-list-title">${ar ? 'نصائح' : 'Coaching Tips'}</b><ul class="wd-tips">${info.tips.map(tp => `<li>${tp}</li>`).join('')}</ul></div>` : ''}
+        ${stepsList.length ? `<div class="wd-list-block"><b class="wd-list-title">${ar ? 'خطوات الأداء' : 'How to perform'}</b><ol class="wd-steps">${stepsList.map(st => `<li>${st}</li>`).join('')}</ol></div>` : ''}
+        ${tipsList.length ? `<div class="wd-list-block is-tips"><b class="wd-list-title">${ar ? 'نصائح' : 'Coaching Tips'}</b><ul class="wd-tips">${tipsList.map(tp => `<li>${tp}</li>`).join('')}</ul></div>` : ''}
       </div>
     </div>
     <div class="wd-footer">
       <div class="workout-timer-display" id="workout-timer-display" style="display:none;">${String(Math.floor(duration/60)).padStart(2,'0')}:${String(duration%60).padStart(2,'0')}</div>
-      <button class="btn ghost" id="workout-pause-btn" style="display:none;width:100%;" onclick="pauseWorkoutTimer()"><i class="fa-solid fa-pause"></i> <span>Pause</span></button>
+      <button class="btn ghost" id="workout-pause-btn" style="display:none;width:100%;" onclick="pauseWorkoutTimer()"><i class="fa-solid fa-pause"></i> <span data-ar="إيقاف مؤقت">${ar ? 'إيقاف مؤقت' : 'Pause'}</span></button>
       <div class="wd-footer-row">
-        <p class="wd-desc-pc">${info.desc}</p>
+        <p class="wd-desc-pc">${descText}</p>
         <div id="workout-btn-slot">
           <button class="btn primary" id="workout-start-timer-btn" onclick="startWorkoutTimer(${index})"><i class="fa-solid fa-play"></i> ${startBtnLabel}</button>
         </div>
@@ -9993,7 +10182,8 @@ function openWorkoutDetail(index) {
     const seLabelS = document.getElementById('wd-se-label-start');
     const seLabelE = document.getElementById('wd-se-label-end');
     const showImg = function (src, withSE) {
-      imgWrap.classList.remove('loading');
+      imgWrap.classList.remove('loading', 'img-failed');
+      imgTag.style.display = 'block';
       imgTag.src = src;
       if (seLabelS) seLabelS.style.display = withSE ? '' : 'none';
       if (seLabelE) seLabelE.style.display = withSE ? '' : 'none';
@@ -10010,13 +10200,19 @@ function openWorkoutDetail(index) {
       pre.onload = function () { showImg(src, withSE); };
       pre.onerror = onFail;
       pre.src = src;
+      if (pre.complete && pre.naturalWidth > 0) showImg(src, withSE);
     };
-    trySrc(seImg, true, function () {
-      trySrc(info.img, false, function () {
-        trySrc(WORKOUT_INFO_DEFAULT_IMG, false, failAll);
+    if (imgTag.complete && imgTag.naturalWidth > 0) {
+      showImg(imgTag.currentSrc || imgTag.src, !!seImg);
+    } else {
+      trySrc(seImg, true, function () {
+        trySrc(info.img, false, function () {
+          trySrc(WORKOUT_INFO_DEFAULT_IMG, false, failAll);
+        });
       });
-    });
+    }
   }
+  try { forceLoadAllWorkoutImages(); } catch (e) {}
   openModal('workout-detail-modal');
    
    
@@ -10709,7 +10905,11 @@ function generateMoodWorkout() {
   document.getElementById('mood-music').classList.remove('hidden');
   const moodVibe = MOOD_VIBES[selectedMood] || 'pop';
   const todaysPlaylists = getVibePlaylistIds(moodVibe, 2);
-  document.getElementById('playlist-container').innerHTML = todaysPlaylists.map(id => `<iframe style="border-radius:12px; margin-bottom:10px;" src="https://open.spotify.com/embed/playlist/${id}" width="100%" height="152" frameBorder="0" loading="lazy" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`).join('') + (!navigator.onLine ? '<p style="margin-top:8px;font-size:.78rem;color:var(--amber);"><i class="fa-solid fa-wifi"></i> <span data-ar="أنت غير متصل — قد لا تُحمّل قوائم التشغيل حتى تعود للاتصال.">You\'re offline — playlists may not load until you reconnect.</span></p>' : '');
+  const plWrap = document.getElementById('playlist-container');
+  if (plWrap) {
+    plWrap.innerHTML = todaysPlaylists.map((id, idx) => playlistEmbedHtml(id, 'MoodMorph Playlist ' + (idx + 1))).join('') + (!navigator.onLine ? '<p style="margin-top:8px;font-size:.78rem;color:var(--amber);"><i class="fa-solid fa-wifi"></i> <span data-ar="أنت غير متصل — قد لا تُحمّل قوائم التشغيل حتى تعود للاتصال.">You\'re offline — playlists may not load until you reconnect.</span></p>' : '');
+    try { if (window.VoltaMediaHub) VoltaMediaHub.hydrate(plWrap); } catch (e) {}
+  }
 
   // Move the camera immediately to the workout list without scrolling down
   const resEl = document.getElementById('mood-result');
@@ -10723,7 +10923,11 @@ function startMeditation() {
   document.getElementById('meditation-overlay').classList.add('active');
    
   const todaysTracks = getVibePlaylistIds('calm', 2);
-  document.getElementById('meditation-audio').innerHTML = todaysTracks.map(id => `<iframe style="border-radius:12px;" src="https://open.spotify.com/embed/playlist/${id}" width="300" height="152" frameBorder="0" loading="lazy" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`).join('');
+  const medAudioEl = document.getElementById('meditation-audio');
+  if (medAudioEl) {
+    medAudioEl.innerHTML = todaysTracks.map((id, idx) => playlistEmbedHtml(id, 'Calm Meditation ' + (idx + 1))).join('');
+    try { if (window.VoltaMediaHub) VoltaMediaHub.hydrate(medAudioEl); } catch (e) {}
+  }
   const circle = document.getElementById('breath-circle');
   let isGrowing = true;
   if (meditationBreathInt) clearInterval(meditationBreathInt);
@@ -11138,7 +11342,8 @@ function renderProfile() {
   const safeEmail = String(verifiedEmail).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
   const ar = (store.lang === 'ar');
   const goalAr = ar ? (GOAL_AR_NAMES[p.goal] || p.goal) : p.goal;
-  const sportAr = (function(){ const sp = p.sport; const val = ar ? (SPORT_AR_NAMES[sp] || sp) : sp; return (val && val !== 'undefined' && String(sp) !== 'undefined') ? val : (ar ? 'غير محددة' : 'Not set'); })();
+  const cleanSport = voltaNormalizeSport(p.sport) || 'General Fitness';
+  const sportAr = (function(){ const sp = cleanSport; const val = ar ? (SPORT_AR_NAMES[sp] || sp) : sp; return (val && val !== 'undefined' && String(sp) !== 'undefined') ? val : (ar ? 'غير محددة' : 'Not set'); })();
 
    
    
@@ -11161,7 +11366,7 @@ function renderProfile() {
   const initials = surveyName.split(' ').slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
 
    
-  const sportObj = SPORTS.find(x => x.name === p.sport);
+  const sportObj = SPORTS.find(x => x.name === cleanSport);
   const sportIcon = sportObj ? sportObj.icon : 'fa-trophy';
 
    
@@ -11192,10 +11397,17 @@ function renderProfile() {
     email: 'Email'
   };
 
+  const profileAvatarSrc = (window.VoltaProfileMedia && typeof VoltaProfileMedia.getAvatarDataUrl === 'function')
+    ? VoltaProfileMedia.getAvatarDataUrl(u)
+    : '';
+  const profileAvatarHtml = profileAvatarSrc
+    ? `<img class="volta-avatar-img" src="${profileAvatarSrc.replace(/"/g, '&quot;')}" alt="${surveyName.replace(/"/g, '&quot;')}" />`
+    : initials;
+
   document.getElementById('profile-view').innerHTML = `
     <div class="profile-info-card">
       <div class="profile-hero">
-        <div class="profile-avatar">${initials}</div>
+        <div class="profile-avatar${profileAvatarSrc ? ' has-photo' : ''}">${profileAvatarHtml}</div>
         <div class="profile-hero-text">
           <div class="profile-hero-name">${surveyName}</div>
           <div class="profile-hero-badges">
@@ -11270,6 +11482,7 @@ function renderProfile() {
   const stopBanner = document.getElementById('stop-training-banner');
   if (stopBanner) stopBanner.style.display = isStopped ? 'block' : 'none';
   renderInBodyProfileCard();
+  try { if (window.VoltaProfileMedia && typeof VoltaProfileMedia.renderProfilePlaylists === 'function') VoltaProfileMedia.renderProfilePlaylists(); } catch (e) {}
   setTimeout(applyTranslations, 0);
 }
 
@@ -11928,6 +12141,7 @@ function scanInBodyFromProfile(inputEl) {
     setTimeout(() => {
       hideOcrOverlay();
       renderInBodyProfileCard();
+  try { if (window.VoltaProfileMedia && typeof VoltaProfileMedia.renderProfilePlaylists === 'function') VoltaProfileMedia.renderProfilePlaylists(); } catch (e) {}
       renderProfile();
        
       inputEl.value = '';
@@ -14785,12 +14999,25 @@ function geminiApplyLang(rec) {
      
      
     if (cur === 'ar') {
+      const arDesc = (m.descAr && hasArabicScript(m.descAr))
+        ? m.descAr
+        : (window.VoltaRecipeAR && m.desc && VoltaRecipeAR.desc(m.desc)) || m.desc;
+      const arIngs = (m.ingredientsAr && m.ingredientsAr.length && hasArabicScript(m.ingredientsAr[0]))
+        ? m.ingredientsAr
+        : ((window.VoltaRecipeAR && Array.isArray(m.ingredients) && m.ingredients.length) ? m.ingredients.map(function (x) { return VoltaRecipeAR.ingredient(x); }) : m.ingredients);
+      const arRecs = (m.recipeAr && m.recipeAr.length && hasArabicScript(m.recipeAr[0]))
+        ? m.recipeAr
+        : ((window.VoltaRecipeAR && Array.isArray(m.recipe) && m.recipe.length) ? m.recipe.map(function (x) { return VoltaRecipeAR.step(x); }) : m.recipe);
       if (m.nameAr && hasArabicScript(m.nameAr)) {
         return Object.assign({}, m, stable, {
           _src: 'inline',
           name: m.nameAr,
-          desc: m.descAr || m.desc,
-          ingredients: (m.ingredientsAr && m.ingredientsAr.length) ? m.ingredientsAr : m.ingredients
+          descEn: m.descEn || m.desc,
+          desc: arDesc,
+          ingredientsEn: m.ingredientsEn || m.ingredients,
+          ingredients: arIngs,
+          recipeEn: m.recipeEn || m.recipe,
+          recipe: arRecs
         });
       }
       const dbKey = (isLatinScript(m.nameEn) ? m.nameEn : '') || m.name;
@@ -14800,17 +15027,22 @@ function geminiApplyLang(rec) {
         return Object.assign({}, m, stable, {
           _src: 'db',
           name: (dbRec && dbRec.name) || dbName,
-          desc: (dbRec && dbRec.desc) || m.desc,
-          ingredients: (dbRec && dbRec.ingredients && dbRec.ingredients.length) ? dbRec.ingredients : m.ingredients
+          descEn: m.descEn || m.desc,
+          desc: (dbRec && dbRec.desc) || arDesc,
+          ingredientsEn: m.ingredientsEn || m.ingredients,
+          ingredients: (dbRec && dbRec.ingredients && dbRec.ingredients.length) ? dbRec.ingredients : arIngs,
+          recipeEn: m.recipeEn || m.recipe,
+          recipe: arRecs
         });
       }
     } else {
-       
       if (isLatinScript(m.nameEn) && hasArabicScript(m.name)) {
         return Object.assign({}, m, stable, {
           _src: 'inline-en',
           name: m.nameEn,
-          desc: m.descEn || m.desc
+          desc: m.descEn || m.desc,
+          ingredients: m.ingredientsEn || m.ingredients,
+          recipe: m.recipeEn || m.recipe
         });
       }
        
@@ -15029,10 +15261,10 @@ function buildEngineMealRecord(forceNew) {
       } catch (e) {}
     }
     if (!targets) targets = { kcal: 2000, p: 150, c: 200, f: 55 };
-    let country = '', city = '', source = 'locale';
+    let country = voltaUserCountryFallback(), city = '', source = country ? 'profile' : 'locale';
     try {
       const cached = JSON.parse(localStorage.getItem(LOC_INFO_CACHE_KEY) || 'null');
-      if (cached) { country = cached.country || ''; city = cached.city || ''; source = cached.source || 'locale'; }
+      if (cached) { if (!country) country = cached.country || ''; city = cached.city || ''; if (!country) source = cached.source || 'locale'; }
     } catch (e) {}
     const contextKey = currentMealContextKey();
     const rec = window.VoltaMealEngine.buildRecord({
@@ -16795,9 +17027,10 @@ function currentMealContextKey() {
     };
     let location = {};
     try { location = JSON.parse(localStorage.getItem(LOC_INFO_CACHE_KEY) || '{}') || {}; } catch (e) {}
+    const effCountry = voltaUserCountryFallback() || location.country || '';
     return [store.session || 'anon', currentDietPref(), profile.goal || '', profile.weight || '', profile.height || '',
       Math.round(Number(targets.kcal) || 0), Math.round(Number(targets.p) || 0), Math.round(Number(targets.c) || 0),
-      Math.round(Number(targets.f) || 0), location.country || '', location.city || ''].join('|');
+      Math.round(Number(targets.f) || 0), effCountry, location.city || ''].join('|');
   } catch (e) { return [String((store && store.session) || 'anon'), currentDietPref()].join('|'); }
 }
 window.currentMealContextKey = currentMealContextKey;
@@ -17296,4 +17529,32 @@ function deleteLoggedWorkout(id) {
   if (typeof renderHome === 'function') renderHome();
   if (typeof renderTracker === 'function') renderTracker();
   renderWorkoutLoggerHistory();
+}
+
+
+var _workoutImagesPreloaded = false;
+function forceLoadAllWorkoutImages() {
+  if (_workoutImagesPreloaded) return;
+  _workoutImagesPreloaded = true;
+  try {
+    if (typeof WORKOUT_IMG_LIB === 'undefined') return;
+    var keys = Object.keys(WORKOUT_IMG_LIB);
+    var idx = 0;
+    function preloadBatch() {
+      var batchEnd = Math.min(keys.length, idx + 8);
+      for (; idx < batchEnd; idx++) {
+        var k = keys[idx];
+        var base = (typeof workoutImg === 'function') ? workoutImg(k) : '';
+        var se = (typeof workoutSEImg === 'function' && base) ? workoutSEImg(base) : '';
+        if (se) { var i1 = new Image(); i1.src = se; }
+        if (base) { var i2 = new Image(); i2.src = base; }
+      }
+      if (idx < keys.length) setTimeout(preloadBatch, 60);
+    }
+    preloadBatch();
+  } catch (e) {}
+}
+window.forceLoadAllWorkoutImages = forceLoadAllWorkoutImages;
+if (typeof window !== 'undefined') {
+  window.addEventListener('load', function () { setTimeout(forceLoadAllWorkoutImages, 1800); });
 }

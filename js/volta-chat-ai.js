@@ -23,10 +23,60 @@ window.VoltaChatAI = (function () {
   var USER_ID_KEY = 'volta_dify_user_v1';
   var CONVERSATION_KEY = 'volta_dify_conversation_v1';
 
+  var DEFAULT_WELCOME_EN = 'Type your question here.. Replies are streamed from AI chat when you are online.';
+  var DEFAULT_WELCOME_AR = 'اكتب سؤالك هنا.. تُعرض الإجابات من المحادثة الذكية مباشرة عند الاتصال بالإنترنت.';
+  var GOAL_AR_MAP = {
+    'lose weight': 'خسارة الوزن',
+    'build muscle': 'بناء العضلات',
+    'improve endurance': 'تحسين التحمل',
+    'stay healthy': 'الحفاظ على الصحة',
+    'improve flexibility': 'تحسين المرونة',
+    'sports performance': 'الأداء الرياضي'
+  };
+
   function isArabic() {
     try { return typeof store !== 'undefined' && store.lang === 'ar'; } catch (e) { return false; }
   }
   function T(en, ar) { return isArabic() ? ar : en; }
+  function goalLabel(raw, ar) {
+    var s = String(raw || '').trim();
+    if (!ar) return s || 'overall fitness';
+    return GOAL_AR_MAP[s.toLowerCase()] || s || 'تحسين اللياقة والصحة';
+  }
+  function applyLocale() {
+    var ar = isArabic();
+    var btn = document.getElementById('volta-ai-chat-btn');
+    if (btn) {
+      btn.setAttribute('aria-label', T('Open Volta AI chat', 'افتح محادثة فولتا الذكية'));
+      btn.title = T('AI fitness chat', 'محادثة لياقة ذكية');
+    }
+    var modal = document.getElementById('volta-ai-chat-modal');
+    if (!modal) return;
+    var win = modal.querySelector('.vcoach-window');
+    if (win) {
+      win.setAttribute('dir', ar ? 'rtl' : 'ltr');
+      win.setAttribute('aria-label', T('Volta AI fitness coach', 'مدرب فولتا الذكي للياقة'));
+    }
+    var headTitle = modal.querySelector('.vcoach-head-txt b');
+    if (headTitle) headTitle.textContent = T('Volta AI Coach', 'مدرب فولتا الذكي');
+    var offSpan = modal.querySelector('#vcoach-offline-banner span');
+    if (offSpan) offSpan.textContent = T('Offline — connect to use AI chat.', 'غير متصل — اتصل بالإنترنت لاستخدام المحادثة الذكية.');
+    var note = modal.querySelector('.vcoach-privacy-note');
+    if (note) note.textContent = T('Messages are sent securely to the configured AI service when you chat.', 'تُرسل الرسائل بأمان إلى خدمة الذكاء الاصطناعي المُعدّة عند استخدام المحادثة.');
+    var input = document.getElementById('vcoach-input');
+    if (input) {
+      input.setAttribute('placeholder', T('Type your question here..', 'اكتب سؤالك هنا..'));
+      input.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    }
+    var sendBtn = document.getElementById('vcoach-send');
+    if (sendBtn) sendBtn.setAttribute('aria-label', T('Send', 'إرسال'));
+    if (state.history.length && state.history[0] && state.history[0].who === 'coach') {
+      if (state.history[0].q === DEFAULT_WELCOME_EN || state.history[0].q === DEFAULT_WELCOME_AR) {
+        state.history[0].q = T(DEFAULT_WELCOME_EN, DEFAULT_WELCOME_AR);
+      }
+    }
+    renderHistory();
+  }
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -159,7 +209,7 @@ window.VoltaChatAI = (function () {
     var u = null;
     try { u = (typeof currentUser === 'function') ? currentUser() : null; } catch (e) {}
     var name = (u && u.name) || (u && u.profile && u.profile.name) || (ar ? 'البطل' : 'Champion');
-    var goal = (u && u.profile && u.profile.goal) || (u && u.goal) || (ar ? 'تحسين اللياقة والصحة' : 'overall fitness');
+    var goal = goalLabel((u && u.profile && u.profile.goal) || (u && u.goal), ar);
     var weight = (u && u.profile && u.profile.weight) || 70;
 
     // 1. Greetings
@@ -287,8 +337,8 @@ window.VoltaChatAI = (function () {
         return '**الجداول التدريبية المقترحة لك في فولتا:**\n\n' +
           '• **3 أيام أسبوعياً**: جدول الجسم الكامل (Full Body) مع يوم راحة بين كل تمرين.\n' +
           '• **4 أيام أسبوعياً**: جدول علوي / سفلي (Upper / Lower).\n' +
-          '• **5-6 أيام أسبوعياً**: جدول الدفع / السحب / الأرجل (Push / Pull / Legs).\n\n' +
-          'يمكنك تسجيل كل تمرين وأوزانك في **Workout Logger** لنتائج دقيقة وحساب فوري للسعرات!';
+          '• **5-6 أيام أسبوعياً**: جدول الدفع / السحب / الأرجل.\n\n' +
+          'يمكنك تسجيل كل تمرين وأوزانك في **مسجّل التمارين** لنتائج دقيقة وحساب فوري للسعرات!';
       }
       return '**Volta Coach Training Splits:**\n\n' +
         '• **3 Days / Week**: Full Body workout (Monday / Wednesday / Friday) focusing on compounds.\n' +
@@ -332,7 +382,7 @@ window.VoltaChatAI = (function () {
         'بناءً على هدفك الحالي (' + goal + '):\n\n' +
         '• **بخصوص سؤالك ("' + (cleanQ.length > 50 ? cleanQ.slice(0, 48) + '...' : cleanQ) + '")**: السر دائماً يكمن في التوافق بين الأداء الحركي الصحيح والتغذية الداعمة.\n' +
         '• **التركيز اليوم**: احرص على شرب ما لا يقل عن 3 لترات من الماء وتناول كمية كافية من البروتين (حوالي ' + Math.round(weight * 1.8) + ' جم).\n' +
-        '• **في التمرين**: سجل جولاتك وأوزانك في **Workout Logger**، واحرص على مبدأ الزيادة التدريجية (Progressive Overload).\n\n' +
+        '• **في التمرين**: سجل جولاتك وأوزانك في **مسجّل التمارين**، واحرص على مبدأ الزيادة التدريجية.\n\n' +
         'أخبرني بالمزيد من التفاصيل حول ما تحتاجه تحديداً وسأصمم لك النصيحة المناسبة فوراً!';
     }
     return '**Volta Coach Guidance for ' + name + ':**\n\n' +
@@ -380,7 +430,7 @@ window.VoltaChatAI = (function () {
               headers: { 'Content-Type': 'application/json', 'Accept': 'text/event-stream' },
               cache: 'no-store',
               credentials: 'omit',
-              body: JSON.stringify({ query: job.q, user: userId(), conversation_id: conversationId() })
+              body: JSON.stringify({ query: job.q, user: userId(), conversation_id: conversationId(), lang: isArabic() ? 'ar' : 'en' })
             });
             if (response.ok) {
               var sse = window.VoltaDifySSE;
@@ -408,7 +458,7 @@ window.VoltaChatAI = (function () {
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 messages: [
-                  { role: 'system', content: 'You are Volta Coach, an elite personal fitness, nutrition, workout, and recovery AI coach. Always answer the athlete directly, concisely, and with practical actionable steps in their language.' },
+                  { role: 'system', content: 'You are Volta Coach, an elite personal fitness, nutrition, workout, and recovery AI coach. Always answer the athlete directly, concisely, and with practical actionable steps. ' + (isArabic() ? 'IMPORTANT: The user interface is currently set to Arabic. You MUST respond completely in natural Arabic unless the user explicitly asks for another language.' : 'Respond cleanly in English.') },
                   { role: 'user', content: job.q }
                 ]
               })
@@ -468,10 +518,10 @@ window.VoltaChatAI = (function () {
     if (input) ask(input.value);
   }
   function open() {
-    ensureButton(); ensureModal(); renderChips();
+    ensureButton(); ensureModal(); applyLocale(); renderChips();
     if (!state.history.length) state.history.push({
       who: 'coach', done: true,
-      q: T('Type your question here.. Replies are streamed from AI chat when you are online.', 'اكتب سؤالك هنا.. تُعرض الإجابات من المحادثة الذكية مباشرة عند الاتصال بالإنترنت.')
+      q: T(DEFAULT_WELCOME_EN, DEFAULT_WELCOME_AR)
     });
     renderHistory();
     var modal = document.getElementById('volta-ai-chat-modal');
@@ -493,10 +543,10 @@ window.VoltaChatAI = (function () {
   function getStatus() {
     return { open: state.open, processing: state.processing, queued: state.queue.length, provider: 'AI chat', online: !!navigator.onLine, endpoint: CHAT_API_URL };
   }
-  function boot() { ensureButton(); ensureModal(); updateNetworkStatus(); }
+  function boot() { ensureButton(); ensureModal(); applyLocale(); updateNetworkStatus(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true }); else boot();
   window.addEventListener('online', updateNetworkStatus);
   window.addEventListener('offline', updateNetworkStatus);
 
-  return { open: open, close: close, toggle: toggle, ask: ask, clear: clear, status: getStatus, retry: retryFailed };
+  return { open: open, close: close, toggle: toggle, ask: ask, clear: clear, status: getStatus, retry: retryFailed, refreshLocale: applyLocale };
 })();

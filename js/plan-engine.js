@@ -580,17 +580,18 @@ window.VoltaPlan = (function () {
   function filterByDiet(items, dietFilter) {
     if (!dietFilter) return items;
     return items.filter(function (m) {
+      var tags = (m.tags || []).map(function (t) { return String(t).toLowerCase(); });
       if (dietFilter === 'omnivore') return true;
-      if (dietFilter === 'vegetarian') return m.diet === 'vegetarian' || m.diet === 'vegan';
-      if (dietFilter === 'halal') return m.diet === 'halal' || m.diet === 'omnivore' || !m.diet;
+      if (dietFilter === 'vegan') return m.diet === 'vegan' || tags.indexOf('vgn') !== -1;
+      if (dietFilter === 'vegetarian') return m.diet === 'vegetarian' || m.diet === 'vegan' || tags.indexOf('vgt') !== -1 || tags.indexOf('vgn') !== -1;
+      if (dietFilter === 'halal') return m.diet === 'halal' || m.diet === 'omnivore' || m.diet === 'vegan' || m.diet === 'vegetarian' || m.diet === 'keto' || tags.indexOf('hal') !== -1 || !m.diet;
       if (dietFilter === 'gluten-free') {
-        var tags = (m.tags || []).map(function (t) { return String(t).toLowerCase(); });
         if (tags.indexOf('allergen: gluten') !== -1) return false;
-        if (m.diet === 'gluten-free' || tags.indexOf('gluten free') !== -1) return true;
+        if (m.diet === 'gluten-free' || tags.indexOf('gf') !== -1 || tags.indexOf('gluten free') !== -1) return true;
         var blob = [m.name, m.desc, (m.ingredients || []).join(' ')].join(' ').toLowerCase();
         return !/(wheat|barley|bulgur|couscous|semolina|pita|pasta|noodle|bread|tortilla|wrap|breadcrumb|malt|flour|soy sauce|oatmeal|rolled oats|croissant|bagel|pretzel)/.test(blob);
       }
-      if (dietFilter === 'keto') return m.diet === 'keto';
+      if (dietFilter === 'keto') return m.diet === 'keto' || tags.indexOf('keto') !== -1;
       return m.diet === dietFilter;
     });
   }

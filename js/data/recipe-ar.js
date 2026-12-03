@@ -4449,9 +4449,33 @@ window.VoltaRecipeAR = (function () {
   }
 
    
-  function step(en) { return trStep(en)[0]; }
+  var EXACT_STEP_AR = {
+    'Fry an egg on top': 'اقلِ بيضة وضعها على الوجه',
+    'Fill leaks palm sugar': 'احشُها بسكر النخيل',
+    'Fry bottoms crisp': 'حمّر القاعدة حتى تصبح مقرمشة',
+    'Baste while cooking': 'اسقِها بالصلصة أثناء الطهي',
+    'Sear then braise': 'شوّح اللحم سريعاً ثم اطهه على نار هادئة'
+  };
+  var EXACT_DESC_AR = {
+    'Egg-cheese-avocado burrito': 'بوريتو البيض والجبن والأفوكادو',
+    'Egg-cheese-avocado burrito Snack-size portion': 'بوريتو البيض والجبن والأفوكادو بحجم سناك',
+    'Strawberry-cream-meringue crush': 'حلوى الفراولة والكريمة والميرينغ',
+    'Strawberry-cream-meringue crush Snack-size portion': 'حلوى الفراولة والكريمة والميرينغ بحجم سناك',
+    'Tomato-mozzarella-basil pizza': 'بيتزا الطماطم والموتزاريلا والريحان',
+    'Tomato-mozzarella-basil pizza Served bowl-style': 'بيتزا الطماطم والموتزاريلا والريحان في وعاء',
+    'Tomato-mozzarella-basil pizza Snack-size portion': 'بيتزا الطماطم والموتزاريلا والريحان بحجم سناك'
+  };
+  function step(en) {
+    var k = norm(en);
+    if (EXACT_STEP_AR[k]) return EXACT_STEP_AR[k];
+    return trStep(en)[0];
+  }
   function ingredient(en) { return trIng(en)[0]; }
-  function desc(en) { return trDesc(en)[0]; }
+  function desc(en) {
+    var k = norm(en).replace(/\.$/, '');
+    if (EXACT_DESC_AR[k]) return EXACT_DESC_AR[k];
+    return trDesc(en)[0];
+  }
   function translateMeal(m) {
     m = m || {};
     return {

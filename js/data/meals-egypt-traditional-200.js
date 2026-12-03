@@ -1,8 +1,8 @@
-/* Curated traditional Egyptian catalog; canonical names only. */
+/* Curated traditional Egyptian catalog; localized EN & AR, zero brackets. */
 window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
   {
     "name": "Ful Medames",
-    "nameAr": "",
+    "nameAr": "فول مدمس",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -17,11 +17,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فول مدمس لخطة الوجبات اليومية."
   },
   {
     "name": "Taameya",
-    "nameAr": "",
+    "nameAr": "طعمية مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -36,11 +37,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: طعمية مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Koshari",
-    "nameAr": "",
+    "nameAr": "كشري مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -55,11 +57,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كشري مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Molokhia",
-    "nameAr": "",
+    "nameAr": "ملوخية مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -74,11 +77,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: ملوخية مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Mahshi",
-    "nameAr": "",
+    "nameAr": "محشي مشكل",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -93,11 +97,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: محشي مشكل لخطة الوجبات اليومية."
   },
   {
     "name": "Mahshi Waraq Enab",
-    "nameAr": "",
+    "nameAr": "محشي ورق عنب",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -112,11 +117,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: محشي ورق عنب لخطة الوجبات اليومية."
   },
   {
     "name": "Mahshi Kromb",
-    "nameAr": "",
+    "nameAr": "محشي كرنب",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -131,11 +137,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: محشي كرنب لخطة الوجبات اليومية."
   },
   {
     "name": "Mahshi Kousa",
-    "nameAr": "",
+    "nameAr": "محشي كوسة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -150,11 +157,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: محشي كوسة لخطة الوجبات اليومية."
   },
   {
     "name": "Mahshi Batinjan",
-    "nameAr": "",
+    "nameAr": "محشي باذنجان",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -169,11 +177,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: محشي باذنجان لخطة الوجبات اليومية."
   },
   {
     "name": "Mahshi Filfil",
-    "nameAr": "",
+    "nameAr": "محشي فلفل رومي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -188,11 +197,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: محشي فلفل رومي لخطة الوجبات اليومية."
   },
   {
     "name": "Mahshi Tamateem",
-    "nameAr": "",
+    "nameAr": "محشي طماطم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -207,11 +217,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: محشي طماطم لخطة الوجبات اليومية."
   },
   {
     "name": "Fatta",
-    "nameAr": "",
+    "nameAr": "فتة مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -226,11 +237,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فتة مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Hawawshi",
-    "nameAr": "",
+    "nameAr": "حواوشي مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -245,11 +257,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: حواوشي مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Alexandrian Kebda",
-    "nameAr": "",
+    "nameAr": "كبدة إسكندراني",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -264,11 +277,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كبدة إسكندراني لخطة الوجبات اليومية."
   },
   {
     "name": "Alexandrian Sausage",
-    "nameAr": "",
+    "nameAr": "سجق إسكندراني",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -283,11 +297,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سجق إسكندراني لخطة الوجبات اليومية."
   },
   {
     "name": "Kofta",
-    "nameAr": "",
+    "nameAr": "كفتة مشوية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -302,11 +317,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كفتة مشوية لخطة الوجبات اليومية."
   },
   {
     "name": "Kebab Halal",
-    "nameAr": "",
+    "nameAr": "كباب مشوي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -321,11 +337,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كباب مشوي لخطة الوجبات اليومية."
   },
   {
     "name": "Mixed Grill Mashwiyat",
-    "nameAr": "",
+    "nameAr": "مشويات مشكلة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -340,11 +357,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: مشويات مشكلة لخطة الوجبات اليومية."
   },
   {
     "name": "Shish Tawook",
-    "nameAr": "",
+    "nameAr": "شيش طاووق",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -359,11 +377,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شيش طاووق لخطة الوجبات اليومية."
   },
   {
     "name": "Chicken Shawarma",
-    "nameAr": "",
+    "nameAr": "شاورما فراخ",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -378,11 +397,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شاورما فراخ لخطة الوجبات اليومية."
   },
   {
     "name": "Beef Shawarma",
-    "nameAr": "",
+    "nameAr": "شاورما لحم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -397,11 +417,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شاورما لحم لخطة الوجبات اليومية."
   },
   {
     "name": "Grilled Chicken Egyptian",
-    "nameAr": "",
+    "nameAr": "فراخ مشوية على الطريقة المصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -416,11 +437,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فراخ مشوية على الطريقة المصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Egyptian Fried Chicken",
-    "nameAr": "",
+    "nameAr": "فراخ بانيه مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -435,11 +457,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فراخ بانيه مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Hamam Mahshi",
-    "nameAr": "",
+    "nameAr": "حمام محشي بالفريك أو الأرز",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -454,11 +477,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: حمام محشي بالفريك أو الأرز لخطة الوجبات اليومية."
   },
   {
     "name": "Hamam Mashwi",
-    "nameAr": "",
+    "nameAr": "حمام مشوي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -473,11 +497,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: حمام مشوي لخطة الوجبات اليومية."
   },
   {
     "name": "Bamia",
-    "nameAr": "",
+    "nameAr": "بامية مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -492,11 +517,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: بامية مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Bessara",
-    "nameAr": "",
+    "nameAr": "بصارة مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -511,11 +537,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: بصارة مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Mesaqaah",
-    "nameAr": "",
+    "nameAr": "مسقعة مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -530,11 +557,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: مسقعة مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Torly",
-    "nameAr": "",
+    "nameAr": "تورلي خضار بالفرن",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -549,11 +577,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: تورلي خضار بالفرن لخطة الوجبات اليومية."
   },
   {
     "name": "Sabanekh",
-    "nameAr": "",
+    "nameAr": "سبانخ مطبوخة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -568,11 +597,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سبانخ مطبوخة لخطة الوجبات اليومية."
   },
   {
     "name": "Qolqas",
-    "nameAr": "",
+    "nameAr": "قلقاس بالسلق والكزبرة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -587,11 +617,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: قلقاس بالسلق والكزبرة لخطة الوجبات اليومية."
   },
   {
     "name": "Shakshouka",
-    "nameAr": "",
+    "nameAr": "شكشوكة مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -606,11 +637,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شكشوكة مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Eggah",
-    "nameAr": "",
+    "nameAr": "عجة مصرية بالبقدونس",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -625,11 +657,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: عجة مصرية بالبقدونس لخطة الوجبات اليومية."
   },
   {
     "name": "Macarona Bechamel",
-    "nameAr": "",
+    "nameAr": "مكرونة بشاميل",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -644,11 +677,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: مكرونة بشاميل لخطة الوجبات اليومية."
   },
   {
     "name": "Macarona Bil Hamra",
-    "nameAr": "",
+    "nameAr": "مكرونة بالصلصة الحمراء",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -663,11 +697,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: مكرونة بالصلصة الحمراء لخطة الوجبات اليومية."
   },
   {
     "name": "Roz Meammar",
-    "nameAr": "",
+    "nameAr": "أرز معمر بالفرن",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -682,11 +717,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: أرز معمر بالفرن لخطة الوجبات اليومية."
   },
   {
     "name": "Fesikh",
-    "nameAr": "",
+    "nameAr": "فسيخ بالليمون والزيت",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -701,11 +737,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فسيخ بالليمون والزيت لخطة الوجبات اليومية."
   },
   {
     "name": "Renga",
-    "nameAr": "",
+    "nameAr": "رنجة بالليمون والطحينة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -720,11 +757,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: رنجة بالليمون والطحينة لخطة الوجبات اليومية."
   },
   {
     "name": "Sayadiya Fish",
-    "nameAr": "",
+    "nameAr": "سمك صيادية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -739,11 +777,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سمك صيادية لخطة الوجبات اليومية."
   },
   {
     "name": "Grilled Nile Perch",
-    "nameAr": "",
+    "nameAr": "قشر بياض مشوي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -758,11 +797,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: قشر بياض مشوي لخطة الوجبات اليومية."
   },
   {
     "name": "Grilled Tilapia",
-    "nameAr": "",
+    "nameAr": "سمك بلطي مشوي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -777,11 +817,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سمك بلطي مشوي لخطة الوجبات اليومية."
   },
   {
     "name": "Fried Mullets",
-    "nameAr": "",
+    "nameAr": "سمك بوري مقلي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -796,11 +837,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سمك بوري مقلي لخطة الوجبات اليومية."
   },
   {
     "name": "Alexandrian Fish Tagine",
-    "nameAr": "",
+    "nameAr": "طاجن سمك إسكندراني",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -815,11 +857,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: طاجن سمك إسكندراني لخطة الوجبات اليومية."
   },
   {
     "name": "Fish Sayadiya",
-    "nameAr": "",
+    "nameAr": "سمك صيادية بالأرز البني",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -834,11 +877,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سمك صيادية بالأرز البني لخطة الوجبات اليومية."
   },
   {
     "name": "Shrimp Molokhia",
-    "nameAr": "",
+    "nameAr": "ملوخية بالجمبري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -853,11 +897,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: ملوخية بالجمبري لخطة الوجبات اليومية."
   },
   {
     "name": "Shrimp Tagine",
-    "nameAr": "",
+    "nameAr": "طاجن جمبري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -872,11 +917,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: طاجن جمبري لخطة الوجبات اليومية."
   },
   {
     "name": "Calamari Alexandrian",
-    "nameAr": "",
+    "nameAr": "سبيط إسكندراني",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -891,11 +937,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سبيط إسكندراني لخطة الوجبات اليومية."
   },
   {
     "name": "Grilled Sea Bass Egyptian",
-    "nameAr": "",
+    "nameAr": "قاروص مشوي على الطريقة المصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -910,11 +957,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: قاروص مشوي على الطريقة المصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Baked Sea Bream Egyptian",
-    "nameAr": "",
+    "nameAr": "دنيس مشوي بالفرن",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -929,11 +977,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: دنيس مشوي بالفرن لخطة الوجبات اليومية."
   },
   {
     "name": "Samak Mashwi",
-    "nameAr": "",
+    "nameAr": "سمك مشوي بالردة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -948,11 +997,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سمك مشوي بالردة لخطة الوجبات اليومية."
   },
   {
     "name": "Kebda Eskandarani",
-    "nameAr": "",
+    "nameAr": "كبدة إسكندراني بالكمون والفلفل",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -967,11 +1017,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كبدة إسكندراني بالكمون والفلفل لخطة الوجبات اليومية."
   },
   {
     "name": "Mombar",
-    "nameAr": "",
+    "nameAr": "ممبار محشي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -986,11 +1037,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: ممبار محشي لخطة الوجبات اليومية."
   },
   {
     "name": "Fawaregh",
-    "nameAr": "",
+    "nameAr": "فوارغ محشية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1005,11 +1057,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فوارغ محشية لخطة الوجبات اليومية."
   },
   {
     "name": "Kaware Farroug",
-    "nameAr": "",
+    "nameAr": "شوربة كوارع",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1024,11 +1077,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شوربة كوارع لخطة الوجبات اليومية."
   },
   {
     "name": "Liver with Green Pepper",
-    "nameAr": "",
+    "nameAr": "كبدة بالفلفل الأخضر",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1043,11 +1097,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كبدة بالفلفل الأخضر لخطة الوجبات اليومية."
   },
   {
     "name": "Mazalika",
-    "nameAr": "",
+    "nameAr": "مزاليكة كبدة وقوانص",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1062,11 +1117,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: مزاليكة كبدة وقوانص لخطة الوجبات اليومية."
   },
   {
     "name": "Egyptian Meatballs",
-    "nameAr": "",
+    "nameAr": "كفتة داوود باشا",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1081,11 +1137,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كفتة داوود باشا لخطة الوجبات اليومية."
   },
   {
     "name": "Meat Tagine with Prunes",
-    "nameAr": "",
+    "nameAr": "طاجن لحم بالقراصيا",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1100,11 +1157,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: طاجن لحم بالقراصيا لخطة الوجبات اليومية."
   },
   {
     "name": "Beef Tagine Egyptian",
-    "nameAr": "",
+    "nameAr": "طاجن لحم بالبصل",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1119,11 +1177,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: طاجن لحم بالبصل لخطة الوجبات اليومية."
   },
   {
     "name": "Lamb Tagine Egyptian",
-    "nameAr": "",
+    "nameAr": "طاجن ضاني مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1138,11 +1197,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: طاجن ضاني مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Chicken Tagine Egyptian",
-    "nameAr": "",
+    "nameAr": "طاجن دجاج مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1157,11 +1217,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: طاجن دجاج مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Okra Tagine",
-    "nameAr": "",
+    "nameAr": "طاجن بامية باللحم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1176,11 +1237,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: طاجن بامية باللحم لخطة الوجبات اليومية."
   },
   {
     "name": "Vegetable Tagine Egyptian",
-    "nameAr": "",
+    "nameAr": "طاجن خضار مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1195,11 +1257,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: طاجن خضار مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Potato Tagine with Beef",
-    "nameAr": "",
+    "nameAr": "طاجن بطاطس باللحم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1214,11 +1277,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: طاجن بطاطس باللحم لخطة الوجبات اليومية."
   },
   {
     "name": "Potato Tagine with Chicken",
-    "nameAr": "",
+    "nameAr": "صينية بطاطس بالفراخ",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1233,11 +1297,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: صينية بطاطس بالفراخ لخطة الوجبات اليومية."
   },
   {
     "name": "Eggplant Tagine",
-    "nameAr": "",
+    "nameAr": "طاجن مسقعة بالفرن",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1252,11 +1317,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: طاجن مسقعة بالفرن لخطة الوجبات اليومية."
   },
   {
     "name": "Green Beans with Beef",
-    "nameAr": "",
+    "nameAr": "فاصوليا خضراء باللحم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1271,11 +1337,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فاصوليا خضراء باللحم لخطة الوجبات اليومية."
   },
   {
     "name": "Peas and Carrots with Beef",
-    "nameAr": "",
+    "nameAr": "بسلة بالجزر واللحم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1290,11 +1357,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: بسلة بالجزر واللحم لخطة الوجبات اليومية."
   },
   {
     "name": "Lobia with Tomato",
-    "nameAr": "",
+    "nameAr": "لوبيا بالصلصة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1309,11 +1377,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: لوبيا بالصلصة لخطة الوجبات اليومية."
   },
   {
     "name": "Lobia with Beef",
-    "nameAr": "",
+    "nameAr": "لوبيا باللحم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1328,11 +1397,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: لوبيا باللحم لخطة الوجبات اليومية."
   },
   {
     "name": "Lentil Koshari",
-    "nameAr": "",
+    "nameAr": "كشري عدس أصفر",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1347,11 +1417,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كشري عدس أصفر لخطة الوجبات اليومية."
   },
   {
     "name": "Koshari Baladi",
-    "nameAr": "",
+    "nameAr": "كشري بلدي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1366,11 +1437,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كشري بلدي لخطة الوجبات اليومية."
   },
   {
     "name": "Koshari Alexandria",
-    "nameAr": "",
+    "nameAr": "كشري إسكندراني بالعدس الأصفر",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1385,11 +1457,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كشري إسكندراني بالعدس الأصفر لخطة الوجبات اليومية."
   },
   {
     "name": "Fava Bean Stew",
-    "nameAr": "",
+    "nameAr": "فول نابت أو فول بالصلصة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1404,11 +1477,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فول نابت أو فول بالصلصة لخطة الوجبات اليومية."
   },
   {
     "name": "White Bean Stew Egyptian",
-    "nameAr": "",
+    "nameAr": "فاصوليا بيضاء بالصلصة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1423,11 +1497,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فاصوليا بيضاء بالصلصة لخطة الوجبات اليومية."
   },
   {
     "name": "Rice with Vermicelli",
-    "nameAr": "",
+    "nameAr": "أرز بالشعرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1442,11 +1517,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: أرز بالشعرية لخطة الوجبات اليومية."
   },
   {
     "name": "Yellow Rice Egyptian",
-    "nameAr": "",
+    "nameAr": "أرز أصفر بالكركم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1461,11 +1537,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: أرز أصفر بالكركم لخطة الوجبات اليومية."
   },
   {
     "name": "Stuffed Onion Egyptian",
-    "nameAr": "",
+    "nameAr": "بصل محشي على الطريقة المصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1480,11 +1557,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: بصل محشي على الطريقة المصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Stuffed Artichoke Egyptian",
-    "nameAr": "",
+    "nameAr": "خرشوف محشي باللحم المفروم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1499,11 +1577,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: خرشوف محشي باللحم المفروم لخطة الوجبات اليومية."
   },
   {
     "name": "Stuffed Tomatoes Egyptian",
-    "nameAr": "",
+    "nameAr": "طماطم محشية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1518,11 +1597,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: طماطم محشية لخطة الوجبات اليومية."
   },
   {
     "name": "Stuffed Potatoes Egyptian",
-    "nameAr": "",
+    "nameAr": "بطاطس محشية لحم مفروم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1537,11 +1617,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: بطاطس محشية لحم مفروم لخطة الوجبات اليومية."
   },
   {
     "name": "Stuffed Cabbage Egyptian",
-    "nameAr": "",
+    "nameAr": "محشي كرنب مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1556,11 +1637,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: محشي كرنب مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Stuffed Eggplant Egyptian",
-    "nameAr": "",
+    "nameAr": "محشي باذنجان مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1575,11 +1657,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: محشي باذنجان مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Stuffed Pepper Egyptian",
-    "nameAr": "",
+    "nameAr": "محشي فلفل أخضر",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -1594,11 +1677,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: محشي فلفل أخضر لخطة الوجبات اليومية."
   },
   {
     "name": "Chicken with Freekeh Egyptian",
-    "nameAr": "",
+    "nameAr": "دجاج بالفريك المصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1613,11 +1697,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: دجاج بالفريك المصري لخطة الوجبات اليومية."
   },
   {
     "name": "Rabbit with Molokhia",
-    "nameAr": "",
+    "nameAr": "ملوخية بالأرانب",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1632,11 +1717,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: ملوخية بالأرانب لخطة الوجبات اليومية."
   },
   {
     "name": "Rabbit with Freekeh",
-    "nameAr": "",
+    "nameAr": "طاجن أرانب بالفريك",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1651,11 +1737,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: طاجن أرانب بالفريك لخطة الوجبات اليومية."
   },
   {
     "name": "Roasted Duck Egyptian",
-    "nameAr": "",
+    "nameAr": "بط محمر على الطريقة المصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1670,11 +1757,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: بط محمر على الطريقة المصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Duck Fatta Egyptian",
-    "nameAr": "",
+    "nameAr": "فتة بط مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1689,11 +1777,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فتة بط مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Lamb Fatta Egyptian",
-    "nameAr": "",
+    "nameAr": "فتة لحم ضاني",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1708,11 +1797,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فتة لحم ضاني لخطة الوجبات اليومية."
   },
   {
     "name": "Beef Fatta Egyptian",
-    "nameAr": "",
+    "nameAr": "فتة لحم بالخل والثوم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1727,11 +1817,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فتة لحم بالخل والثوم لخطة الوجبات اليومية."
   },
   {
     "name": "Chicken Fatta Egyptian",
-    "nameAr": "",
+    "nameAr": "فتة فراخ بالخل والثوم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -1746,11 +1837,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فتة فراخ بالخل والثوم لخطة الوجبات اليومية."
   },
   {
     "name": "Feteer Meshaltet",
-    "nameAr": "",
+    "nameAr": "فطير مشلتت",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -1765,11 +1857,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فطير مشلتت لخطة الوجبات اليومية."
   },
   {
     "name": "Feteer with Cheese",
-    "nameAr": "",
+    "nameAr": "فطير بالجبن",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -1784,11 +1877,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فطير بالجبن لخطة الوجبات اليومية."
   },
   {
     "name": "Feteer with Honey",
-    "nameAr": "",
+    "nameAr": "فطير بالعسل والطحينة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -1803,11 +1897,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فطير بالعسل والطحينة لخطة الوجبات اليومية."
   },
   {
     "name": "Feteer with Meat",
-    "nameAr": "",
+    "nameAr": "فطير باللحم المفروم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 24,
@@ -1822,11 +1917,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فطير باللحم المفروم لخطة الوجبات اليومية."
   },
   {
     "name": "Feteer with Vegetables",
-    "nameAr": "",
+    "nameAr": "فطير بالخضار",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -1841,11 +1937,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فطير بالخضار لخطة الوجبات اليومية."
   },
   {
     "name": "Aish Baladi",
-    "nameAr": "",
+    "nameAr": "عيش بلدي مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -1860,11 +1957,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: عيش بلدي مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Aish Shamsi",
-    "nameAr": "",
+    "nameAr": "عيش شمسي صعيدي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -1879,11 +1977,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: عيش شمسي صعيدي لخطة الوجبات اليومية."
   },
   {
     "name": "Aish Merahrah",
-    "nameAr": "",
+    "nameAr": "عيش مرحرح",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -1898,11 +1997,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: عيش مرحرح لخطة الوجبات اليومية."
   },
   {
     "name": "Aish Flah",
-    "nameAr": "",
+    "nameAr": "عيش فلاحي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -1917,11 +2017,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: عيش فلاحي لخطة الوجبات اليومية."
   },
   {
     "name": "Pita Baladi",
-    "nameAr": "",
+    "nameAr": "خبز بلدي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -1936,11 +2037,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: خبز بلدي لخطة الوجبات اليومية."
   },
   {
     "name": "Shami Bread Egyptian",
-    "nameAr": "",
+    "nameAr": "عيش شامي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -1955,11 +2057,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: عيش شامي لخطة الوجبات اليومية."
   },
   {
     "name": "Simit Egyptian",
-    "nameAr": "",
+    "nameAr": "سميط مصري بالسمسم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -1974,11 +2077,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سميط مصري بالسمسم لخطة الوجبات اليومية."
   },
   {
     "name": "Kaak Egyptian",
-    "nameAr": "",
+    "nameAr": "كحك مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -1993,11 +2097,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كحك مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Kaak Eid",
-    "nameAr": "",
+    "nameAr": "كحك العيد",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2012,11 +2117,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كحك العيد لخطة الوجبات اليومية."
   },
   {
     "name": "Gorayeba",
-    "nameAr": "",
+    "nameAr": "غريبة مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2031,11 +2137,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: غريبة مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Qurs Egyptian",
-    "nameAr": "",
+    "nameAr": "قرص فلاحي طرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2050,11 +2157,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: قرص فلاحي طرية لخطة الوجبات اليومية."
   },
   {
     "name": "Qurs with Date Paste",
-    "nameAr": "",
+    "nameAr": "قرص بالعجوة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2069,11 +2177,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: قرص بالعجوة لخطة الوجبات اليومية."
   },
   {
     "name": "Qurs with Molasses",
-    "nameAr": "",
+    "nameAr": "قرص بالعسل الأسود",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2088,11 +2197,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: قرص بالعسل الأسود لخطة الوجبات اليومية."
   },
   {
     "name": "Dukka Baladi",
-    "nameAr": "",
+    "nameAr": "دقة بلدي بالتوابل والسمسم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2107,11 +2217,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: دقة بلدي بالتوابل والسمسم لخطة الوجبات اليومية."
   },
   {
     "name": "Egyptian Couscous",
-    "nameAr": "",
+    "nameAr": "كسكسي مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2126,11 +2237,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كسكسي مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Freekeh Egyptian",
-    "nameAr": "",
+    "nameAr": "فريك مصري مفلفل",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2145,11 +2257,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فريك مصري مفلفل لخطة الوجبات اليومية."
   },
   {
     "name": "Bulgur Egyptian",
-    "nameAr": "",
+    "nameAr": "برغل مصري متبل",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2164,11 +2277,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: برغل مصري متبل لخطة الوجبات اليومية."
   },
   {
     "name": "Shorbet Ads",
-    "nameAr": "",
+    "nameAr": "شوربة عدس مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2183,11 +2297,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شوربة عدس مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Shorbet Lisan Asfour",
-    "nameAr": "",
+    "nameAr": "شوربة لسان عصفور",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2202,11 +2317,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شوربة لسان عصفور لخطة الوجبات اليومية."
   },
   {
     "name": "Shorbet Khodar Egyptian",
-    "nameAr": "",
+    "nameAr": "شوربة خضار مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2221,11 +2337,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شوربة خضار مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Shorbet Chicken Egyptian",
-    "nameAr": "",
+    "nameAr": "شوربة فراخ مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 24,
@@ -2240,11 +2357,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شوربة فراخ مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Shorbet Hamam",
-    "nameAr": "",
+    "nameAr": "شوربة حمام",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2259,11 +2377,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شوربة حمام لخطة الوجبات اليومية."
   },
   {
     "name": "Shorbet Seafood Alexandria",
-    "nameAr": "",
+    "nameAr": "شوربة سي فود إسكندراني",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2278,11 +2397,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شوربة سي فود إسكندراني لخطة الوجبات اليومية."
   },
   {
     "name": "Shorbet Sayadiya",
-    "nameAr": "",
+    "nameAr": "شوربة صيادية بالبصل والكمون",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2297,11 +2417,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شوربة صيادية بالبصل والكمون لخطة الوجبات اليومية."
   },
   {
     "name": "Tarbiya Soup",
-    "nameAr": "",
+    "nameAr": "شوربة خفيفة بالمرق والليمون",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -2316,11 +2437,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شوربة خفيفة بالمرق والليمون لخطة الوجبات اليومية."
   },
   {
     "name": "Orzo Soup Egyptian",
-    "nameAr": "",
+    "nameAr": "شوربة لسان عصفور بالدجاج",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -2335,11 +2457,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شوربة لسان عصفور بالدجاج لخطة الوجبات اليومية."
   },
   {
     "name": "Egyptian Tomato Soup",
-    "nameAr": "",
+    "nameAr": "شوربة طماطم مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -2354,11 +2477,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شوربة طماطم مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Egyptian Okra Soup",
-    "nameAr": "",
+    "nameAr": "شوربة بامية خفيفة بالثوم والكزبرة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -2373,11 +2497,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شوربة بامية خفيفة بالثوم والكزبرة لخطة الوجبات اليومية."
   },
   {
     "name": "Tahini Salad Egyptian",
-    "nameAr": "",
+    "nameAr": "سلطة طحينة مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2392,11 +2517,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سلطة طحينة مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Salata Baladi",
-    "nameAr": "",
+    "nameAr": "سلطة بلدي مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2411,11 +2537,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سلطة بلدي مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Salata Tehina",
-    "nameAr": "",
+    "nameAr": "سلطة طحينة بالليمون والكمون",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2430,11 +2557,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سلطة طحينة بالليمون والكمون لخطة الوجبات اليومية."
   },
   {
     "name": "Salata Gebna",
-    "nameAr": "",
+    "nameAr": "سلطة جبن بالطماطم والخيار",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2449,11 +2577,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سلطة جبن بالطماطم والخيار لخطة الوجبات اليومية."
   },
   {
     "name": "Salata Khadra Egyptian",
-    "nameAr": "",
+    "nameAr": "سلطة خضراء مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2468,11 +2597,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سلطة خضراء مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Baba Ghanoush",
-    "nameAr": "",
+    "nameAr": "بابا غنوج بالطحينة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2487,11 +2617,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: بابا غنوج بالطحينة لخطة الوجبات اليومية."
   },
   {
     "name": "Eggplant Salad Egyptian",
-    "nameAr": "",
+    "nameAr": "سلطة باذنجان مشوي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2506,11 +2637,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سلطة باذنجان مشوي لخطة الوجبات اليومية."
   },
   {
     "name": "Beetroot Salad Egyptian",
-    "nameAr": "",
+    "nameAr": "سلطة بنجر مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2525,11 +2657,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سلطة بنجر مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Potato Salad Egyptian",
-    "nameAr": "",
+    "nameAr": "سلطة بطاطس بالكمون والبقدونس",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2544,11 +2677,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سلطة بطاطس بالكمون والبقدونس لخطة الوجبات اليومية."
   },
   {
     "name": "Cucumber Yogurt Salad Egyptian",
-    "nameAr": "",
+    "nameAr": "سلطة زبادي بالخيار والنعناع",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2563,11 +2697,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سلطة زبادي بالخيار والنعناع لخطة الوجبات اليومية."
   },
   {
     "name": "Arugula Salad Egyptian",
-    "nameAr": "",
+    "nameAr": "سلطة جرجير بالليمون والسمسم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2582,11 +2717,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سلطة جرجير بالليمون والسمسم لخطة الوجبات اليومية."
   },
   {
     "name": "Tomato Cucumber Salad",
-    "nameAr": "",
+    "nameAr": "سلطة طماطم وخيار بلدي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2601,11 +2737,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سلطة طماطم وخيار بلدي لخطة الوجبات اليومية."
   },
   {
     "name": "Pickled Turnips Egyptian",
-    "nameAr": "",
+    "nameAr": "مخلل لفت مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2620,11 +2757,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: مخلل لفت مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Pickled Eggplant Egyptian",
-    "nameAr": "",
+    "nameAr": "باذنجان مخلل بالدقة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2639,11 +2777,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: باذنجان مخلل بالدقة لخطة الوجبات اليومية."
   },
   {
     "name": "Pickled Lemons Egyptian",
-    "nameAr": "",
+    "nameAr": "ليمون معصفر مخلل",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2658,11 +2797,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: ليمون معصفر مخلل لخطة الوجبات اليومية."
   },
   {
     "name": "Torshi Egyptian",
-    "nameAr": "",
+    "nameAr": "طرشي مصري مشكل",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2677,11 +2817,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: طرشي مصري مشكل لخطة الوجبات اليومية."
   },
   {
     "name": "Olive Salad Egyptian",
-    "nameAr": "",
+    "nameAr": "سلطة زيتون مخلل بالكمون",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2696,11 +2837,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سلطة زيتون مخلل بالكمون لخطة الوجبات اليومية."
   },
   {
     "name": "Domiati Cheese",
-    "nameAr": "",
+    "nameAr": "جبن دمياطي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2715,11 +2857,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: جبن دمياطي لخطة الوجبات اليومية."
   },
   {
     "name": "Areesh Cheese",
-    "nameAr": "",
+    "nameAr": "جبن قريش مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2734,11 +2877,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: جبن قريش مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Gebna Rumi",
-    "nameAr": "",
+    "nameAr": "جبن رومي مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2753,11 +2897,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: جبن رومي مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Mish Cheese",
-    "nameAr": "",
+    "nameAr": "مش وجبن قديم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2772,11 +2917,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: مش وجبن قديم لخطة الوجبات اليومية."
   },
   {
     "name": "Qishk Egyptian",
-    "nameAr": "",
+    "nameAr": "كشك مصري بالسمن أو الزيت",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2791,11 +2937,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كشك مصري بالسمن أو الزيت لخطة الوجبات اليومية."
   },
   {
     "name": "Laban Rayeb",
-    "nameAr": "",
+    "nameAr": "لبن رايب طبيعي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2810,11 +2957,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: لبن رايب طبيعي لخطة الوجبات اليومية."
   },
   {
     "name": "Laban Zeer",
-    "nameAr": "",
+    "nameAr": "لبن زير تقليدي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2829,11 +2977,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: لبن زير تقليدي لخطة الوجبات اليومية."
   },
   {
     "name": "Halawa Tahiniya",
-    "nameAr": "",
+    "nameAr": "حلاوة طحينية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2848,11 +2997,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: حلاوة طحينية لخطة الوجبات اليومية."
   },
   {
     "name": "Tahiniya with Pistachio",
-    "nameAr": "",
+    "nameAr": "حلاوة طحينية بالفستق",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2867,11 +3017,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: حلاوة طحينية بالفستق لخطة الوجبات اليومية."
   },
   {
     "name": "Basbousa",
-    "nameAr": "",
+    "nameAr": "بسبوسة مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2886,11 +3037,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: بسبوسة مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Kunafa",
-    "nameAr": "",
+    "nameAr": "كنافة مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2905,11 +3057,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كنافة مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Kunafa with Cream",
-    "nameAr": "",
+    "nameAr": "كنافة بالقشدة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2924,11 +3077,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كنافة بالقشدة لخطة الوجبات اليومية."
   },
   {
     "name": "Kunafa with Mango",
-    "nameAr": "",
+    "nameAr": "كنافة بالمانجو",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2943,11 +3097,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كنافة بالمانجو لخطة الوجبات اليومية."
   },
   {
     "name": "Om Ali",
-    "nameAr": "",
+    "nameAr": "أم علي بالمكسرات",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2962,11 +3117,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: أم علي بالمكسرات لخطة الوجبات اليومية."
   },
   {
     "name": "Roz Bel Laban",
-    "nameAr": "",
+    "nameAr": "أرز باللبن مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -2981,11 +3137,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: أرز باللبن مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Mahalabia",
-    "nameAr": "",
+    "nameAr": "مهلبية مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3000,11 +3157,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: مهلبية مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Mahalabia with Rosewater",
-    "nameAr": "",
+    "nameAr": "مهلبية بماء الورد",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3019,11 +3177,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: مهلبية بماء الورد لخطة الوجبات اليومية."
   },
   {
     "name": "Ashura Pudding",
-    "nameAr": "",
+    "nameAr": "عاشورة مصرية بالقمح واللبن",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3038,11 +3197,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: عاشورة مصرية بالقمح واللبن لخطة الوجبات اليومية."
   },
   {
     "name": "Qamar El Din Pudding",
-    "nameAr": "",
+    "nameAr": "مهلبية قمر الدين",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3057,11 +3217,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: مهلبية قمر الدين لخطة الوجبات اليومية."
   },
   {
     "name": "Zalabya",
-    "nameAr": "",
+    "nameAr": "زلابية مقرمشة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3076,11 +3237,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: زلابية مقرمشة لخطة الوجبات اليومية."
   },
   {
     "name": "Lokmet El Qadi",
-    "nameAr": "",
+    "nameAr": "لقمة القاضي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3095,11 +3257,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: لقمة القاضي لخطة الوجبات اليومية."
   },
   {
     "name": "Awameh",
-    "nameAr": "",
+    "nameAr": "عوامات مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3114,11 +3277,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: عوامات مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Atayef Egyptian",
-    "nameAr": "",
+    "nameAr": "قطايف بالمكسرات",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3133,11 +3297,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: قطايف بالمكسرات لخطة الوجبات اليومية."
   },
   {
     "name": "Goulash Egyptian",
-    "nameAr": "",
+    "nameAr": "جلاش مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3152,11 +3317,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: جلاش مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Goulash with Meat",
-    "nameAr": "",
+    "nameAr": "جلاش باللحم المفروم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 24,
@@ -3171,11 +3337,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: جلاش باللحم المفروم لخطة الوجبات اليومية."
   },
   {
     "name": "Goulash with Cheese",
-    "nameAr": "",
+    "nameAr": "جلاش بالجبن والزعتر",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3190,11 +3357,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: جلاش بالجبن والزعتر لخطة الوجبات اليومية."
   },
   {
     "name": "Baklava Egyptian",
-    "nameAr": "",
+    "nameAr": "بقلاوة مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3209,11 +3377,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: بقلاوة مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Warbat Egyptian",
-    "nameAr": "",
+    "nameAr": "وربات بالقشدة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3228,11 +3397,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: وربات بالقشدة لخطة الوجبات اليومية."
   },
   {
     "name": "Eish El Saraya",
-    "nameAr": "",
+    "nameAr": "عيش السرايا",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3247,11 +3417,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: عيش السرايا لخطة الوجبات اليومية."
   },
   {
     "name": "Sweet Potato Cart Style",
-    "nameAr": "",
+    "nameAr": "بطاطا مشوية على الطريقة الشعبية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3266,11 +3437,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: بطاطا مشوية على الطريقة الشعبية لخطة الوجبات اليومية."
   },
   {
     "name": "Meshabek",
-    "nameAr": "",
+    "nameAr": "مشبك دمياطي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3285,11 +3457,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: مشبك دمياطي لخطة الوجبات اليومية."
   },
   {
     "name": "Mushabbak Damietta",
-    "nameAr": "",
+    "nameAr": "مشبك دمياطي مقرمش",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3304,11 +3477,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: مشبك دمياطي مقرمش لخطة الوجبات اليومية."
   },
   {
     "name": "Halawet El Jibn Egyptian",
-    "nameAr": "",
+    "nameAr": "حلاوة الجبن المصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3323,11 +3497,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: حلاوة الجبن المصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Dates with Sesame",
-    "nameAr": "",
+    "nameAr": "تمر بالسمسم",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3342,11 +3517,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: تمر بالسمسم لخطة الوجبات اليومية."
   },
   {
     "name": "Roasted Chickpeas Egyptian",
-    "nameAr": "",
+    "nameAr": "حمص محمص مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3361,11 +3537,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: حمص محمص مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Lupin Beans Egyptian",
-    "nameAr": "",
+    "nameAr": "ترمس مصري بالليمون والكمون",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3380,11 +3557,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: ترمس مصري بالليمون والكمون لخطة الوجبات اليومية."
   },
   {
     "name": "Corn on the Cob Egyptian",
-    "nameAr": "",
+    "nameAr": "ذرة مشوية مصرية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3399,11 +3577,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: ذرة مشوية مصرية لخطة الوجبات اليومية."
   },
   {
     "name": "Roasted Pumpkin Egyptian",
-    "nameAr": "",
+    "nameAr": "قرع عسل مشوي بالفرن",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3418,11 +3597,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: قرع عسل مشوي بالفرن لخطة الوجبات اليومية."
   },
   {
     "name": "Roasted Chestnuts Egyptian",
-    "nameAr": "",
+    "nameAr": "أبو فروة مشوي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3437,11 +3617,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: أبو فروة مشوي لخطة الوجبات اليومية."
   },
   {
     "name": "Peanuts Egyptian",
-    "nameAr": "",
+    "nameAr": "فول سوداني مصري محمص",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3456,11 +3637,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: فول سوداني مصري محمص لخطة الوجبات اليومية."
   },
   {
     "name": "Dried Figs Egyptian",
-    "nameAr": "",
+    "nameAr": "تين مجفف",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3475,11 +3657,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: تين مجفف لخطة الوجبات اليومية."
   },
   {
     "name": "Dried Apricots Egyptian",
-    "nameAr": "",
+    "nameAr": "مشمشية مجففة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3494,11 +3677,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: مشمشية مجففة لخطة الوجبات اليومية."
   },
   {
     "name": "Karkadeh",
-    "nameAr": "",
+    "nameAr": "كركديه مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3513,11 +3697,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: كركديه مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Sobia",
-    "nameAr": "",
+    "nameAr": "سوبيا بجوز الهند واللبن",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3532,11 +3717,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: سوبيا بجوز الهند واللبن لخطة الوجبات اليومية."
   },
   {
     "name": "Tamr Hindi",
-    "nameAr": "",
+    "nameAr": "تمر هندي طبيعي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3551,11 +3737,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: تمر هندي طبيعي لخطة الوجبات اليومية."
   },
   {
     "name": "Qamar El Din Drink",
-    "nameAr": "",
+    "nameAr": "عصير قمر الدين",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3570,11 +3757,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: عصير قمر الدين لخطة الوجبات اليومية."
   },
   {
     "name": "Khosaf",
-    "nameAr": "",
+    "nameAr": "خشاف مصري بالفواكه المجففة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3589,11 +3777,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: خشاف مصري بالفواكه المجففة لخطة الوجبات اليومية."
   },
   {
     "name": "Erk Sous",
-    "nameAr": "",
+    "nameAr": "عرقسوس مصري بارد",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3608,11 +3797,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: عرقسوس مصري بارد لخطة الوجبات اليومية."
   },
   {
     "name": "Sugarcane Juice Egyptian",
-    "nameAr": "",
+    "nameAr": "عصير قصب طازج",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3627,11 +3817,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: عصير قصب طازج لخطة الوجبات اليومية."
   },
   {
     "name": "Guava Juice Egyptian",
-    "nameAr": "",
+    "nameAr": "عصير جوافة طازج",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3646,11 +3837,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: عصير جوافة طازج لخطة الوجبات اليومية."
   },
   {
     "name": "Mango Juice Egyptian",
-    "nameAr": "",
+    "nameAr": "عصير مانجو مصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3665,11 +3857,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: عصير مانجو مصري لخطة الوجبات اليومية."
   },
   {
     "name": "Mint Tea Egyptian",
-    "nameAr": "",
+    "nameAr": "شاي بالنعناع المصري",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3684,11 +3877,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: شاي بالنعناع المصري لخطة الوجبات اليومية."
   },
   {
     "name": "Anise Tea Egyptian",
-    "nameAr": "",
+    "nameAr": "يانسون دافئ",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3703,11 +3897,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: يانسون دافئ لخطة الوجبات اليومية."
   },
   {
     "name": "Fenugreek Tea Egyptian",
-    "nameAr": "",
+    "nameAr": "مشروب حلبة دافئة",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3722,11 +3917,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: مشروب حلبة دافئة لخطة الوجبات اليومية."
   },
   {
     "name": "Nubian Bean Stew",
-    "nameAr": "",
+    "nameAr": "يخنة فاصوليا على الطريقة النوبية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 480,
     "p": 8,
@@ -3741,11 +3937,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: يخنة فاصوليا على الطريقة النوبية لخطة الوجبات اليومية."
   },
   {
     "name": "Nubian Aseeda",
-    "nameAr": "",
+    "nameAr": "عصيدة نوبية",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3760,11 +3957,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: عصيدة نوبية لخطة الوجبات اليومية."
   },
   {
     "name": "Siwan Dates and Olive Plate",
-    "nameAr": "",
+    "nameAr": "طبق تمر وزيتون سيوي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3779,11 +3977,12 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: طبق تمر وزيتون سيوي لخطة الوجبات اليومية."
   },
   {
     "name": "Sinai Bedouin Bread",
-    "nameAr": "",
+    "nameAr": "خبز بدوي سيناوي",
     "desc": "Traditional Egyptian food item for meal planning.",
     "kcal": 220,
     "p": 8,
@@ -3798,6 +3997,7 @@ window.VOLTA_EGYPTIAN_TRADITIONAL_200 = [
     ],
     "ingredients": [],
     "recipe": [],
-    "image": ""
+    "image": "",
+    "descAr": "طبق مصري تقليدي: خبز بدوي سيناوي لخطة الوجبات اليومية."
   }
 ];

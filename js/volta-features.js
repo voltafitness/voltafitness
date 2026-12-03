@@ -873,7 +873,7 @@ window.VoltaFeatures = (function () {
       volumeWeekObjects.push({ start: start, end: end, label: wLabel, rangeLabel: rLabel });
     }
     if (volumeChart) volumeChart.destroy();
-    const font = { family: ar() ? 'Cairo' : 'Barlow', size: 12, weight: 600 };
+    const font = { family: ar() ? "'Lalezar', 'Cairo'" : 'Barlow', size: 12, weight: 600 };
     volumeChart = new Chart(canvas.getContext('2d'), {
       type: 'bar',
       data: { labels: labels, datasets: [{ data: data, backgroundColor: data.map(function (m, i) { return i === 7 ? '#4a7bd9' : 'rgba(100,149,237,.6)'; }), borderRadius: 8, borderSkipped: false, maxBarThickness: 38, label: t('Minutes', 'دقائق') }] },
@@ -1355,7 +1355,6 @@ window.VoltaFeatures = (function () {
     { id: 'nutri', icon: 'fa-carrot', name: ['Nutrition Ninja', 'نينجا التغذية'], desc: ['Log 20 meals', 'سجل 20 وجبة'], test: function (s, u) { return dietCount(u) >= 20; }, prog: function (s, u) { return [dietCount(u), 20]; } },
     { id: 'w50', icon: 'fa-dumbbell', name: ['Workout Machine', 'آلة التمرين'], desc: ['Complete 50 workouts', 'أكمل 50 تمريناً'], test: function (s, u) { return ((u && u.sessions) || []).length >= 50; }, prog: function (s, u) { return [((u && u.sessions) || []).length, 50]; } },
     { id: 'builder', icon: 'fa-hammer', name: ['Architect', 'المهندس'], desc: ['Create a custom workout', 'أنشئ تمريناً مخصصاً'], test: function (s, u) { return ((u && u.customWorkouts) || []).length >= 1; }, prog: function (s, u) { return [((u && u.customWorkouts) || []).length, 1]; } },
-    { id: 'marathon', icon: 'fa-person-running', name: ['Endurance', 'التحمل'], desc: ['Log a run or marathon', 'سجل جلسة جري'], test: function (s, u) { return (u && u.sessions || []).some(function (x) { return /run|marathon/i.test(x.sport || ''); }); }, prog: function (s, u) { return [(u && u.sessions || []).some(function (x) { return /run|marathon/i.test(x.sport || ''); }) ? 1 : 0, 1]; } },
     { id: 'week', icon: 'fa-calendar-check', name: ['Perfect Week', 'أسبوع مثالي'], desc: ['Train 7 days in a row this week', 'تمرّن 7 أيام هذا الأسبوع'], test: function (s) { return weekTrainedDaysLocal() >= 7; }, prog: function (s) { return [weekTrainedDaysLocal(), 7]; } },
     { id: 'honor', icon: 'fa-award', name: ['Honor Roll', 'لوحة الشرف'], desc: ['Earn a weekly grade A', 'احصل على تقدير A الأسبوعي'], test: function (s, u) { return computeWeeklyReport().overall >= 85; }, prog: function (s, u) { return [computeWeeklyReport().overall >= 85 ? 1 : 0, 1]; } }
   ];

@@ -34,7 +34,7 @@ window.VoltaMealEngine = (function () {
   // and "Orange and cinnamon cup — Family bowl") while preserving distinct base dishes.
   function canonicalMealKey(name) {
     return String(name || '').toLowerCase()
-      .replace(/[–—-].*$/, '')
+      .replace(/\s+[–—-]\s+.*$/, '')
       .replace(/\([^)]*\)\s*$/, '')
       .replace(/\s+/g, ' ')
       .trim();
@@ -138,6 +138,7 @@ window.VoltaMealEngine = (function () {
   function generatedCountryMeals(country, pref) {
     var name = normalizedCountryName(country) || 'International';
     var isEgyptian = /^(Egypt|Misr)$/i.test(name);
+    if (isEgyptian && Array.isArray(DB.Egyptian) && DB.Egyptian.length >= 150) return [];
     var category = generatedCategory(pref), key = name.toLowerCase() + '|' + category;
     if (GENERATED[key]) return GENERATED[key];
     var out = [], mealTypes = ['breakfast','lunch','dinner','snack'];
@@ -155,9 +156,12 @@ window.VoltaMealEngine = (function () {
         if (vegan || vegetarian || isPlant) protein = Math.max(10, protein - 3);
         var fat = Math.max(5, Math.round((kcal - protein * 4 - carbs * 4) / 9));
         if (/^(Egypt|Misr)$/i.test(name) && type === 'dinner') fat = Math.min(fat, 18);
-        var en = base[0] + ' — ' + variant[0] + ' (' + name + ')';
-        var ar = base[1] + ' — ' + variant[1] + ' (' + name + ')';
-        out.push({ name: en, nameEn: en, nameAr: ar, desc: 'Flexible ' + category + ' meal inspired by ' + cuisine + ' flavors.', descEn: 'Flexible ' + category + ' meal inspired by ' + cuisine + ' flavors.', descAr: 'وجبة مرنة ضمن فئة ' + category + ' مستوحاة من نكهات ' + name + '.', kcal: kcal, p: protein, c: carbs, f: fat, fiber: 4 + (i % 5), diet: vegan ? 'vegan' : vegetarian ? 'vegetarian' : keto ? 'keto' : category, mealType: type, cuisine: cuisine, category: category, tags: [category, variant[0]], ingredients: [], ingredientsAr: [], recipe: [], image: '' });
+        var catArMap = { general: 'متوازنة', 'fat loss': 'خسارة الوزن', 'build muscle': 'بناء العضلات', vegetarian: 'نباتي', vegan: 'نباتي صرف', halal: 'حلال', keto: 'كيتو', 'gluten-free': 'خالية من الغلوتين' };
+        var catAr = catArMap[category] || 'متوازنة';
+        var cuiAr = isEgyptian ? 'المطبخ المصري' : 'المطبخ العالمي';
+        var en = base[0] + ' — ' + variant[0];
+        var ar = base[1] + ' — ' + variant[1];
+        out.push({ name: en, nameEn: en, nameAr: ar, desc: 'Flexible ' + category + ' meal inspired by ' + cuisine + ' flavors.', descEn: 'Flexible ' + category + ' meal inspired by ' + cuisine + ' flavors.', descAr: 'وجبة مرنة ضمن فئة ' + catAr + ' مستوحاة من نكهات ' + cuiAr + '.', kcal: kcal, p: protein, c: carbs, f: fat, fiber: 4 + (i % 5), diet: vegan ? 'vegan' : vegetarian ? 'vegetarian' : keto ? 'keto' : category, mealType: type, cuisine: cuisine, category: category, tags: [category, variant[0]], ingredients: [], ingredientsAr: [], recipe: [], recipeAr: [], image: '' });
       }
     }
     GENERATED[key] = out;
@@ -172,17 +176,16 @@ window.VoltaMealEngine = (function () {
     var diet = String(m.diet || '').toLowerCase();
     var tags = (m.tags || []).map(function (t) { return String(t).toLowerCase(); });
     var blob = mealText(m);
-    if (p === 'vegan') return diet === 'vegan';
-    if (p === 'vegetarian') return diet === 'vegetarian' || diet === 'vegan';
-    if (p === 'keto') return diet === 'keto' || m.category === 'keto' || ((Number(m.c) || 0) <= 20 && !KETO_STARCH.test(blob));
-    if (p === 'fat loss' || p === 'weight loss' || p === 'lose weight') return m.category === 'fat loss' || diet === 'fat loss' || (Number(m.kcal) || 0) <= 550;
-    if (p === 'build muscle' || p === 'muscle' || p === 'muscle gain') return m.category === 'build muscle' || diet === 'build muscle' || (Number(m.p) || 0) >= 25;
-    if (p === 'halal') return m.category === 'halal' || diet === 'halal' || !NON_HALAL.test(blob);
+    if (p === 'vegan') return diet === 'vegan' || tags.indexOf('vgn') !== -1;
+    if (p === 'vegetarian') return diet === 'vegetarian' || diet === 'vegan' || tags.indexOf('vgt') !== -1 || tags.indexOf('vgn') !== -1;
+    if (p === 'keto') return diet === 'keto' || m.category === 'keto' || tags.indexOf('keto') !== -1 || ((Number(m.c) || 0) <= 20 && !KETO_STARCH.test(blob));
+    if (p === 'fat loss' || p === 'weight loss' || p === 'lose weight') return m.category === 'fat loss' || diet === 'fat loss' || tags.indexOf('loss') !== -1 || (Number(m.kcal) || 0) <= 550;
+    if (p === 'build muscle' || p === 'muscle' || p === 'muscle gain') return m.category === 'build muscle' || diet === 'build muscle' || tags.indexOf('mus') !== -1 || (Number(m.p) || 0) >= 25;
+    if (p === 'halal') return !NON_HALAL.test(blob) && (m.category === 'halal' || diet === 'halal' || tags.indexOf('hal') !== -1 || diet === 'vegan' || diet === 'vegetarian' || diet === 'keto' || !diet);
     if (p === 'gluten-free') {
       if (tags.indexOf('allergen: gluten') !== -1) return false;
-      return diet === 'gluten-free' || tags.indexOf('gluten free') !== -1 || !GF_ING.test(blob);
+      return diet === 'gluten-free' || tags.indexOf('gf') !== -1 || tags.indexOf('gluten free') !== -1 || !GF_ING.test(blob);
     }
-    if (p === 'halal') return !NON_HALAL.test(blob);
     return true;
   }
   function lightDinner(m) {
@@ -221,8 +224,13 @@ window.VoltaMealEngine = (function () {
       c: Number(m.c) || 0, f: Number(m.f) || 0, fiber: Number(m.fiber) || 0,
       diet: m.diet || '', mealType: String(m.mealType || '').toLowerCase(),
       cuisine: m.cuisine || '', tags: (m.tags || []).slice(),
-      ingredients: (m.ingredients || []).slice(), ingredientsAr: (m.ingredientsAr || []).slice(),
-      recipe: (m.recipe || []).slice(), image: m.image || '', engine: true
+      ingredients: (m.ingredients || []).slice(),
+      ingredientsEn: (m.ingredientsEn || m.ingredients || []).slice(),
+      ingredientsAr: (m.ingredientsAr || []).slice(),
+      recipe: (m.recipe || []).slice(),
+      recipeEn: (m.recipeEn || m.recipe || []).slice(),
+      recipeAr: (m.recipeAr || []).slice(),
+      image: m.image || '', engine: true
     };
   }
   function choose(pool, type, targetKcal, count, rand, used) {

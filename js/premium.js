@@ -115,6 +115,11 @@ window.VoltaPremium = (function () {
       plan: 'yearly',
       startedAt: Date.UTC(2026, 11, 1),
       expiry: Date.UTC(2027, 11, 1)
+    },
+    'amrtamer617@gmail.com': {
+      plan: 'yearly',
+      startedAt: Date.UTC(2026, 11, 3),
+      expiry: Date.UTC(2027, 11, 3)
     }
   };
 

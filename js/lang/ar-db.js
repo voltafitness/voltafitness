@@ -93,6 +93,74 @@ window.VOLTA_AR_DB = (function () {
     'Metric': 'متري',
     'Imperial': 'إمبراطوري',
     'English': 'الإنجليزية',
+    'Male': 'ذكر',
+    'Female': 'أنثى',
+    'Lose weight': 'فقدان الوزن',
+    'Build muscle': 'بناء العضلات',
+    'Improve endurance': 'تحسين التحمل',
+    'Stay healthy': 'الحفاظ على الصحة',
+    'Improve flexibility': 'تحسين المرونة',
+    'Sports performance': 'الأداء الرياضي',
+    'Beginner': 'مبتدئ',
+    'Intermediate': 'متوسط',
+    'Advanced': 'متقدم',
+    'None': 'لا يوجد',
+    'Knees': 'الركبتان',
+    'Lower back': 'أسفل الظهر',
+    'Shoulders': 'الأكتاف',
+    '1-2 days': '1-2 يوم',
+    '3-4 days': '3-4 أيام',
+    '5+ days': '5+ أيام',
+    'Everyday': 'يومياً',
+    '15 minutes': '15 دقيقة',
+    '30 minutes': '30 دقيقة',
+    '45 minutes': '45 دقيقة',
+    'Home': 'المنزل',
+    'Gym': 'صالة الجيم',
+    'Outdoors': 'في الهواء الطلق',
+    'Mixed': 'مختلط',
+    '1 meal': 'وجبة واحدة',
+    '2 meals': 'وجبتان',
+    '3 meals': '3 وجبات',
+    '3+ meals': 'أكثر من 3 وجبات',
+    'Less than 5h': 'أقل من 5 ساعات',
+    '5-6 hours': '5-6 ساعات',
+    '7-8 hours': '7-8 ساعات',
+    'More than 8h': 'أكثر من 8 ساعات',
+    'Low': 'منخفض',
+    'Moderate': 'متوسط',
+    'High': 'مرتفع',
+    'Very High': 'مرتفع جداً',
+    'Vegetarian': 'نباتي (مع ألبان/بيض)',
+    'Vegan': 'نباتي صرف',
+    'Gluten-free': 'خالي من الجلوتين',
+    'Keto': 'كيتو',
+    'Halal': 'حلال',
+    'Diabetes': 'السكري',
+    'Hypertension': 'ضغط الدم',
+    'Asthma': 'الربو',
+    'Heart condition': 'حالة قلبية',
+    'Rarely drink water': 'نادراً ما أشرب الماء',
+    '1-2L per day': '1-2 لتر يومياً',
+    '2-3L per day': '2-3 لتر يومياً',
+    '3L+ per day': 'أكثر من 3 لتر يومياً',
+    'Morning': 'الصباح',
+    'Afternoon': 'بعد الظهر',
+    'Evening': 'المساء',
+    'Night': 'الليل',
+    'Poor': 'ضعيف',
+    'Average': 'متوسط',
+    'Good': 'جيد',
+    'Excellent': 'ممتاز',
+    'Daily Workouts': 'التمارين اليومية',
+    'Daily Exercise': 'التمرين اليومي',
+    'How to perform': 'خطوات الأداء',
+    'Coaching Tips': 'نصائح',
+    'Workout Music': 'موسيقى التمرين',
+    'My Spotify': 'قوائمي',
+    'Favorite Spotify Playlists': 'قوائم Spotify المفضلة',
+    'Tap photo to change picture': 'اضغط على الصورة لتغييرها',
+    'Use initials': 'استخدام الأحرف الأولى',
      
     "Coach's Recommendation": 'توصية المدرب',
     "COACH'S RECOMMENDATION": 'توصية المدرب',
@@ -247,7 +315,16 @@ window.VOLTA_AR_DB = (function () {
   }
   merge(workouts);
   merge(meals);
-  merge(phrases);            
+  merge(phrases);
+  try {
+    var wContent = window.VOLTA_AR_WORKOUT_CONTENT;
+    if (wContent) {
+      if (wContent.names) merge(wContent.names);
+      if (wContent.muscles) merge(wContent.muscles);
+      if (wContent.equips) merge(wContent.equips);
+      if (wContent.phrases) merge(wContent.phrases);
+    }
+  } catch (e) {}
 
   var rev = {};
   Object.keys(all).forEach(function (en) {
