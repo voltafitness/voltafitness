@@ -291,12 +291,16 @@
   function parseSpotifyPlaylist(raw) {
     var s = String(raw || '').trim();
     if (!s) return null;
-    var mUrl = s.match(/open\.spotify\.com\/(?:intl-[a-z0-9-]+\/)?(?:embed\/)?playlist\/([A-Za-z0-9]{15,30})/i);
+    var mUrl = s.match(/open\.spotify\.com\/(?:intl-[a-z0-9-]+\/)?(?:user\/[^\/\s?#]+\/)?(?:embed\/)?playlist\/([A-Za-z0-9]{10,35})/i);
     if (mUrl) return { id: mUrl[1], url: 'https://open.spotify.com/playlist/' + mUrl[1] };
-    var mUri = s.match(/spotify:playlist:([A-Za-z0-9]{15,30})/i);
+    var mUri = s.match(/spotify:playlist:([A-Za-z0-9]{10,35})/i);
     if (mUri) return { id: mUri[1], url: 'https://open.spotify.com/playlist/' + mUri[1] };
-    if (/^[A-Za-z0-9]{20,24}$/.test(s)) return { id: s, url: 'https://open.spotify.com/playlist/' + s };
+    if (/^[A-Za-z0-9]{15,35}$/.test(s)) return { id: s, url: 'https://open.spotify.com/playlist/' + s };
     return null;
+  }
+
+  function isShortSpotifyShareUrl(raw) {
+    return /^https?:\/\/(?:spotify\.link|spoti\.fi|spotify\.app\.link)\//i.test(String(raw || '').trim());
   }
 
   function fetchSpotifyOEmbed(spotifyUrl) {
@@ -339,7 +343,34 @@
     }
     var urlEl = document.getElementById('sp-profile-url');
     var nameEl = document.getElementById('sp-profile-name');
-    var parsed = parseSpotifyPlaylist(urlEl ? urlEl.value : '');
+    var rawInput = urlEl ? urlEl.value : '';
+    var parsed = parseSpotifyPlaylist(rawInput);
+    if (!parsed && isShortSpotifyShareUrl(rawInput)) {
+      toast(isAr() ? 'جاري فحص رابط القائمة...' : 'Resolving playlist link...', 'info');
+      var apiOrigin = (function () {
+        try {
+          var h = window.location.hostname || '';
+          if (window.location.protocol === 'file:' || h === 'volta-aimobile.github.io') {
+            return window.VOLTA_VERCEL_VAULT || 'https://volta-aimobile-github-io.vercel.app';
+          }
+        } catch (errOrigin) {}
+        return '';
+      })();
+      fetch(apiOrigin + '/api/spotify/playlist-tracks?url=' + encodeURIComponent(rawInput.trim()))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && data.ok && data.id) {
+            if (urlEl) urlEl.value = 'https://open.spotify.com/playlist/' + data.id;
+            if (nameEl && !nameEl.value && data.name && data.name !== 'Playlist') nameEl.value = data.name;
+            addProfilePlaylist();
+          } else {
+            toast(isAr() ? 'تعذر استخراج قائمة التشغيل من هذا الرابط. استخدم رابط open.spotify.com/playlist/...' : 'Could not read playlist from that share link. Paste the open.spotify.com/playlist/... URL.', 'error');
+          }
+        }).catch(function () {
+          toast(isAr() ? 'تعذر فتح الرابط. الصق رابط القائمة مباشرة.' : 'Could not resolve link. Please paste the full playlist URL.', 'error');
+        });
+      return false;
+    }
     if (!parsed) {
       toast(isAr() ? 'أدخل رابط قائمة تشغيل Spotify صحيحاً (مثال: https://open.spotify.com/playlist/...).' : 'Enter a valid Spotify playlist URL or URI (e.g. https://open.spotify.com/playlist/...).', 'error');
       return false;
@@ -351,7 +382,7 @@
     var customName = nameEl ? String(nameEl.value || '').trim().slice(0, 60) : '';
     var item = {
       id: parsed.id,
-      name: customName || ((isAr() ? 'قائمة Spotify #' : 'Spotify Playlist #') + (list.length + 1)),
+      name: customName || ((isAr() ? 'قائمة الصوت #' : 'Playlist #') + (list.length + 1)),
       url: parsed.url,
       artwork: '',
       addedAt: Date.now()
@@ -361,9 +392,18 @@
     persistActiveUser(u);
     if (urlEl) urlEl.value = '';
     if (nameEl) nameEl.value = '';
+    var spSlotReset = document.getElementById('profile-spotify-slot');
+    if (spSlotReset) delete spSlotReset.dataset.renderedIds;
     renderProfilePlaylists();
     try { if (typeof renderMusicPanel === 'function') renderMusicPanel(); } catch (err) {}
-    toast(isAr() ? 'تمت إضافة قائمة Spotify إلى ملفك الشخصي.' : 'Spotify playlist added to your profile.', 'success');
+    try {
+      if (window.VoltaYtPlayer && typeof VoltaYtPlayer.fetchPlaylistTracks === 'function') {
+        VoltaYtPlayer.fetchPlaylistTracks(parsed.id, true).then(function () {
+          try { VoltaYtPlayer.hydrate(); } catch (errH) {}
+        });
+      }
+    } catch (errYt) {}
+    toast(isAr() ? 'تمت إضافة القائمة — جاري جلب الأغاني...' : 'Playlist added — scanning songs...', 'success');
 
     fetchSpotifyOEmbed(parsed.url).then(function (meta) {
       if (!meta) return;
@@ -1276,6 +1316,11 @@
   }
 
   function hydrate(root) {
+    // Full official songs play via VoltaYtPlayer (tracklist + YouTube audio proxy) rather than Spotify's 30s preview embeds.
+    if (window.VoltaYtPlayer && typeof window.VoltaYtPlayer.hydrate === 'function') {
+      try { window.VoltaYtPlayer.hydrate(); } catch (e0) {}
+      return;
+    }
     var scope = root || document;
     var slots = scope.querySelectorAll('.volta-sp-slot[data-spotify-id]');
     if (!slots || !slots.length) return;

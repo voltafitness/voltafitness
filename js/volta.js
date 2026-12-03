@@ -1467,33 +1467,7 @@ function applySettings() {
     }
   } catch (e) {}
 
-  // Busy mode toggle
-  try {
-    const u = currentUser();
-    const busyOn = !!(u && u.busyMode);
-    const boffBtn = document.getElementById('busy-off-btn');
-    const bonBtn = document.getElementById('busy-on-btn');
-    if (boffBtn && bonBtn) {
-      boffBtn.classList.toggle('active', !busyOn);
-      bonBtn.classList.toggle('active', busyOn);
-    }
-    const bBanner = document.getElementById('busy-mode-banner');
-    if (bBanner) bBanner.style.display = busyOn ? 'block' : 'none';
-  } catch (e) {}
-
-  // Stop training toggle
-  try {
-    const u = currentUser();
-    const stopOn = !!(u && u.stopTraining);
-    const soffBtn = document.getElementById('stop-off-btn');
-    const sonBtn = document.getElementById('stop-on-btn');
-    if (soffBtn && sonBtn) {
-      soffBtn.classList.toggle('active', !stopOn);
-      sonBtn.classList.toggle('active', stopOn);
-    }
-    const sBanner = document.getElementById('stop-training-banner');
-    if (sBanner) sBanner.style.display = stopOn ? 'block' : 'none';
-  } catch (e) {}
+  // Sound feedback preference sync only (Busy / Traveling mode removed)
 
   try { if (typeof positionToggleThumbs === 'function') { setTimeout(positionToggleThumbs, 40); setTimeout(positionToggleThumbs, 150); } } catch (e) {}
    
@@ -5634,57 +5608,12 @@ function getDailyGoalMinutes() {
       else if (sched === '5+') base = 45;
       else base = 60;  
     }
-     
-    if (u.busyMode) base = Math.max(10, Math.round(base / 2));
     return base;
   } catch(e) { return 30; }
 }
 
- 
- 
- 
- 
- 
-function setBusyMode(on) {
-  try {
-    const u = currentUser();
-    if (!u) return;
-    u.busyMode = !!on;
-    saveUser(store.session, u);
-     
-    const offBtn = document.getElementById('busy-off-btn');
-    const onBtn = document.getElementById('busy-on-btn');
-    if (offBtn) offBtn.classList.toggle('active', !on);
-    if (onBtn) onBtn.classList.toggle('active', on);
-     
-    const banner = document.getElementById('busy-mode-banner');
-    if (banner) banner.style.display = on ? 'block' : 'none';
-    try { positionToggleThumbs(); } catch(e) {}
-    try { renderHome(); } catch(e) {}
-  } catch(e) { console.warn('setBusyMode error:', e); }
-}
- 
- 
- 
- 
-function setStopTraining(on) {
-  try {
-    const u = currentUser();
-    if (!u) return;
-    u.stopTraining = !!on;
-    saveUser(store.session, u);
-     
-    const offBtn = document.getElementById('stop-off-btn');
-    const onBtn = document.getElementById('stop-on-btn');
-    if (offBtn) offBtn.classList.toggle('active', !on);
-    if (onBtn) onBtn.classList.toggle('active', on);
-     
-    const banner = document.getElementById('stop-training-banner');
-    if (banner) banner.style.display = on ? 'block' : 'none';
-    try { positionToggleThumbs(); } catch(e) {}
-    try { renderHome(); } catch(e) {}
-  } catch(e) { console.warn('setStopTraining error:', e); }
-}
+function setBusyMode() {}
+function setStopTraining() {}
 function renderTracker() { const stats = getSessionStats(); document.getElementById('tr-total').textContent = stats.total; document.getElementById('tr-minutes').textContent = fmtMins(stats.totalMin); document.getElementById('tr-week').textContent = fmtMins(stats.weekMin); document.getElementById('tr-top').textContent = stats.top ? getSportName(SPORTS.find(x=>x.name===stats.top[0])) : '--'; }
  
  
@@ -5736,19 +5665,7 @@ function bumpStreak() {
   const today = new Date().toDateString();
   if (u.lastDone === today) return u.streak;
   const yesterday = new Date(Date.now() - 864e5).toDateString();
-   
-   
-  if (u.busyMode) {
-    const twoDaysAgo = new Date(Date.now() - 2 * 864e5).toDateString();
-    const threeDaysAgo = new Date(Date.now() - 3 * 864e5).toDateString();
-    if (u.lastDone === yesterday || u.lastDone === twoDaysAgo || u.lastDone === threeDaysAgo) {
-      u.streak = (u.streak || 0) + 1;
-    } else {
-      u.streak = 1;
-    }
-  } else {
-    u.streak = (u.lastDone === yesterday) ? (u.streak || 0) + 1 : 1;
-  }
+  u.streak = (u.lastDone === yesterday) ? (u.streak || 0) + 1 : 1;
   u.lastDone = today;
   saveUser(store.session, u);
   return u.streak;
@@ -6244,6 +6161,10 @@ function voltaUserCountryFallback() {
     const pc = u && ((u.profile && u.profile.country) || (u.survey && u.survey.country));
     if (pc) return String(pc).trim();
   } catch (e) {}
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (/^(?:Africa\/Cairo|Egypt)$/i.test(tz)) return 'Egypt';
+  } catch (e2) {}
   return '';
 }
 function mealEngineOptions(kcalTarget, count, seed) {
@@ -9012,19 +8933,12 @@ function renderDailyExercise() {
    
   try {
     const u = currentUser();
-    if (u && u.stopTraining) {
-      container.innerHTML = `
-        <div class="panel" style="text-align:center;padding:48px 24px;">
-          <div style="width:80px;height:80px;border-radius:50%;background:#fdeaea;color:#c62828;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 18px;"><i class="fa-solid fa-pause-circle"></i></div>
-          <h2 style="margin:0 0 8px;" data-ar="التدريب متوقف مؤقتاً">Training Paused</h2>
-          <p style="color:var(--muted);margin:0 0 20px;" data-ar="لقد أوقفت التدريب. يمكنك استئنافه من ملف الشخصي ← وضع الانشغال ← استئناف.">You've stopped training. Resume any time from Profile &rarr; Busy Mode &rarr; Resume.</p>
-          <button class="btn primary" onclick="setStopTraining(false); showTab('daily');"><i class="fa-solid fa-play"></i> <span data-ar="استئناف التدريب">Resume Training</span></button>
-        </div>
-      `;
-      setTimeout(applyTranslations, 0);
-      return;
+    if (u && (u.busyMode || u.stopTraining)) {
+      delete u.busyMode;
+      delete u.stopTraining;
+      saveUser(store.session, u);
     }
-  } catch(e) {   }
+  } catch(e) {}
    
   const mName = (m) => ar ? tWorkoutMuscle(m) : m;
    
@@ -11466,21 +11380,6 @@ function renderProfile() {
     document.getElementById('profile-goal-plan').innerHTML = `<ul style="margin:0 0 12px 20px;line-height:1.9;font-size:.92rem;"><li><b data-ar="الوزن المستهدف:">Target Weight:</b> ${u.goalPlan.targetWeight} <span data-ar="كجم">kg</span></li><li><b data-ar="السعرات المستهدفة:">Target Calories:</b> ${u.goalPlan.targetCals} <span data-ar="سعرة">kcal</span></li><li><b data-ar="الصيانة (TDEE):">Maintenance (TDEE):</b> ${u.goalPlan.tdee} <span data-ar="سعرة">kcal</span></li></ul>`;
   } else { document.getElementById('profile-goal-plan').innerHTML = `<p style="color:var(--muted);" data-ar="لا توجد خطة هدف بعد.">No goal plan set yet.</p>`; }
    
-  const isBusy = !!u.busyMode;
-  const offBtn = document.getElementById('busy-off-btn');
-  const onBtn = document.getElementById('busy-on-btn');
-  if (offBtn) offBtn.classList.toggle('active', !isBusy);
-  if (onBtn) onBtn.classList.toggle('active', isBusy);
-  const busyBanner = document.getElementById('busy-mode-banner');
-  if (busyBanner) busyBanner.style.display = isBusy ? 'block' : 'none';
-   
-  const isStopped = !!u.stopTraining;
-  const stopOffBtn = document.getElementById('stop-off-btn');
-  const stopOnBtn = document.getElementById('stop-on-btn');
-  if (stopOffBtn) stopOffBtn.classList.toggle('active', !isStopped);
-  if (stopOnBtn) stopOnBtn.classList.toggle('active', isStopped);
-  const stopBanner = document.getElementById('stop-training-banner');
-  if (stopBanner) stopBanner.style.display = isStopped ? 'block' : 'none';
   renderInBodyProfileCard();
   try { if (window.VoltaProfileMedia && typeof VoltaProfileMedia.renderProfilePlaylists === 'function') VoltaProfileMedia.renderProfilePlaylists(); } catch (e) {}
   setTimeout(applyTranslations, 0);
@@ -14683,7 +14582,13 @@ async function voltaUserLocationInfo() {
   const day = new Date().toDateString();
   try {
     const cached = JSON.parse(localStorage.getItem(LOC_INFO_CACHE_KEY) || 'null');
-    if (cached && cached.day === day) return cached;    
+    if (cached && cached.day === day) {
+      if (cached.tz && /^(?:Africa\/Cairo|Egypt)$/i.test(cached.tz) && (!cached.country || /^ISO:/i.test(cached.country))) {
+        cached.country = 'Egypt';
+        try { localStorage.setItem(LOC_INFO_CACHE_KEY, JSON.stringify(cached)); } catch (e0) {}
+      }
+      return cached;
+    }
   } catch (e) {}
   const info = { day: day, country: '', city: '', source: 'locale' };
   const revGeo = async function (lat, lon) {
@@ -14741,7 +14646,12 @@ async function voltaUserLocationInfo() {
       }
       let tz = '';
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-      if (region || tz) {
+      if (/^(?:Africa\/Cairo|Egypt)$/i.test(tz)) {
+        info.country = 'Egypt';
+        info.city = info.city || '';
+        info.tz = tz;
+        info.source = 'timezone';
+      } else if (region || tz) {
         info.country = region ? ('ISO:' + region) : '';    
         info.city = '';
         info.tz = tz;
@@ -15293,6 +15203,100 @@ async function maybeShowGeminiMeals() {
   } catch (e) {} finally { __geminiMealsBusy = false; }
 }
 window.maybeShowGeminiMeals = maybeShowGeminiMeals;
+
+let __dietEgyptBrowseOn = false;
+let __dietSearchQuery = '';
+
+function getEgyptianMealsPool() {
+  const seen = Object.create(null);
+  const out = [];
+  const add = function (m) {
+    if (!m || !m.name) return;
+    const key = String(m.nameEn || m.name).toLowerCase().trim();
+    if (!key || seen[key]) return;
+    seen[key] = true;
+    out.push(m);
+  };
+  if (Array.isArray(window.VOLTA_EGYPTIAN_DRIVE_200)) window.VOLTA_EGYPTIAN_DRIVE_200.forEach(add);
+  if (Array.isArray(window.VOLTA_EGYPTIAN_TRADITIONAL_200)) window.VOLTA_EGYPTIAN_TRADITIONAL_200.forEach(add);
+  if (window.VOLTA_COUNTRY_MEALS_V60 && Array.isArray(window.VOLTA_COUNTRY_MEALS_V60.Egyptian)) {
+    window.VOLTA_COUNTRY_MEALS_V60.Egyptian.forEach(add);
+  }
+  if (window.VoltaMealEngine && typeof VoltaMealEngine.listCandidates === 'function') {
+    try { VoltaMealEngine.listCandidates('Egypt', 'None', '').forEach(add); } catch (e) {}
+  }
+  return out;
+}
+
+function getAllMealsSearchPool() {
+  const seen = Object.create(null);
+  const out = [];
+  const add = function (m) {
+    if (!m || !m.name) return;
+    const key = String(m.nameEn || m.name).toLowerCase().trim();
+    if (!key || seen[key]) return;
+    seen[key] = true;
+    out.push(m);
+  };
+  getEgyptianMealsPool().forEach(add);
+  if (window.VoltaMealEngine && typeof VoltaMealEngine.allMeals === 'function') {
+    try { VoltaMealEngine.allMeals().forEach(add); } catch (e) {}
+  }
+  if (Array.isArray(MEALS_DB)) MEALS_DB.forEach(add);
+  if (Array.isArray(MEALS)) MEALS.forEach(add);
+  return out;
+}
+
+function renderFilteredDietCatalog() {
+  const q = String(__dietSearchQuery || '').trim().toLowerCase();
+  const btn = document.getElementById('diet-egypt-btn');
+  if (btn) btn.classList.toggle('active', !!__dietEgyptBrowseOn);
+  if (!q && !__dietEgyptBrowseOn) {
+    try {
+      const rec = geminiMealsToday() || buildEngineMealRecord(false);
+      if (rec && rec.meals && rec.meals.length) {
+        const shown = geminiApplyLang(rec);
+        renderDietMealsCards(shown.meals, { gemini: true, catalog: true, country: rec.country, city: rec.city });
+        return;
+      }
+    } catch (e) {}
+    renderDiet();
+    return;
+  }
+  const sourcePool = __dietEgyptBrowseOn ? getEgyptianMealsPool() : getAllMealsSearchPool();
+  const matches = q
+    ? sourcePool.filter(function (m) {
+        const hay = [
+          m.name, m.nameEn, m.nameAr, m.desc, m.descEn, m.descAr, m.cuisine,
+          (m.ingredients || []).join(' '), (m.ingredientsAr || []).join(' '), (m.tags || []).join(' ')
+        ].join(' ').toLowerCase();
+        return hay.indexOf(q) !== -1;
+      })
+    : sourcePool;
+  if (!matches.length) {
+    const panel = document.getElementById('diet-meals');
+    if (panel) {
+      const ar = (store.lang === 'ar');
+      panel.innerHTML = '<div class="gemini-meal-src"><span class="gemini-meal-caption">' +
+        (ar ? 'لم يتم العثور على وجبات مطابقة. جرّب كلمة أخرى.' : 'No matching meals found. Try another search term.') +
+        '</span></div>';
+    }
+    return;
+  }
+  renderDietMealsCards(matches.slice(0, 24), { gemini: true, catalog: true });
+}
+
+function onDietCatalogSearch(val) {
+  __dietSearchQuery = String(val || '');
+  renderFilteredDietCatalog();
+}
+
+function toggleEgyptianMealsBrowse() {
+  __dietEgyptBrowseOn = !__dietEgyptBrowseOn;
+  renderFilteredDietCatalog();
+}
+window.onDietCatalogSearch = onDietCatalogSearch;
+window.toggleEgyptianMealsBrowse = toggleEgyptianMealsBrowse;
 
  
  

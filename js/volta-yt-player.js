@@ -72,12 +72,23 @@
     return 0;
   }
 
+  function apiBase() {
+    try {
+      var h = window.location.hostname || '';
+      if (window.location.protocol === 'file:' || h === 'volta-aimobile.github.io') {
+        return window.VOLTA_VERCEL_VAULT || 'https://volta-aimobile-github-io.vercel.app';
+      }
+    } catch (e) {}
+    return '';
+  }
+
   function loadPersistedCache() {
     try {
       var raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
       var now = Date.now();
       Object.keys(raw).forEach(function (k) {
-        if (raw[k] && raw[k].savedAt && (now - raw[k].savedAt) < CACHE_TTL_MS) {
+        if (raw[k] && raw[k].savedAt && (now - raw[k].savedAt) < CACHE_TTL_MS &&
+            Array.isArray(raw[k].tracks) && raw[k].tracks.length) {
           _plCache[k] = raw[k];
         }
       });
@@ -86,13 +97,14 @@
 
   function persistCache(plId, entry) {
     try {
+      if (!entry || !Array.isArray(entry.tracks) || !entry.tracks.length) return;
       var raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
       raw[plId] = {
         savedAt: Date.now(),
         name: entry.name || '',
         artwork: entry.artwork || '',
         totalTracks: entry.totalTracks || 0,
-        tracks: Array.isArray(entry.tracks) ? entry.tracks.slice(0, 100) : []
+        tracks: entry.tracks.slice(0, 100)
       };
       localStorage.setItem(CACHE_KEY, JSON.stringify(raw));
     } catch (e) {}
@@ -113,10 +125,10 @@
     if (_plCache[plId] && _plCache[plId]._promise && !force) {
       return _plCache[plId]._promise;
     }
-    var p = fetch('/api/spotify/playlist-tracks?id=' + encodeURIComponent(plId))
+    var p = fetch(apiBase() + '/api/spotify/playlist-tracks?id=' + encodeURIComponent(plId))
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
-        if (data && data.ok && Array.isArray(data.tracks)) {
+        if (data && data.ok && Array.isArray(data.tracks) && data.tracks.length) {
           var entry = {
             savedAt: Date.now(),
             name: data.name || '',
@@ -129,9 +141,11 @@
           syncPlaylistMetaToUser(plId, entry);
           return Object.assign({ ok: true, id: plId }, entry);
         }
-        return { ok: false, id: plId, tracks: [] };
+        if (_plCache[plId]) delete _plCache[plId]._promise;
+        return { ok: false, id: plId, name: (data && data.name) || '', artwork: (data && data.artwork) || '', tracks: [] };
       })
       .catch(function () {
+        if (_plCache[plId]) delete _plCache[plId]._promise;
         return { ok: false, id: plId, tracks: [] };
       });
     _plCache[plId] = Object.assign(_plCache[plId] || {}, { _promise: p });
@@ -166,7 +180,7 @@
     if (!fresh && _ytCache[key] && (Date.now() - _ytCache[key]._ts) < 60000) {
       return Promise.resolve(_ytCache[key].data);
     }
-    var url = '/api/youtube/resolve?title=' + encodeURIComponent(title || '') +
+    var url = apiBase() + '/api/youtube/resolve?title=' + encodeURIComponent(title || '') +
       '&artist=' + encodeURIComponent(artist || '') +
       (durationMs ? ('&durationMs=' + encodeURIComponent(String(durationMs))) : '') +
       (fresh ? '&fresh=1' : '');
@@ -174,6 +188,9 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (data && data.ok && (data.streamUrl || data.videoId)) {
+          if (data.streamUrl && data.streamUrl.indexOf('/api/') === 0) {
+            data.streamUrl = apiBase() + data.streamUrl;
+          }
           _ytCache[key] = { ts: Date.now(), data: data };
           return data;
         }
@@ -598,28 +615,42 @@
     } catch (e) {}
   }
 
-  function renderPlaylistCardTracks(card, data) {
+  function hideSpotifyPreviewEmbed(container) {
+    if (!container) return;
+    container.querySelectorAll('.volta-sp-slot, iframe[src*="spotify.com"]').forEach(function (el) {
+      el.style.setProperty('display', 'none', 'important');
+    });
+  }
+
+  function renderPlaylistCardTracks(card, data, fallbackPlId) {
     if (!card) return;
-    var plId = card.getAttribute('data-spotify-card');
-    var head = card.querySelector('.sp-prof-card-head');
-    if (head && data && data.name) {
-      var titleEl = head.querySelector('.sp-prof-title, .sp-prof-card-title b');
-      if (titleEl) titleEl.textContent = data.name;
+    var plId = card.getAttribute('data-spotify-card') || fallbackPlId || '';
+    if (!plId) {
+      var sl = card.querySelector('.volta-sp-slot[data-spotify-id]');
+      if (sl) plId = sl.getAttribute('data-spotify-id') || '';
+    }
+    if (!plId) return;
+
+    var head = card.querySelector('.sp-prof-card-head, .music-playlist-head');
+    if (head && data && data.name && data.name !== 'Playlist') {
+      var titleEl = head.querySelector('.sp-prof-title, .sp-prof-card-title b, b');
+      if (titleEl && /^Spotify Playlist|^Playlist/i.test(titleEl.textContent || '')) {
+        titleEl.textContent = data.name;
+      }
+    }
+    if (head && data && data.tracks && data.tracks.length) {
       var countEl = head.querySelector('.sp-pl-count');
-      if (!countEl && data.tracks && data.tracks.length) {
+      if (!countEl) {
         countEl = document.createElement('span');
         countEl.className = 'sp-pl-count';
-        var acts = head.querySelector('.sp-prof-actions, .sp-prof-card-actions');
+        var acts = head.querySelector('.sp-prof-actions, .sp-prof-card-actions, .sp-mini-btn.play');
         if (acts) head.insertBefore(countEl, acts);
         else head.appendChild(countEl);
       }
-      if (countEl && data.tracks && data.tracks.length) {
-        countEl.textContent = data.tracks.length + (isAr() ? ' أغنية' : ' songs');
-      }
+      countEl.textContent = data.tracks.length + (isAr() ? ' أغنية' : ' songs');
     }
 
-    var iframes = card.querySelectorAll('iframe');
-    iframes.forEach(function (f) { f.style.display = 'none'; });
+    hideSpotifyPreviewEmbed(card);
 
     var box = card.querySelector('.sp-track-list');
     if (!box) {
@@ -631,9 +662,13 @@
 
     if (!data || !Array.isArray(data.tracks) || !data.tracks.length) {
       box.innerHTML = '<div class="sp-track-empty">' +
-        '<i class="fa-solid fa-headphones"></i> ' +
-        (isAr() ? 'اضغط تشغيل للاستماع للأغاني كاملة' : 'Tap Play to stream official songs') +
-        '</div>';
+        '<span><i class="fa-solid fa-headphones"></i> ' +
+          (isAr() ? 'تعذر جلب الأغاني حالياً' : 'Could not spot songs yet') +
+        '</span>' +
+        '<button type="button" class="sp-track-retry-btn" onclick="VoltaYtPlayer.retryPlaylist(\'' + esc(plId) + '\')">' +
+          '<i class="fa-solid fa-rotate-right"></i> ' + (isAr() ? 'إعادة المحاولة' : 'Retry') +
+        '</button>' +
+      '</div>';
       return;
     }
 
@@ -649,6 +684,38 @@
         (durTxt ? '<span class="sp-track-dur">' + esc(durTxt) + '</span>' : '') +
       '</button>';
     }).join('');
+  }
+
+  function hydrateCardWithTracks(card, plId) {
+    if (!card || !plId) return;
+    hideSpotifyPreviewEmbed(card);
+    var box = card.querySelector('.sp-track-list');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'sp-track-list';
+      box.setAttribute('data-pl-id', plId);
+      box.innerHTML = '<div class="sp-track-loading"><i class="fa-solid fa-spinner fa-spin"></i> ' +
+        (isAr() ? 'جاري فحص أغاني القائمة...' : 'Checking songs in playlist...') + '</div>';
+      card.appendChild(box);
+    }
+    fetchPlaylistTracks(plId).then(function (res) {
+      renderPlaylistCardTracks(card, res, plId);
+    });
+  }
+
+  function retryPlaylist(plId) {
+    if (!plId) return;
+    delete _plCache[plId];
+    document.querySelectorAll('.sp-track-list[data-pl-id="' + plId + '"]').forEach(function (box) {
+      box.innerHTML = '<div class="sp-track-loading"><i class="fa-solid fa-spinner fa-spin"></i> ' +
+        (isAr() ? 'جاري فحص أغاني القائمة...' : 'Checking songs in playlist...') + '</div>';
+    });
+    fetchPlaylistTracks(plId, true).then(function (res) {
+      document.querySelectorAll('#profile-spotify-slot .sp-prof-card[data-spotify-card="' + plId + '"], #music-grid .music-playlist-card, #session-playlist-container').forEach(function (card) {
+        var cid = card.getAttribute('data-spotify-card') || (card.querySelector('.volta-sp-slot[data-spotify-id]') && card.querySelector('.volta-sp-slot[data-spotify-id]').getAttribute('data-spotify-id'));
+        if (cid === plId) renderPlaylistCardTracks(card, res, plId);
+      });
+    });
   }
 
   function highlightActiveTrackRows() {
@@ -669,46 +736,45 @@
   }
 
   function hydrateAllVisibleCards() {
-    var cards = document.querySelectorAll('#profile-spotify-slot .sp-prof-card[data-spotify-card]');
-    cards.forEach(function (card) {
+    // 1. Profile playlists (#profile-spotify-slot)
+    document.querySelectorAll('#profile-spotify-slot .sp-prof-card[data-spotify-card]').forEach(function (card) {
       var plId = card.getAttribute('data-spotify-card');
-      if (!plId) return;
-      var box = card.querySelector('.sp-track-list');
-      if (!box) {
-        box = document.createElement('div');
-        box.className = 'sp-track-list';
-        box.setAttribute('data-pl-id', plId);
-        box.innerHTML = '<div class="sp-track-loading"><i class="fa-solid fa-spinner fa-spin"></i> ' +
-          (isAr() ? 'جاري فحص أغاني القائمة...' : 'Checking songs in playlist...') + '</div>';
-        var iframes = card.querySelectorAll('iframe');
-        iframes.forEach(function (f) { f.style.display = 'none'; });
-        card.appendChild(box);
-      }
-      fetchPlaylistTracks(plId).then(function (res) {
-        renderPlaylistCardTracks(card, res);
-      });
+      if (plId) hydrateCardWithTracks(card, plId);
     });
 
-    // Also add Play buttons on Workout Music cards in #music-grid so they stream via VoltaYtPlayer
+    // 2. Music tab playlists (#music-grid, including "My Playlists" and curated workout vibes)
     document.querySelectorAll('#music-grid .music-playlist-card').forEach(function (card) {
       var head = card.querySelector('.music-playlist-head');
       var slot = card.querySelector('.volta-sp-slot[data-spotify-id]');
-      if (!head || !slot) return;
+      if (!slot) return;
       var plId = slot.getAttribute('data-spotify-id');
       var plName = slot.getAttribute('data-spotify-name') || 'Workout Music';
-      if (!plId || head.querySelector('.sp-mini-btn.play')) return;
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'sp-mini-btn play';
-      btn.style.marginInlineStart = 'auto';
-      btn.title = isAr() ? 'تشغيل في الجزيرة الديناميكية' : 'Play in Dynamic Island';
-      btn.innerHTML = '<i class="fa-solid fa-play"></i>';
-      btn.onclick = function (e) {
-        e.stopPropagation();
-        VoltaMediaHub.activatePlaylist({ id: plId, name: plName });
-      };
-      head.appendChild(btn);
+      if (!plId) return;
+      if (head && !head.querySelector('.sp-mini-btn.play')) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sp-mini-btn play';
+        btn.style.marginInlineStart = 'auto';
+        btn.title = isAr() ? 'تشغيل في الجزيرة الديناميكية' : 'Play in Dynamic Island';
+        btn.innerHTML = '<i class="fa-solid fa-play"></i>';
+        btn.onclick = function (e) {
+          e.stopPropagation();
+          VoltaMediaHub.activatePlaylist({ id: plId, name: plName });
+        };
+        head.appendChild(btn);
+      }
+      hydrateCardWithTracks(card, plId);
     });
+
+    // 3. Active workout session recommended playlist (#session-playlist-container)
+    var sessCard = document.getElementById('session-playlist-container');
+    if (sessCard) {
+      var sessSlot = sessCard.querySelector('.volta-sp-slot[data-spotify-id]');
+      if (sessSlot) {
+        var sessPlId = sessSlot.getAttribute('data-spotify-id');
+        if (sessPlId) hydrateCardWithTracks(sessCard, sessPlId);
+      }
+    }
   }
 
   function ensureIslandRoot() {
@@ -1009,8 +1075,8 @@
     var obsTarget = document.body;
     if (obsTarget && typeof MutationObserver === 'function' && !window._voltaYtObs) {
       window._voltaYtObs = new MutationObserver(function () {
-        if (document.querySelector('#profile-spotify-slot .sp-prof-card:not([data-yt-observed]), #music-grid .music-playlist-card:not([data-yt-observed])')) {
-          document.querySelectorAll('#profile-spotify-slot .sp-prof-card, #music-grid .music-playlist-card').forEach(function (c) {
+        if (document.querySelector('#profile-spotify-slot .sp-prof-card:not([data-yt-observed]), #music-grid .music-playlist-card:not([data-yt-observed]), #session-playlist-container .volta-sp-slot:not([data-yt-observed])')) {
+          document.querySelectorAll('#profile-spotify-slot .sp-prof-card, #music-grid .music-playlist-card, #session-playlist-container .volta-sp-slot').forEach(function (c) {
             c.setAttribute('data-yt-observed', '1');
           });
           hydrateAllVisibleCards();
@@ -1045,6 +1111,7 @@
     onSeekChange: onSeekChange,
     seekToSliderValue: seekToSliderValue,
     hydrate: hydrateAllVisibleCards,
+    retryPlaylist: retryPlaylist,
     fetchPlaylistTracks: fetchPlaylistTracks,
     resolveYoutubeTrack: resolveYoutubeTrack,
     getState: function () {

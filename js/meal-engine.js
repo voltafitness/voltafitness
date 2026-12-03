@@ -20,14 +20,14 @@ window.VoltaMealEngine = (function () {
   merge(window.VOLTA_COUNTRY_MEALS_V60);
   merge(window.VOLTA_COUNTRY_SNACKS_V64);
   if (Array.isArray(window.VOLTA_EGYPTIAN_TRADITIONAL_200)) {
-    DB.Egyptian = window.VOLTA_EGYPTIAN_TRADITIONAL_200.map(function (meal) {
+    DB.Egyptian = (DB.Egyptian || []).concat(window.VOLTA_EGYPTIAN_TRADITIONAL_200.map(function (meal) {
       return Object.assign({}, meal, { nameEn: meal.nameEn || meal.name || '' });
-    });
+    }));
   }
   if (Array.isArray(window.VOLTA_EGYPTIAN_DRIVE_200)) {
-    DB.Egyptian = window.VOLTA_EGYPTIAN_DRIVE_200.map(function (meal) {
+    DB.Egyptian = (DB.Egyptian || []).concat(window.VOLTA_EGYPTIAN_DRIVE_200.map(function (meal) {
       return Object.assign({}, meal, { nameEn: meal.nameEn || meal.name || '' });
-    });
+    }));
   }
 
   // Treat serving/presentation variants as one food (e.g. "Orange and cinnamon cup — Roasted"
