@@ -9,5 +9,8 @@
     "deploy": "npx firebase-tools deploy --only hosting",
     "build:frontend": "node scripts/build-frontend.js",
     "deploy:frontend": "npx firebase-tools deploy --config frontend/firebase.json --only hosting"
+  },
+  "dependencies": {
+    "youtubei.js": "^18.3.0"
   }
 }

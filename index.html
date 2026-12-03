@@ -9,7 +9,8 @@
 <title>Volta — Smart Fitness Companion</title>
 
 
-<link rel="stylesheet" href="vendor/fonts/fonts.css" />
+<link rel="stylesheet" href="vendor/fonts/fonts.css?v=20261202-1" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" />
 <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
 <meta name="theme-color" content="#f5f7fb" />
@@ -28,6 +29,7 @@
 <link rel="stylesheet" href="css/volta-fitness.css?v=20261016-2">
 <link rel="stylesheet" href="css/volta-v4.css?v=20261201-5">
 <link rel="stylesheet" href="css/volta-mobile.css?v=20261201-10">
+<link rel="stylesheet" href="css/volta-media.css?v=20261202-14">
 
 
 
@@ -641,6 +643,10 @@ window.VOLTA_FIREBASE_CONFIG = {
       <a href="#landing-legal" data-ar="السياسات">Policies</a>
     </div>
     <div class="landing-nav-actions">
+      <div class="landing-lang-switch" id="landing-lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lls-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+        <button type="button" class="lls-btn" data-lang="ar" onclick="setLang('ar')">عربي</button>
+      </div>
       <button class="btn ghost fit" onclick="showScreen('screen-auth'); switchAuthTab('login')" style="margin:0;" data-ar="تسجيل الدخول">Log in</button>
       <button class="btn primary fit" onclick="showScreen('screen-auth'); switchAuthTab('signup')" style="margin:0;" data-ar="إنشاء حساب">Sign up</button>
     </div>
@@ -709,32 +715,32 @@ window.VOLTA_FIREBASE_CONFIG = {
 
   <section class="landing-legal" id="landing-legal" aria-label="Support and legal information">
     <div class="landing-legal-head">
-      <span class="landing-kicker"><i class="fa-solid fa-circle-info"></i> Support &amp; policies</span>
-      <h2>Clear terms for your Volta account</h2>
-      <p>Need help or want to understand how your information, plan access, and refund requests are handled? Everything is listed below.</p>
+      <span class="landing-kicker" data-ar="الدعم والسياسات"><i class="fa-solid fa-circle-info"></i> Support &amp; policies</span>
+      <h2 data-ar="شروط واضحة لحسابك في فولتا">Clear terms for your Volta account</h2>
+      <p data-ar="هل تحتاج إلى مساعدة أو تريد معرفة كيفية التعامل مع بياناتك واشتراكاتك وطلبات الاسترداد؟ كل التفاصيل موضحة أدناه.">Need help or want to understand how your information, plan access, and refund requests are handled? Everything is listed below.</p>
     </div>
     <div class="landing-legal-grid">
       <details class="landing-legal-card" open>
-        <summary><i class="fa-solid fa-headset"></i> Support</summary>
-        <p>For account, access, billing, cancellation, or refund questions, email <a href="mailto:cosmaquest2026@gmail.com">cosmaquest2026@gmail.com</a>. Include the email used for your Volta account and a short description of the issue. Never send your password or full payment-card details.</p>
+        <summary><i class="fa-solid fa-headset"></i> <span data-ar="الدعم الفني">Support</span></summary>
+        <p><span data-ar="لاستفسارات الحساب أو الدخول أو الفوترة أو الإلغاء أو الاسترداد، راسلنا عبر البريد الإلكتروني ">For account, access, billing, cancellation, or refund questions, email </span><a href="mailto:cosmaquest2026@gmail.com">cosmaquest2026@gmail.com</a><span data-ar=" أو اتصل على "> or call </span><a href="tel:01094090947">01094090947</a><span data-ar=". أرفق البريد المستخدم لحسابك في فولتا ووصفاً موجزاً للمشكلة، ولا ترسل كلمة المرور أو بيانات البطاقة البنكية كاملة أبداً.">. Include the email used for your Volta account and a short description of the issue. Never send your password or full payment-card details.</span></p>
       </details>
       <details class="landing-legal-card">
-        <summary><i class="fa-solid fa-rotate-left"></i> Refund policy</summary>
-        <p>Premium access is activated after payment confirmation. Requests for a refund or cancellation review must be sent to <a href="mailto:cosmaquest2026@gmail.com">cosmaquest2026@gmail.com</a> promptly after purchase. We review requests using the purchase status, access history, applicable law, and the payment service's own transaction rules. A cancellation request does not guarantee a refund.</p>
-        <p>Premium purchases currently do not renew automatically. If access has already been granted, cancelling future access does not automatically reverse a completed payment; contact support for a review.</p>
+        <summary><i class="fa-solid fa-rotate-left"></i> <span data-ar="سياسة الاسترداد">Refund policy</span></summary>
+        <p><span data-ar="يتم تفعيل الاشتراك المميز بعد تأكيد الدفع. يجب إرسال طلبات الاسترداد أو مراجعة الإلغاء إلى ">Premium access is activated after payment confirmation. Requests for a refund or cancellation review must be sent to </span><a href="mailto:cosmaquest2026@gmail.com">cosmaquest2026@gmail.com</a><span data-ar=" فور الشراء. تتم مراجعة الطلبات وفق حالة الشراء وسجل الاستخدام والقانون المعمول به وقواعد مزود الدفع."> promptly after purchase. We review requests using the purchase status, access history, applicable law, and the payment service's own transaction rules. A cancellation request does not guarantee a refund.</span></p>
+        <p data-ar="المشتريات المميزة لا تتجدد تلقائياً حالياً. إذا تم تفعيل الوصول بالفعل فإن إلغاء الوصول المستقبلي لا يعيد الدفعة تلقائياً؛ تواصل مع الدعم للمراجعة.">Premium purchases currently do not renew automatically. If access has already been granted, cancelling future access does not automatically reverse a completed payment; contact support for a review.</p>
       </details>
       <details class="landing-legal-card">
-        <summary><i class="fa-solid fa-shield-halved"></i> Privacy policy</summary>
-        <p>Volta uses account information such as your email, name, authentication identifier, survey responses, workout history, meal preferences, reminders, and app settings to provide and improve your fitness features, sync your data, and protect your account.</p>
-        <p>We do not ask for passwords or full card numbers in the app. Data may be processed by authentication, hosting, storage, analytics, and notification services needed to operate Volta. You may request account-data access or deletion by emailing <a href="mailto:cosmaquest2026@gmail.com">cosmaquest2026@gmail.com</a>.</p>
+        <summary><i class="fa-solid fa-shield-halved"></i> <span data-ar="سياسة الخصوصية">Privacy policy</span></summary>
+        <p data-ar="يستخدم تطبيق فولتا بيانات الحساب مثل البريد الإلكتروني والاسم ومعرّف المصادقة واستبيان اللياقة وسجل التمارين وتفضيلات الوجبات والتنبيهات لتقديم خدمات اللياقة ومزامنة حسابك وحمايته.">Volta uses account information such as your email, name, authentication identifier, survey responses, workout history, meal preferences, reminders, and app settings to provide and improve your fitness features, sync your data, and protect your account.</p>
+        <p><span data-ar="لا نطلب كلمات المرور أو أرقام البطاقات كاملة داخل التطبيق. قد تُعالج البيانات عبر خدمات المصادقة والاستضافة والتحليلات والتنبيهات اللازمة لتشغيل التطبيق، ويمكنك طلب الوصول إلى بياناتك أو حذفها عبر البريد الإلكتروني ">We do not ask for passwords or full card numbers in the app. Data may be processed by authentication, hosting, storage, analytics, and notification services needed to operate Volta. You may request account-data access or deletion by emailing </span><a href="mailto:cosmaquest2026@gmail.com">cosmaquest2026@gmail.com</a><span data-ar=" أو الاتصال على "> or calling </span><a href="tel:01094090947">01094090947</a><span data-ar=" — الإسكندرية، مصر."> — Alexandria, Egypt.</span></p>
       </details>
       <details class="landing-legal-card">
-        <summary><i class="fa-solid fa-file-signature"></i> Terms &amp; conditions</summary>
-        <p>Use Volta only for lawful personal fitness planning and tracking. Volta provides general wellness information, not medical diagnosis, emergency care, or a substitute for advice from a qualified professional. Stop an activity and seek appropriate help if you feel unwell or injured.</p>
-        <p>You are responsible for keeping your account credentials secure and for providing accurate information. Features may change, require an internet connection, or be unavailable temporarily. By creating an account or using Volta, you agree to these terms and the policies on this homepage.</p>
+        <summary><i class="fa-solid fa-file-signature"></i> <span data-ar="الشروط والأحكام">Terms &amp; conditions</span></summary>
+        <p data-ar="استخدم فولتا فقط للتخطيط وتتبع اللياقة البدنية الشخصية بشكل مشروع. يقدّم فولتا معلومات عامة للصحة واللياقة وليس تشخيصاً طبياً أو بديلاً عن استشارة مختص.">Use Volta only for lawful personal fitness planning and tracking. Volta provides general wellness information, not medical diagnosis, emergency care, or a substitute for advice from a qualified professional. Stop an activity and seek appropriate help if you feel unwell or injured.</p>
+        <p data-ar="أنت مسؤول عن أمان بيانات حسابك ودقة المعلومات المقدمة. بإنشاء حساب أو استخدام فولتا فإنك توافق على هذه الشروط والسياسات الموضحة في هذه الصفحة.">You are responsible for keeping your account credentials secure and for providing accurate information. Features may change, require an internet connection, or be unavailable temporarily. By creating an account or using Volta, you agree to these terms and the policies on this homepage.</p>
       </details>
     </div>
-    <p class="landing-legal-updated">Policy contact: <a href="mailto:cosmaquest2026@gmail.com">cosmaquest2026@gmail.com</a> · Last updated October 21, 2026</p>
+    <p class="landing-legal-updated"><span data-ar="تواصل السياسات: ">Policy contact: </span><a href="mailto:cosmaquest2026@gmail.com">cosmaquest2026@gmail.com</a><span data-ar=" · الهاتف: "> · Phone: </span><a href="tel:01094090947">01094090947</a><span data-ar=" · الإسكندرية، مصر"> · Alexandria, Egypt</span><span data-ar=" · آخر تحديث 21 أكتوبر 2026"> · Last updated October 21, 2026</span></p>
   </section>
 </section>
 
@@ -1397,6 +1403,7 @@ window.VOLTA_FIREBASE_CONFIG = {
       <p style="color:var(--muted);margin-bottom:8px;font-size:.92rem;" data-ar="المعلومات الشخصية والإحصاءات الكاملة.">Personal information and lifetime stats.</p>
       <div class="panel" id="profile-view"></div>
       <button class="btn ghost" onclick="editProfile()"><i class="fa-solid fa-pencil"></i> <span data-ar="تعديل المعلومات">Edit info</span></button>
+      <div id="profile-spotify-slot"></div>
 
       
       <div id="premium-home-card" class="panel vp-home-card" style="display:none;"></div>
@@ -2211,11 +2218,11 @@ window.VOLTA_FIREBASE_CONFIG = {
 <script defer src="js/data/meals.js"></script>
 <script defer src="js/data/meals-countries.js?v=20261016-1"></script>   
 <script defer src="js/data/meals-countries-v60.js?v=20261016-1"></script>
-<script defer src="js/data/meals-egypt-traditional-200.js?v=20261018-1"></script>
-<script defer src="js/data/meals-egypt-drive-200.js?v=20261026-1"></script>
-<script defer src="js/data/meals-snacks-v64.js?v=20261016-1"></script>  
-<script defer src="js/meal-engine.js?v=20261013-1"></script>
-<script defer src="js/data/recipe-ar.js"></script>       
+<script defer src="js/data/meals-egypt-traditional-200.js?v=20261202-3"></script>
+<script defer src="js/data/meals-egypt-drive-200.js?v=20261202-3"></script>
+<script defer src="js/data/meals-snacks-v64.js?v=20261202-3"></script>
+<script defer src="js/meal-engine.js?v=20261202-4"></script>
+<script defer src="js/data/recipe-ar.js?v=20261202-4"></script>
 <script defer src="js/data/workouts.js"></script>
 <script defer src="js/data/workouts-v60.js"></script>
 <script defer src="js/tflite-detector.js"></script>
@@ -2225,11 +2232,12 @@ window.VOLTA_FIREBASE_CONFIG = {
 
 <script defer src="js/cloudsync.js?v=20261201-1"></script>
 
-<script defer src="js/plan-engine.js?v=20261013-1"></script>
+<script defer src="js/plan-engine.js?v=20261202-1"></script>
 
 
 <script defer src="js/lang/ar.js"></script>
-<script defer src="js/lang/ar-db.js"></script>
+<script defer src="js/lang/ar-workouts.js?v=20261202-1"></script>
+<script defer src="js/lang/ar-db.js?v=20261202-1"></script>
 <script defer src="js/pricing-fallback.js"></script>
 <script defer src="js/volta-local-ai.js"></script>
 
@@ -2237,7 +2245,7 @@ window.VOLTA_FIREBASE_CONFIG = {
 
 <script defer src="js/pose-engine.js"></script>
 
-<script defer src="js/premium.js?v=20261201-4"></script>
+<script defer src="js/premium.js?v=20261202-15"></script>
 
 <script defer src="js/volta-ai.js?v=20261016-2"></script>
 
@@ -2247,10 +2255,13 @@ window.VOLTA_FIREBASE_CONFIG = {
 <script defer src="js/marketplace.js?v=20261012-1"></script>
 <script defer src="js/chat.js"></script>
 <script defer src="js/dify-sse.js?v=20261013-1"></script>
-<script defer src="js/volta-chat-ai.js?v=20261016-2"></script>
-<script defer src="js/volta-features.js"></script>
+<script defer src="js/volta-chat-ai.js?v=20261202-6"></script>
+<script defer src="js/volta-features.js?v=20261202-8"></script>
 <script defer src="js/volta-sounds.js?v=20261201-5"></script>
-<script defer src="js/volta.js?v=20261201-8"></script>
+<script defer src="js/volta-profile-media.js?v=20261202-9"></script>
+<script defer src="vendor/hls.min.js?v=20261202-1"></script>
+<script defer src="js/volta-yt-player.js?v=20261202-15"></script></script></script>
+<script defer src="js/volta.js?v=20261202-15"></script>
 <script defer src="js/volta-animations.js"></script>
 <script defer src="js/volta-clouds.js"></script>
 <script defer src="js/volta-google.js?v=20261201-1"></script>

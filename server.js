@@ -12,7 +12,11 @@ const routes = {
   '/api/premium/checkout': './api/premium/checkout.js',
   '/api/premium/status': './api/premium/status.js',
   '/api/premium/webhook': './api/premium/webhook.js',
-  '/api/premium/webhook_json': './api/premium/webhook_json.js'
+  '/api/premium/webhook_json': './api/premium/webhook_json.js',
+  '/api/spotify/config': './api/spotify/config.js',
+  '/api/spotify/playlist-tracks': './api/spotify/playlist-tracks.js',
+  '/api/youtube/resolve': './api/youtube/resolve.js',
+  '/api/youtube/stream': './api/youtube/stream.js'
 };
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
 function send(res, status, body, type = 'text/plain; charset=utf-8') { res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store' }); res.end(body); }
