@@ -1012,3 +1012,98 @@ body.dark-mode #screen-landing .landing-legal-updated a,
 #screen-landing .landing-legal-updated a {
   color: #1366ff !important;
 }
+
+/* Never show 30s-preview Spotify iframe embeds in playlist cards; VoltaYtPlayer streams full songs */
+#profile-spotify-slot .volta-sp-slot,
+#music-grid .music-playlist-card .volta-sp-slot,
+#session-playlist-container .volta-sp-slot {
+  display: none !important;
+}
+
+.sp-track-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border, rgba(47, 124, 255, 0.35));
+  background: var(--accent-soft, rgba(47, 124, 255, 0.1));
+  color: var(--accent, #2f7cff);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Diet catalog search + Egyptian meals quick filter */
+.diet-catalog-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+.diet-search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.diet-search-wrap i {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted, #64748b);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+.diet-search-wrap input {
+  width: 100%;
+  padding: 8px 12px 8px 34px;
+  padding-inline-start: 34px;
+  padding-inline-end: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line, rgba(148, 163, 184, 0.25));
+  background: var(--bg, #f8fafc);
+  color: var(--text, #0f172a);
+  font-size: 0.85rem;
+}
+.diet-cuisine-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(148, 163, 184, 0.28));
+  background: var(--bg, #f8fafc);
+  color: var(--text, #0f172a);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.diet-cuisine-chip.active {
+  background: var(--accent, #2f7cff);
+  border-color: var(--accent, #2f7cff);
+  color: #ffffff;
+}
+
+/* Phone / touch: prevent Log in / Sign up switch from scaling up on tap and sticking until outside tap */
+@media (max-width: 900px), (hover: none), (pointer: coarse) {
+  .auth-tab,
+  .auth-tab:hover,
+  .auth-tab:focus,
+  .auth-tab:focus-visible,
+  .auth-tab:active,
+  .auth-tab.active,
+  .auth-tab.active:hover,
+  .auth-tab.active:active,
+  .landing-lang-switch .lls-btn,
+  .landing-lang-switch .lls-btn:hover,
+  .landing-lang-switch .lls-btn:active {
+    transform: none !important;
+  }
+  .auth-tab:hover i,
+  .auth-tab:active i {
+    transform: none !important;
+  }
+}
